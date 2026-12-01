@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "shiki": "4.6.0",
-    "mermaid": "12.3.0",
-    "puppeteer": "25.16.0"
+    "mermaid": "12.4.0",
+    "puppeteer": "25.19.0"
   }
 }
