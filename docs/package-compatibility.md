@@ -1,14 +1,14 @@
 # NRPE package compatibility matrix
 
-Reviewed: **30 October 2026**. The assessment answers whether a custom build is
+Last updated: **10 December 2026**. The assessment answers whether a custom build is
 needed because the installed NRPE package lacks required command-argument or
 TLS/SSL support. It applies to the listed package and requirement, not every
 installation of that OS.
 
-For exact tested versions, argument settings, TLS checks and source/binary
-inspection, open **[Test results — 30 October 2026](package-reviews/2026-10-30.md)**.
-That report is also available as **Test results** in the documentation navigation.
-This page summarizes the patch decision; the report keeps the technical evidence.
+The [Oracle Linux 9 review — 10 December 2026](package-reviews/2026-12-10.md)
+records the latest test results and is linked in the documentation navigation.
+The [30 October 2026 review](package-reviews/2026-10-30.md) retains the earlier
+distribution and upstream results.
 
 **Assessment:** **Yes** means a custom build is needed for the stated requirement;
 **No** means the reviewed regular package already provides it; **Unconfirmed**
@@ -22,8 +22,8 @@ patch firewall rules, missing plugins or TLS configuration.
 
 New reviews compare the latest stable upstream release with the newest candidate
 from each OS release's refreshed native repositories. The
-[test results](package-reviews/2026-10-30.md#latest-stable-upstream-comparison)
-record the current 4.2.0 upstream check and distribution versions separately.
+[latest test results](package-reviews/2026-12-10.md#latest-stable-upstream-comparison)
+record the 4.2.0 upstream check and the Oracle Linux package version separately.
 Previous versions remain dated evidence, not pins for the next review.
 
 ## Confirmed packaging and runtime findings
@@ -45,6 +45,7 @@ source markers for details. Only targets marked **supported** are implemented.
 | Alpine 3.22.7; `nrpe 4.1.1-r0` | Confirmed by container argument probe | **No** [P] | **Not supported** |
 | Fedora 43; `nrpe 4.1.3-4.fc43` | Confirmed by container argument probe | **No** [P] | **Not supported** |
 | AlmaLinux 9.8 / EPEL 9; `nrpe 4.1.2-2.el9` | Confirmed by container argument probe | **No** [P] | **Not supported** |
+| Oracle Linux 9.9 x86_64 / Oracle EPEL; `nrpe 4.1.2-2.el9` | Confirmed by signed source RPM and container TLS argument probe | **No** [O] | Use the Oracle EPEL package |
 | Ubuntu; inspected `plucky-proposed` source `4.1.3-1ubuntu1` | Explicitly enabled by Ubuntu's packaging change | **No** [U] | **Not supported** |
 | Alpine; inspected `aports` master recipe `nrpe 4.1.3-r0` | Explicit `--enable-command-args` | **No** [A] | **Not supported** |
 
@@ -101,6 +102,9 @@ and TLS requirements. A passing
 TLS test adds no need for a custom build; a failed handshake remains unconfirmed
 until its cause is established. Certificate-policy changes need configuration,
 not automatically a rebuilt binary.
+
+The [Oracle Linux 9 review][O] separately confirmed certificate-authenticated
+TLS 1.2 with Oracle's RPM on Oracle Linux 9.9 x86_64.
 
 ## Evidence sources
 
@@ -169,6 +173,7 @@ silently extending them to all releases of a distribution.
 [U]: https://lists.ubuntu.com/archives/plucky-changes/2024-December/003845.html
 [A]: https://github.com/alpinelinux/aports/blob/master/main/nrpe/APKBUILD
 [R]: https://bugs.archlinux.org/task/66574
+[O]: package-reviews/2026-12-10.md
 
 [AR]: package-reviews/2026-10-30.md#arch-current-repository-absence-and-aur-source-review
 [AS]: https://security.archlinux.org/AVG-587
