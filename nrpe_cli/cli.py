@@ -25,6 +25,10 @@ def doctor(root):
                 "docker/archlinux/build.Dockerfile", "docker/archlinux/test.Dockerfile",
                 "scripts/build-arch.sh", "scripts/integration-test-arch.sh", "scripts/arch_source.py",
                 "packaging/archlinux/PKGBUILD", "packaging/archlinux-source.json",
+                "docker/icinga2-oraclelinux9/build.Dockerfile", "docker/icinga2-oraclelinux9/test.Dockerfile",
+                "scripts/build-icinga2-oraclelinux9.sh", "scripts/integration-test-icinga2-oraclelinux9.sh",
+                "packaging/icinga2-oraclelinux9/icinga2.spec", "packaging/icinga2-oraclelinux9/NOTICE.md",
+                "packaging/icinga2-oraclelinux9/LGPL-2.1.txt",
                 "scripts/build-sles.sh", "scripts/build-sles-user.sh", "scripts/integration-test-sles.sh",
                 "scripts/prepare_sles_inputs.py", "scripts/sles_source.py", "scripts/fetch_sles_packages.py",
                 "scripts/verify-sles-packages.sh", "scripts/verify-sles-environment.sh",
@@ -52,16 +56,17 @@ def doctor(root):
 
 def show_status(root):
     history = reports(root)
-    print("Target      Version                      Integration / artifact status")
+    width = max(map(len, TARGETS)) + 2
+    print(f"{'Target':<{width}}Version                      Integration / artifact status")
     for target in TARGETS:
         lock = root / ".nrpe" / "locks" / target
         if lock.exists():
-            print(f"{target:<12}LOCKED: active or interrupted run; inspect {lock}")
+            print(f"{target:<{width}}LOCKED: active or interrupted run; inspect {lock}")
             continue
         try:
             current = artifact(root, target)
         except (OSError, RuntimeError) as exc:
-            print(f"{target:<12}{exc}")
+            print(f"{target:<{width}}{exc}")
             continue
         outcome = "not tested"
         for report in history:
@@ -72,7 +77,7 @@ def show_status(root):
             if tested == current:
                 outcome = f"{result['test']} (run {report['id']})"
                 break
-        print(f"{target:<12}{current['version']:<29}{outcome}")
+        print(f"{target:<{width}}{current['version']:<29}{outcome}")
         print(f"  SHA-256: {current['sha256']}")
     if history:
         last = history[0]

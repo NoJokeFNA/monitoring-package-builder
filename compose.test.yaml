@@ -4,6 +4,17 @@ x-nrpe-test: &nrpe-test
   profiles: [integration]
 
 services:
+  test-icinga2-oraclelinux9:
+    <<: *nrpe-test
+    build:
+      context: .
+      dockerfile: docker/icinga2-oraclelinux9/test.Dockerfile
+      secrets: [nrpe_ca_cert]
+      args:
+        NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
+    image: nrpe-custom-test:icinga2-oraclelinux9
+    volumes:
+      - ./output/icinga2-oraclelinux9:/packages:ro
   test-archlinux:
     <<: *nrpe-test
     build:

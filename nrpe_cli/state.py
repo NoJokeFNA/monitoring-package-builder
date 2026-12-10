@@ -91,6 +91,29 @@ def artifact(root, target):
             if f"{helper_digest}  {helper.name}" not in entries:
                 raise RuntimeError("sles12sp3: companion package checksum is missing or incorrect.")
             result["companions"].append({"file": helper.name, "sha256": helper_digest})
+    if target == "icinga2-oraclelinux9":
+        required = (
+            f"icinga2-{result['version']}.src.rpm",
+            "source-manifest.txt",
+            "licenses/AUTHORS",
+            "licenses/BUILD-RECIPE-MIT.txt",
+            "licenses/LICENSE.md",
+            "licenses/NOTICE.md",
+            "licenses/execvpe/LGPL-2.1.txt",
+            "licenses/execvpe/NOTICE",
+            "licenses/mmatch/NOTICE",
+            "licenses/nlohmann_json/LICENSE",
+            "licenses/opentelemetry-proto/LICENSE",
+            "licenses/socketpair/NOTICE",
+            "licenses/utf8cpp/LICENSE",
+        )
+        result["companions"] = []
+        for name in required:
+            asset = directory / name
+            checksum = _sha256(asset)
+            if f"{checksum}  {name}" not in entries:
+                raise RuntimeError(f"{target}: missing or incorrect checksum for {name}. Rebuild the target.")
+            result["companions"].append({"file": name, "sha256": checksum})
     return result
 
 

@@ -100,9 +100,10 @@ def run_phase(docker, root, run_id, target, phase, log, lock, pull=False, ca_cer
 
 
 def summary(report):
-    print("\nTarget      Build        Package      Integration")
+    width = max(12, max(map(len, report["targets"])) + 2)
+    print(f"\n{'Target':<{width}}Build        Package      Integration")
     for target, result in report["targets"].items():
-        print(f"{target:<12}{result['build']:<13}{result['package']:<13}{result['test']}")
+        print(f"{target:<{width}}{result['build']:<13}{result['package']:<13}{result['test']}")
     print(f"Run: {report['id']} ({report['status']})")
 
 
@@ -161,8 +162,11 @@ def execute(action, targets, root=ROOT, rebuild=False, pull=False, ca_cert=None)
                         active[phase] = "running"
                         notify('phase', target=target, phase=phase, status='running')
                         save_report(directory, report)
-                        print(f"[{target}] Installing package and testing NRPE arguments", flush=True)
-                        log.write(f"\n[{target}] Installing package and testing NRPE arguments\n")
+                        check = ("Icinga installation and daemon" if target == "icinga2-oraclelinux9"
+                                 else "NRPE argument handling")
+                        message = f"[{target}] Installing package and testing {check}"
+                        print(message, flush=True)
+                        log.write(f"\n{message}\n")
                         code = run_phase(docker, root, run_id, target, phase, log, lock, pull=pull,
                                          ca_cert=ca_cert)
                         active[phase] = "passed" if code == 0 else "failed"

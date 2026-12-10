@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 
 from .state import artifact, reports, workflow_identity
-from .targets import TARGETS, DEFAULT_TARGETS
+from .targets import DEFAULT_TARGETS
 from scripts.export_debian_sources import source_files
 from scripts.sles_source import patch_spec
 
@@ -37,8 +37,10 @@ def snapshot_assets(root, target):
 
 
 def verified_evidence(root, target, commit):
-    if target not in TARGETS or not re.fullmatch('[0-9a-f]{40}', commit):
-        raise RuntimeError('Invalid target or full commit SHA')
+    if target not in (*DEFAULT_TARGETS, 'archlinux'):
+        raise RuntimeError('Target is not supported by the NRPE release workflow: ' + target)
+    if not re.fullmatch('[0-9a-f]{40}', commit):
+        raise RuntimeError('Invalid full commit SHA')
     identity = {'commit': commit, 'dirty': False}
     if workflow_identity(root) != identity:
         raise RuntimeError('Release preparation requires the exact clean workflow checkout')
