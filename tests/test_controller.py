@@ -175,6 +175,25 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(commands[0][-3:], ['build', '--pull', 'debian12'])
         self.assertNotIn('--build', commands[1])
 
+    @patch('nrpe_cli.controller.subprocess.run', return_value=subprocess.CompletedProcess([], 0, '', ''))
+    @patch('nrpe_cli.controller.subprocess.Popen')
+    def test_container_unicode_is_logged_when_console_cannot_encode_it(self, popen, run):
+        process = popen.return_value
+        line = 'Created symlink source \u2192 target.\n'
+        process.stdout = io.StringIO(line)
+        process.wait.return_value = 0
+        process.poll.return_value = 0
+        console = io.BytesIO()
+        log = io.StringIO()
+        with io.TextIOWrapper(console, encoding='cp1252') as stdout:
+            with contextlib.redirect_stdout(stdout), state.target_lock(self.root, 'debian12', 'test') as lock:
+                result = controller.run_phase('docker', self.root, 'test', 'debian12',
+                                              'test', log, lock)
+            stdout.flush()
+            self.assertIn(b'\\u2192', console.getvalue())
+        self.assertEqual(result, 0)
+        self.assertEqual(log.getvalue(), line)
+
     @patch('nrpe_cli.cli.check_docker', side_effect=AssertionError('Must be offline'))
     def test_status_and_logs_work_without_docker(self, docker):
         self.assertEqual(cli.main(['status'], self.root), 0)

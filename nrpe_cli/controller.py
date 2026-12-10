@@ -66,7 +66,11 @@ def run_phase(docker, root, run_id, target, phase, log, lock, pull=False, ca_cer
                 log.write(line)
                 log.flush()
                 if not notify('log', text=line):
-                    print(line, end="", flush=True)
+                    try:
+                        print(line, end="", flush=True)
+                    except UnicodeEncodeError as error:
+                        printable = line.encode(error.encoding, errors="backslashreplace").decode(error.encoding)
+                        print(printable, end="", flush=True)
             code = process.wait()
             process.stdout.close()
             if code:
