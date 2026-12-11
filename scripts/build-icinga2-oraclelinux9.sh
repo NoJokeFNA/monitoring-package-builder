@@ -38,6 +38,9 @@ archive="icinga2-$version.tgz"
 )
 source_sha="$(sha256sum < "rpm/SOURCES/$archive")"
 cp /opt/nrpe/packaging/{NOTICE.md,BUILD-RECIPE-MIT.txt,LGPL-2.1.txt} rpm/SOURCES/
+if [[ "$oracle_major" == 10 ]]; then
+    sed -i '1s/ 9$//' rpm/SOURCES/NOTICE.md
+fi
 sed "s/^Version: @VERSION@$/Version: $version/" /opt/nrpe/packaging/icinga2.spec > icinga2.spec
 rpmbuild -ba --define "_topdir $work/rpm" --define "dist .el$oracle_major" \
     --define 'debug_package %{nil}' icinga2.spec
