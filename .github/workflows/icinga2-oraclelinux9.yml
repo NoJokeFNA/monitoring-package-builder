@@ -3,6 +3,7 @@ name: Build and release Icinga for Oracle Linux 9
 on:
   push:
     branches: [master]
+  workflow_dispatch:
   pull_request:
     branches: [develop, master]
     paths:
@@ -11,14 +12,20 @@ on:
       - 'compose*.yaml'
       - 'nrpe.py'
       - 'docker/icinga2-oraclelinux9/**'
+      - 'docker/icinga-stack-oraclelinux9/**'
       - 'nrpe_cli/**'
       - 'packaging/icinga2-oraclelinux9/**'
+      - 'packaging/icinga-stack-oraclelinux9/**'
       - 'scripts/build-icinga2-oraclelinux9.sh'
       - 'scripts/install-ca-certificate.sh'
       - 'scripts/integration-test-icinga2-oraclelinux9.sh'
       - 'scripts/prepare_release.py'
       - 'scripts/select_icinga_source.py'
+      - 'scripts/*icinga-stack-oraclelinux9.sh'
+      - 'scripts/prepare_icinga_stack_release.py'
+      - 'scripts/publish_icinga_stack_release.sh'
       - 'tests/test_release.py'
+      - 'tests/test_icinga_stack_release.py'
 
 permissions:
   contents: read
@@ -55,6 +62,85 @@ jobs:
           path: .nrpe/icinga-publication/*
           if-no-files-found: error
           retention-days: 14
+      - name: Save verified core input for the stack
+        run: tar -C output -cf .nrpe/icinga-core-for-stack.tar icinga2-oraclelinux9
+      - uses: actions/upload-artifact@v7
+        with:
+          name: icinga-core-for-stack
+          path: .nrpe/icinga-core-for-stack.tar
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 14
+
+  stack:
+    name: Verify and package the full Icinga stack on OL9 x86_64
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NRPE_CA_PEM: ''
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v8
+        with:
+          name: icinga-core-for-stack
+          path: .nrpe/stack-input
+      - name: Build, install and test through Icinga DB Web
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          tar -C output -xf .nrpe/stack-input/icinga-core-for-stack.tar
+          docker compose -f compose.icinga-stack.yaml --profile integration build --pull \
+            icinga-stack-oraclelinux9 test-icinga-stack-oraclelinux9
+          docker compose -f compose.icinga-stack.yaml run --rm icinga-stack-oraclelinux9
+          docker compose -f compose.icinga-stack.yaml --profile integration run --rm test-icinga-stack-oraclelinux9
+      - name: Stage the stack RPMs, SRPMs, licenses and verification
+        env:
+          COMMIT: ${{ github.sha }}
+        run: >-
+          python3 scripts/prepare_icinga_stack_release.py
+          --commit "$COMMIT" --destination .nrpe/icinga-stack-publication
+      - uses: actions/upload-artifact@v7
+        with:
+          name: icinga-stack-oraclelinux9-release
+          path: .nrpe/icinga-stack-publication/*
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 14
+
+  publish-stack:
+    name: Publish the separate Icinga stack release
+    needs: stack
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: icinga-stack-oraclelinux9-release
+          path: release
+      - name: Verify, upload and publish the stack release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        working-directory: release
+        run: bash ../scripts/publish_icinga_stack_release.sh
 
   publish:
     name: Publish the separate Icinga release
