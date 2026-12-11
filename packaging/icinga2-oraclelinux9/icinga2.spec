@@ -1,7 +1,7 @@
 %global _lto_cflags %{nil}
 
 Name: icinga2
-Version: 2.16.7
+Version: @VERSION@
 Release: 1.nrpecustom%{?dist}
 Summary: Icinga 2 monitoring core for Oracle Linux 9
 License: GPL-3.0-or-later WITH cryptsetup-OpenSSL-exception AND MIT AND BSL-1.0 AND BSD-3-Clause AND LGPL-2.1-or-later

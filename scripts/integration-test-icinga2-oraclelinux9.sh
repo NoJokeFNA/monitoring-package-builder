@@ -10,7 +10,8 @@ binaries=(icinga2-*.x86_64.rpm)
 sources=(icinga2-*.src.rpm)
 (( ${#binaries[@]} == 1 && ${#sources[@]} == 1 ))
 [[ "$(rpm -qp --qf '%{SOURCERPM}' "${binaries[0]}")" == "${sources[0]}" ]]
-for item in icinga2.spec icinga2-2.16.7.tgz NOTICE.md BUILD-RECIPE-MIT.txt LGPL-2.1.txt; do
+version="$(rpm -qp --qf '%{VERSION}' "${binaries[0]}")"
+for item in icinga2.spec "icinga2-$version.tgz" NOTICE.md BUILD-RECIPE-MIT.txt LGPL-2.1.txt; do
     rpm -qpl "${sources[0]}" | grep -Fx "$item"
 done
 

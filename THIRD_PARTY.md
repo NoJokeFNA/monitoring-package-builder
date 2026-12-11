@@ -26,7 +26,7 @@ security policy are documented as compatibility context. Source and license
 hashes are bound by [the manifest](packaging/archlinux-source.json) and validated
 before release staging. Future versions require a renewed source/license review.
 
-## Optional Icinga 2.16.7 build
+## Optional Icinga 2 build
 
 The [Oracle Linux 9 target](docs/icinga2-oraclelinux9.md) uses the upstream
 archive from Icinga's public, signature-verified source RPM. The Icinga 2

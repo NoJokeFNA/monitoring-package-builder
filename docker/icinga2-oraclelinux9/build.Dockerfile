@@ -10,5 +10,5 @@ RUN --mount=type=secret,id=nrpe_ca_cert \
     && dnf clean all
 COPY packaging/icinga2-oraclelinux9/ /opt/nrpe/packaging/
 COPY LICENSE /opt/nrpe/packaging/BUILD-RECIPE-MIT.txt
-COPY scripts/build-icinga2-oraclelinux9.sh /opt/nrpe/scripts/
+COPY scripts/build-icinga2-oraclelinux9.sh scripts/select_icinga_source.py /opt/nrpe/scripts/
 ENTRYPOINT ["bash", "/opt/nrpe/scripts/build-icinga2-oraclelinux9.sh"]
