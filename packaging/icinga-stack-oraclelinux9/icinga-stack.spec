@@ -1,7 +1,7 @@
 Name: icinga-stack
 Version: 1
 Release: 1.nrpecustom%{?dist}
-Summary: Install the native Icinga server stack on Oracle Linux
+Summary: Install the native Icinga server stack on Enterprise Linux
 License: MIT
 URL: https://github.com/NoJokeFNA/monitoring-package-builder
 Source0: STACK-NOTICE.md

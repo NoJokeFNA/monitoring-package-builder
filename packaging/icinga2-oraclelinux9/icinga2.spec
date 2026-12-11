@@ -3,7 +3,7 @@
 Name: icinga2
 Version: @VERSION@
 Release: 1.nrpecustom%{?dist}
-Summary: Icinga 2 monitoring core for Oracle Linux
+Summary: Icinga 2 monitoring core for Enterprise Linux
 License: GPL-3.0-or-later WITH cryptsetup-OpenSSL-exception AND MIT AND BSL-1.0 AND BSD-3-Clause AND LGPL-2.1-or-later
 URL: https://icinga.com/
 Source0: icinga2-%{version}.tgz

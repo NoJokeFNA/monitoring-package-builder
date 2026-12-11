@@ -2,7 +2,7 @@
 
 Build and test Linux packages for monitoring software. The project rebuilds
 NRPE for Debian and SUSE Linux Enterprise Server (SLES) and includes optional
-builds for NRPE on Arch Linux and Icinga on Oracle Linux 9 and 10. Use the
+builds for NRPE on Arch Linux and Icinga on Enterprise Linux. Use the
 keyboard-driven menu or the scriptable CLI to build and verify packages in
 isolated containers.
 
@@ -114,8 +114,9 @@ standard NRPE release bundle. Master merges publish it in a
 [separate release](docs/icinga2-oraclelinux9.md#automatic-release).
 
 The full Icinga stack is also available as a native Compose build for
-[Oracle Linux 9](docs/icinga-stack-oraclelinux9.md) and
-[Oracle Linux 10](docs/icinga-stack-oraclelinux10.md).
+[Oracle Linux 9](docs/icinga-stack-oraclelinux9.md),
+[Oracle Linux 10](docs/icinga-stack-oraclelinux10.md), and
+[AlmaLinux and Rocky Linux 9 and 10](docs/icinga-stack-el.md).
 
 Target availability depends on distribution repositories and image availability.
 A listed target is not a promise of ongoing upstream security maintenance. In

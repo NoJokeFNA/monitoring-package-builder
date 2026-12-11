@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-. /etc/os-release
-oracle_major=${VERSION_ID%%.*}
-[[ "$ID" == ol && "$oracle_major" =~ ^(9|10)$ && "$(uname -m)" == x86_64 ]]
+. /opt/nrpe/scripts/icinga-el-platform.sh
 
-release=1.nrpecustom.el$oracle_major
-destination=/output/icinga2-oraclelinux$oracle_major
+release=1.nrpecustom.el$el_major
+target=icinga2-$el_platform$el_major
+destination=/output/$target
 release_api=https://api.github.com/repos/Icinga/icinga2/releases/latest
 source_index=https://packages.icinga.com/fedora/44/release/src/icinga2/
 curl_options=(-fsSL --retry 3 --connect-timeout 15 --proto '=https' --proto-redir '=https')
@@ -38,18 +37,18 @@ archive="icinga2-$version.tgz"
 )
 source_sha="$(sha256sum < "rpm/SOURCES/$archive")"
 cp /opt/nrpe/packaging/{NOTICE.md,BUILD-RECIPE-MIT.txt,LGPL-2.1.txt} rpm/SOURCES/
-if [[ "$oracle_major" == 10 ]]; then
-    sed -i '1s/ 9$//' rpm/SOURCES/NOTICE.md
+if [[ "$el_platform$el_major" != oraclelinux9 ]]; then
+    sed -i '1s/ for Oracle Linux 9$//' rpm/SOURCES/NOTICE.md
 fi
 sed "s/^Version: @VERSION@$/Version: $version/" /opt/nrpe/packaging/icinga2.spec > icinga2.spec
-rpmbuild -ba --define "_topdir $work/rpm" --define "dist .el$oracle_major" \
+rpmbuild -ba --define "_topdir $work/rpm" --define "dist .el$el_major" \
     --define 'debug_package %{nil}' icinga2.spec
 
 binary="icinga2-$version-$release.x86_64.rpm"
 source="icinga2-$version-$release.src.rpm"
 [[ "$(rpm -qp --qf '%{NAME} %{VERSION} %{RELEASE} %{ARCH} %{SOURCERPM}' "rpm/RPMS/x86_64/$binary")" == "icinga2 $version $release x86_64 $source" ]]
 [[ "$(rpm -qp --qf '%{NAME} %{VERSION} %{RELEASE}' "rpm/SRPMS/$source")" == "icinga2 $version $release" ]]
-stage="$(mktemp -d "/output/.icinga2-oraclelinux$oracle_major-stage.XXXXXXXX")"
+stage="$(mktemp -d "/output/.$target-stage.XXXXXXXX")"
 chmod 755 "$stage"
 mkdir "$stage/licenses"
 cp "rpm/RPMS/x86_64/$binary" "rpm/SRPMS/$source" "$stage/"
