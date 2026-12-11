@@ -1,0 +1,15 @@
+{
+  "reviewed_upstream_version": "2.16.7",
+  "files": {
+    "licenses/BUILD-RECIPE-MIT.txt": "bfafe4569433a4d90ab0589e0ebcb0c6aae2d79c1f423dc22d3951414243c4b3",
+    "licenses/LICENSE.md": "cc5470feed66192387f06ae93aed0bd4fefae5a5fd7c1e54a4acf4ea64f1028b",
+    "licenses/NOTICE.md": "6be82ed77c23bbef6eb219bded036bedb378eead0231e020219864e6541eead1",
+    "licenses/execvpe/LGPL-2.1.txt": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+    "licenses/execvpe/NOTICE": "e9b3afa0ce7e5e7cbe4d7f58f98e8596cb5533b098b131e5c5618e577d0a047b",
+    "licenses/mmatch/NOTICE": "d371e346efbf5b5314519c77bdeff5dc9d6b01aa3f6e9624d237aef83e31d182",
+    "licenses/nlohmann_json/LICENSE": "50be9457e5c9faaba5e60d9c73f8eabe9e0737a2d9c3e58357d856661862c18e",
+    "licenses/opentelemetry-proto/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "licenses/socketpair/NOTICE": "6c0daba67fa0c9c02ca185c9f9fe6b31078867499e7a93247a68f390acf027ea",
+    "licenses/utf8cpp/LICENSE": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+  }
+}

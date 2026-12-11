@@ -6,12 +6,12 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from nrpe_cli.release import assemble, assemble_arch, prepare_target
+from nrpe_cli.release import assemble, assemble_arch, assemble_icinga, prepare_target
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['target', 'assemble', 'arch'])
+    parser.add_argument('mode', choices=['target', 'assemble', 'arch', 'icinga'])
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--commit', required=True)
     parser.add_argument('--target')
@@ -23,6 +23,9 @@ def main():
     elif args.mode == 'arch':
         assemble_arch(args.root, args.commit, args.destination)
         print('PASS: explicitly optional Arch release assets staged')
+    elif args.mode == 'icinga':
+        assemble_icinga(args.root, args.commit, args.destination)
+        print('PASS: separate Icinga release assets staged')
     else:
         assemble(args.root, args.incoming, args.commit, args.destination)
         print('PASS: all five tested target archives, workflow source and notices staged')

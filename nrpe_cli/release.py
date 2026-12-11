@@ -37,8 +37,8 @@ def snapshot_assets(root, target):
 
 
 def verified_evidence(root, target, commit):
-    if target not in (*DEFAULT_TARGETS, 'archlinux'):
-        raise RuntimeError('Target is not supported by the NRPE release workflow: ' + target)
+    if target not in (*DEFAULT_TARGETS, 'archlinux', 'icinga2-oraclelinux9'):
+        raise RuntimeError('Target is not supported by the release workflow: ' + target)
     if not re.fullmatch('[0-9a-f]{40}', commit):
         raise RuntimeError('Invalid full commit SHA')
     identity = {'commit': commit, 'dirty': False}
@@ -203,7 +203,18 @@ def validate_sources(root, target, evidence, notices):
             sorted(allowed - set(evidence['assets'])), sorted(set(evidence['assets']) - allowed)))
 
 
+def public_archive_metadata(info):
+    info.uid = info.gid = 0
+    info.uname = info.gname = ''
+    info.mtime = 0
+    info.pax_headers = {}
+    info.mode = 0o644
+    return info
+
+
 def prepare_target(root, target, commit, destination):
+    if target == 'icinga2-oraclelinux9':
+        raise RuntimeError('Use the separate Icinga release preparation instead')
     evidence = verified_evidence(root, target, commit)
     destination.mkdir(parents=True, exist_ok=True)
     output = destination / ('nrpe-custom-' + target + '.tar.gz')
@@ -229,17 +240,10 @@ def prepare_target(root, target, commit, destination):
             raise RuntimeError('Assets changed during staging')
         try:
             with tarfile.open(output, 'w:gz') as archive:
-                def public_metadata(info):
-                    info.uid = info.gid = 0
-                    info.uname = info.gname = ''
-                    info.mtime = 0
-                    info.pax_headers = {}
-                    info.mode = 0o644
-                    return info
                 for path in sorted(stage.rglob('*')):
                     if path.is_file():
                         archive.add(path, arcname=target + '/' + path.relative_to(stage).as_posix(),
-                                    filter=public_metadata)
+                                    filter=public_archive_metadata)
             verify_archive(output, target, commit)
         except Exception:
             output.unlink(missing_ok=True)
@@ -363,3 +367,62 @@ def assemble_arch(root, commit, destination):
         digest(path) + '  ' + path.name + '\n' for path in sorted(destination.iterdir()) if path.is_file()))
     from .signing import check_assets
     check_assets(destination, profile='archlinux')
+
+
+def assemble_icinga(root, commit, destination):
+    """Stage an independently verified Icinga release with its corresponding source."""
+    target = 'icinga2-oraclelinux9'
+    evidence = verified_evidence(root, target, commit)
+    directory = root / 'output' / target
+    binary = evidence['artifact']['file']
+    version = re.fullmatch(r'([0-9]+\.[0-9]+\.[0-9]+)-[0-9]+\.nrpecustom\.el9',
+                           evidence['artifact']['version'])
+    if not version:
+        raise RuntimeError('Unexpected Oracle Linux 9 Icinga version or release')
+    version = version[1]
+    source = f"icinga2-{evidence['artifact']['version']}.src.rpm"
+    manifest = 'source-manifest.txt'
+    assets = evidence['assets']
+    licenses = {name: sha for name, sha in assets.items() if name.startswith('licenses/')}
+    expected = {binary, source, manifest, 'SHA256SUMS'} | licenses.keys()
+    if set(assets) != expected:
+        raise RuntimeError('Unexpected Icinga build outputs or missing corresponding sources')
+    reviewed = json.loads((root / 'packaging/icinga2-oraclelinux9/release-license-review.json')
+                          .read_text(encoding='utf-8'))['files']
+    if {name: sha for name, sha in licenses.items() if name != 'licenses/AUTHORS'} != reviewed:
+        raise RuntimeError('Icinga license notices changed and need review before publication')
+    upstream_release = f'Upstream release: https://github.com/Icinga/icinga2/releases/tag/v{version}'
+    if upstream_release not in (directory / manifest).read_text(encoding='utf-8').splitlines():
+        raise RuntimeError('Authenticated upstream release does not match the Icinga RPM version')
+
+    destination.mkdir(parents=True, exist_ok=False)
+    for name in (binary, source):
+        shutil.copyfile(directory / name, destination / name)
+        if digest(destination / name) != assets[name]:
+            raise RuntimeError('Icinga RPM or SRPM changed during staging')
+
+    notices = destination / f'icinga2-{version}-oraclelinux9-notices.tar.gz'
+    with tarfile.open(notices, 'w:gz') as archive:
+        for name in sorted(licenses.keys() | {manifest}):
+            archive.add(directory / name, arcname=name, recursive=False, filter=public_archive_metadata)
+    with tarfile.open(notices, 'r:gz') as archive:
+        members = archive.getmembers()
+        if (len(members) != len(licenses) + 1
+                or {member.name for member in members} != licenses.keys() | {manifest}):
+            raise RuntimeError('Icinga notice archive has missing or unexpected files')
+        for member in members:
+            if not member.isfile() or hashlib.sha256(archive.extractfile(member).read()).hexdigest() != assets[member.name]:
+                raise RuntimeError('Icinga license notices or source manifest changed during staging')
+
+    verification = destination / 'verification.json'
+    verification.write_text(json.dumps(evidence, indent=2) + '\n', encoding='utf-8')
+    (destination / 'SHA256SUMS').write_text(''.join(
+        f'{digest(path)}  {path.name}\n' for path in
+        (destination / binary, destination / source, notices, verification)), encoding='utf-8', newline='\n')
+    (destination / 'RELEASE_NOTES.md').write_text(
+        f'Icinga {version} core package for Oracle Linux 9 x86_64.\n\n'
+        f'Workflow commit: `{commit}`.\n\n'
+        'Includes the binary RPM, corresponding SRPM, license notices, source provenance and SHA-256 checksums.\n\n'
+        'Fresh DNF installation, configuration checks, systemd unit verification and local daemon startup passed.\n'
+        'The RPM is unsigned. The checks do not cover a systemd boot, upgrades or SELinux enforcing operation.\n',
+        encoding='utf-8')
