@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /usr/share/icingaweb2/bin/icingacli "$@"

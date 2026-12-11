@@ -23,3 +23,6 @@ local-certificates/
 /output/archlinux/
 /output/icinga2-oraclelinux9/
 /output/.icinga2-oraclelinux9-stage.*/
+/output/icinga-stack-oraclelinux9/
+/output/.icinga-stack-oraclelinux9-stage.*/
+/output/.icinga-stack-oraclelinux9.lock/
