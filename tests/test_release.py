@@ -174,7 +174,7 @@ class IcingaReleaseTests(unittest.TestCase):
             'nlohmann_json/LICENSE', 'opentelemetry-proto/LICENSE', 'socketpair/NOTICE',
             'utf8cpp/LICENSE',
         )
-        self.files.update({f'licenses/{name}': name.encode() for name in notice_paths})
+        self.files.update({f'licenses/{name}': (name + '\n').encode() for name in notice_paths})
         policy = self.root / 'packaging/icinga2-oraclelinux9/release-license-review.json'
         policy.parent.mkdir(parents=True)
         policy.write_text(json.dumps({'files': {
@@ -208,6 +208,7 @@ class IcingaReleaseTests(unittest.TestCase):
 
     def test_separate_assets_have_matching_source_reviewed_notices_and_checksums(self):
         self.files['licenses/AUTHORS'] = b'Updated contributors'
+        self.files['licenses/BUILD-RECIPE-MIT.txt'] = b'BUILD-RECIPE-MIT.txt\r\n'
         self.save_verified_run()
         self.assemble()
         notices = f'icinga2-{self.version}-oraclelinux9-notices.tar.gz'
@@ -223,6 +224,8 @@ class IcingaReleaseTests(unittest.TestCase):
         with tarfile.open(self.destination / notices) as archive:
             self.assertEqual(set(archive.getnames()), set(self.files) - {self.binary, self.source})
             self.assertEqual(archive.extractfile('licenses/AUTHORS').read(), b'Updated contributors')
+            self.assertEqual(archive.extractfile('licenses/BUILD-RECIPE-MIT.txt').read(),
+                             b'BUILD-RECIPE-MIT.txt\r\n')
 
     def test_changed_license_requires_review_even_after_a_passed_installation(self):
         self.files['licenses/LICENSE.md'] = b'Changed license terms'

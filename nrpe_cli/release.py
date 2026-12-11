@@ -389,7 +389,12 @@ def assemble_icinga(root, commit, destination):
         raise RuntimeError('Unexpected Icinga build outputs or missing corresponding sources')
     reviewed = json.loads((root / 'packaging/icinga2-oraclelinux9/release-license-review.json')
                           .read_text(encoding='utf-8'))['files']
-    if {name: sha for name, sha in licenses.items() if name != 'licenses/AUTHORS'} != reviewed:
+    # Compare license text independently of Git checkout line endings.
+    license_text_hashes = {
+        name: hashlib.sha256((directory / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+        for name in licenses if name != 'licenses/AUTHORS'
+    }
+    if license_text_hashes != reviewed:
         raise RuntimeError('Icinga license notices changed and need review before publication')
     upstream_release = f'Upstream release: https://github.com/Icinga/icinga2/releases/tag/v{version}'
     if upstream_release not in (directory / manifest).read_text(encoding='utf-8').splitlines():
