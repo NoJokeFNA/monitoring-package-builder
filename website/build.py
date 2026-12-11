@@ -27,11 +27,16 @@ from website.diagrams import render_diagrams
 from website.faq import render_faq
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = 'NoJokeFNA/nrpe-custom'
-BASE = '/nrpe-custom'
+PROJECT_NAME = 'Monitoring Package Builder'
+SLUG = 'monitoring-package-builder'
+REPOSITORY = 'NoJokeFNA/' + SLUG
+LEGACY_REPOSITORY = 'NoJokeFNA/nrpe-custom'
+BASE = '/' + SLUG
+SITE_OUTPUT = ROOT / '.nrpe/site' / SLUG
+GENERATOR = 'nrpe-custom-pages'
 GROUPS = (
     ('Getting started', ('overview', 'package-compatibility', 'package-reviews/2026-12-10', 'installation', 'workflow', 'faq')),
-    ('Build and diagnose', ('sles12sp3', 'archlinux', 'network', 'menu', 'local-cleanup', 'troubleshooting')),
+    ('Build and diagnose', ('sles12sp3', 'archlinux', 'icinga2-oraclelinux9', 'network', 'menu', 'local-cleanup', 'troubleshooting')),
     ('Deployment', ('configuration-examples', 'tls-validation', 'sles12sp3-deployment-checklist', 'updates-and-rollback', 'security', 'practical-validation')),
     ('Project reference', ('architecture', 'source-strategy', 'maintenance', 'releases', 'release-history',
                            'release-signing', 'release-plan', 'sles-license-review',
@@ -39,7 +44,8 @@ GROUPS = (
 )
 LABELS = {'overview': 'Overview', 'installation': 'Install a package', 'workflow': 'Build & verify',
           'package-compatibility': 'Package compatibility', 'package-reviews/2026-12-10': 'Test results', 'faq': 'Frequently asked questions', 'sles12sp3': 'SLES 12 SP3', 'archlinux': 'Arch Linux (optional)', 'network': 'Network & company CA',
-          'menu': 'Terminal menu', 'local-cleanup': 'Local cleanup', 'troubleshooting': 'Troubleshooting',
+          'icinga2-oraclelinux9': 'Icinga 2 on Oracle Linux 9', 'menu': 'Terminal menu',
+          'local-cleanup': 'Local cleanup', 'troubleshooting': 'Troubleshooting',
           'configuration-examples': 'Configuration examples', 'updates-and-rollback': 'Update & rollback',
           'tls-validation': 'Verify TLS & identity', 'security': 'Security', 'practical-validation': 'Validation limits', 'architecture': 'Architecture',
           'sles12sp3-deployment-checklist': 'SLES deployment checklist',
@@ -56,6 +62,18 @@ def identity(root):
         return sha, dirty
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
         return None, True
+
+
+def site_repository(root, remote='origin'):
+    try:
+        url = subprocess.check_output(['git', 'remote', 'get-url', '--push', remote],
+                                      cwd=root, text=True, stderr=subprocess.DEVNULL, timeout=10).strip()
+    except (OSError, subprocess.SubprocessError):
+        return REPOSITORY
+    legacy = r'(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)' + re.escape(LEGACY_REPOSITORY)
+    if re.fullmatch(legacy + r'(?:\.git)?/?', url, re.IGNORECASE):
+        return LEGACY_REPOSITORY
+    return REPOSITORY
 
 
 def sources(root):
@@ -86,7 +104,7 @@ class SiteLinks(Extension):
         md.treeprocessors.register(Links(md), 'site-links', 1)
 
 
-def render(root, source, pages, base, commit, diagram_assets):
+def render(root, source, pages, base, commit, diagram_assets, repository):
     text = (root / source).read_text(encoding='utf-8')
     title_match = re.search(r'^# (.+)$', text, re.M)
     title = title_match[1] if title_match else 'Project MIT license'
@@ -110,7 +128,7 @@ def render(root, source, pages, base, commit, diagram_assets):
             return base + '/notices/' + quote(target.name) + suffix
         # Build recipes and other repository-only references remain source links.
         mode = 'tree' if (root / target).is_dir() else 'blob'
-        return 'https://github.com/' + REPOSITORY + '/' + mode + '/' + (commit or 'develop') + '/' + quote(target.as_posix(), safe='/') + suffix
+        return 'https://github.com/' + repository + '/' + mode + '/' + (commit or 'develop') + '/' + quote(target.as_posix(), safe='/') + suffix
     converter = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc', 'md_in_html', SiteLinks()],
                                   extension_configs={'toc': {'toc_depth': '2-3'}}, output_format='html')
     converter.site_link = rewrite
@@ -153,16 +171,18 @@ def sidebar(pages, current, base):
     return ''.join(chunks)
 
 
-def template(name, **values):
-    return Template((ROOT / 'website/templates' / name).read_text(encoding='utf-8')).substitute(values)
+def template(name, repository=REPOSITORY, **values):
+    return Template((ROOT / 'website/templates' / name).read_text(encoding='utf-8')).substitute(
+        project_name=PROJECT_NAME, repository_url='https://github.com/' + repository, **values)
 
 
-def layout(title, content, pages, slug, base, toc='', source=None, commit=None, dirty=True, home=False):
+def layout(title, content, pages, slug, base, toc='', source=None, commit=None, dirty=True, home=False,
+           *, repository):
     esc = html.escape
     meta = ('Working copy' if dirty else 'Source ' + commit[:7]) if commit else 'Local preview'
     source_link = ''
     if source:
-        source_link = ('<a class="source-link" href="https://github.com/' + REPOSITORY + '/blob/'
+        source_link = ('<a class="source-link" href="https://github.com/' + repository + '/blob/'
                        + (commit or 'develop') + '/' + quote(source.as_posix(), safe='/')
                        + '">View this page on GitHub ↗︎</a>')
     editorial = slug == 'field-notes' or (slug.startswith('field-notes/')
@@ -182,12 +202,12 @@ def layout(title, content, pages, slug, base, toc='', source=None, commit=None, 
                         content=content, source_link=source_link, toc=toc, meta=esc(meta))
     toggle = '' if home or editorial else '<button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button>'
     header = template('header-' + ('home' if home else 'blog' if editorial else 'document') + '.html',
-                      base=base, search=template('search.html'))
+                      repository=repository, base=base, search=template('search.html'))
     return template('layout.html', title=esc(title), body=body, header=header,
                     meta=esc(meta), base=base, docs_toggle=toggle)
 
 
-def notes_index(stories, base):
+def notes_index(stories, base, repository):
     featured = next((s for s in stories if s[0] == 'field-notes/sles12-handshake'), None)
     if not featured:
         raise ValueError('The featured field note must exist in the canonical Markdown')
@@ -195,26 +215,27 @@ def notes_index(stories, base):
     others = ''.join('<a class="story-card" href="' + page_url(slug, base) + '"><h2>'
                      + html.escape(name) + '</h2><p>' + html.escape(description) + '</p></a>'
                      for slug, name, _, description in stories if slug != featured[0])
-    return template('notes.html', base=base, feature_title=html.escape(title),
+    return template('notes.html', repository=repository, base=base, feature_title=html.escape(title),
                     feature_meta=html.escape(label), feature_summary=html.escape(summary),
                     feature_date=html.escape(label.split('·')[1].strip().upper()),
                     more_notes=others)
 
 
-def homepage(base, root=ROOT):
+def homepage(base, root, repository):
     # Keep the supported-target data in the README, rather than a second table.
     readme = (root / 'README.md').read_text(encoding='utf-8')
     target_section = readme.split('## Supported targets\n', 1)[1].split('\n## ', 1)[0]
     rows = [line for line in target_section.splitlines() if line.startswith('|')]
     compact = ['| ' + ' | '.join(line.split('|')[1:4]) + ' |' for line in rows]
     supported_targets = markdown.markdown('\n'.join(compact), extensions=['tables'])
-    return template('home.html', supported_targets=supported_targets, base=base)
+    return template('home.html', repository=repository, supported_targets=supported_targets, base=base)
 
 
-def build(output, root=ROOT, base=BASE):
+def build(output, root=ROOT, base=BASE, *, repository=None):
     if not re.fullmatch(r'(?:/[A-Za-z0-9_.-]+)*', base.rstrip('/')):
         raise ValueError('Base path must be an absolute URL path without query or fragment')
     base = base.rstrip('/')
+    repository = repository or site_repository(root)
     if output.is_symlink() or (output.exists() and getattr(output.lstat(), 'st_file_attributes', 0) & 0x400):
         raise ValueError('Output must not be a symlink or reparse point')
     output = output.resolve()
@@ -224,7 +245,7 @@ def build(output, root=ROOT, base=BASE):
         raise ValueError('Use a dedicated output under .nrpe/site/<name> or outside the source checkout')
     if output.exists() and any(output.iterdir()):
         marker = output / 'site-manifest.json'
-        if not marker.is_file() or json.loads(marker.read_text()).get('generator') != 'nrpe-custom-pages':
+        if not marker.is_file() or json.loads(marker.read_text()).get('generator') != GENERATOR:
             raise ValueError('Refusing to replace a directory not owned by this site builder')
         owned = set(json.loads(marker.read_text())['files']) | {'site-manifest.json'}
         for path in output.rglob('*'):
@@ -248,18 +269,21 @@ def build(output, root=ROOT, base=BASE):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(data, encoding='utf-8')
         for source, slug in pages.items():
-            title, content, toc = render(root, source, pages, base, commit, diagram_assets)
-            write(slug, layout(title, content, pages, slug, base, toc, source, commit, dirty))
+            title, content, toc = render(root, source, pages, base, commit, diagram_assets, repository)
+            write(slug, layout(title, content, pages, slug, base, toc, source, commit, dirty,
+                               repository=repository))
             search.append({'title': title, 'url': page_url(slug, base), 'text': plain(content),
                            'section': 'Field notes' if slug.startswith('field-notes/') else 'Documentation'})
             if slug.startswith('field-notes/') and not slug.endswith('/contributing-a-note'):
                 paragraphs = re.findall(r'<p>(.*?)</p>', content, re.S)
                 stories.append((slug, title, plain(paragraphs[0]) if paragraphs else 'Field note',
                                 plain(paragraphs[1]) if len(paragraphs) > 1 else 'A reviewed report from actual troubleshooting.'))
-        notes = notes_index(stories, base)
-        write('field-notes', layout('Notes from the field', notes, pages, 'field-notes', base, commit=commit, dirty=dirty))
-        write('', layout('Custom NRPE builds. Clear, practical docs.', homepage(base, root), pages, '', base, commit=commit, dirty=dirty, home=True))
-        (stage / '404.html').write_text(layout('That page is not here', '<p>The address may have changed. <a href="' + page_url('overview', base) + '">Browse the documentation</a> or use search to find the next step.</p>', pages, '404', base, commit=commit, dirty=dirty), encoding='utf-8')
+        notes = notes_index(stories, base, repository)
+        write('field-notes', layout('Notes from the field', notes, pages, 'field-notes', base,
+                                    commit=commit, dirty=dirty, repository=repository))
+        write('', layout('Linux packages for monitoring', homepage(base, root, repository), pages, '', base,
+                         commit=commit, dirty=dirty, home=True, repository=repository))
+        (stage / '404.html').write_text(layout('That page is not here', '<p>The address may have changed. <a href="' + page_url('overview', base) + '">Browse the documentation</a> or use search to find the next step.</p>', pages, '404', base, commit=commit, dirty=dirty, repository=repository), encoding='utf-8')
         (stage / 'assets/search-index.json').write_text(json.dumps(search, ensure_ascii=False), encoding='utf-8')
         for filename, data in diagram_assets.items():
             (stage / 'assets' / filename).write_bytes(data)
@@ -271,7 +295,7 @@ def build(output, root=ROOT, base=BASE):
         (stage / '.nojekyll').touch()
         files = {p.relative_to(stage).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                  for p in sorted(stage.rglob('*')) if p.is_file()}
-        manifest = {'generator': 'nrpe-custom-pages', 'schema': 1, 'repository': REPOSITORY,
+        manifest = {'generator': GENERATOR, 'schema': 1, 'repository': repository,
                     'source_commit': commit, 'dirty': dirty, 'base_path': base,
                     'pages': len(pages) + 2, 'files': files}
         (stage / 'site-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
@@ -324,7 +348,7 @@ def validate(directory, base):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / '.nrpe/site/nrpe-custom')
+    parser.add_argument('--output', type=Path, default=SITE_OUTPUT)
     parser.add_argument('--base-path', default=BASE)
     args = parser.parse_args()
     manifest = build(args.output, base=args.base_path)

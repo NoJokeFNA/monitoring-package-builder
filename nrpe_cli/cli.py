@@ -1,4 +1,4 @@
-"""User-facing commands for the NRPE workflow."""
+"""User-facing commands for Monitoring Package Builder."""
 
 import argparse
 import os
@@ -110,7 +110,7 @@ def show_logs(root, run_id=None):
 
 
 def parser():
-    result = argparse.ArgumentParser(description="Build, test, and inspect custom NRPE packages.")
+    result = argparse.ArgumentParser(description="Build, test, and inspect Linux packages for monitoring software.")
     commands = result.add_subparsers(dest="action")
     for action, help_text in (
         ("build", "Build packages and check their exported artifacts"),
@@ -154,7 +154,7 @@ def parser():
 
 def main(argv=None, root=ROOT):
     if sys.version_info < (3, 11):
-        print("ERROR: NRPE Custom requires Python 3.11 or newer on the workstation.", file=sys.stderr)
+        print("ERROR: Monitoring Package Builder requires Python 3.11 or newer on the workstation.", file=sys.stderr)
         return 2
     argv = sys.argv[1:] if argv is None else argv
     if not argv and sys.stdin.isatty() and sys.stdout.isatty():

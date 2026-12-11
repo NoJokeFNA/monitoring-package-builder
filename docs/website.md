@@ -117,10 +117,10 @@ code batches during a build. It never downloads grammars while rendering. Missin
 Node/dependencies are build errors with installation guidance, not silent plain-
 text publication. CI audits both the npm lockfile and Python renderer requirements.
 
-Open `http://localhost:8000/nrpe-custom/`. On Windows use
+Open `http://localhost:8000/monitoring-package-builder/`. On Windows use
 `.nrpe\site-venv\Scripts\python.exe` for environment-local Python commands.
-The production base path is `/nrpe-custom`; builds for another path cannot be
-published by the guarded publisher. Rebuilds replace only a directory carrying
+The preview uses `/monitoring-package-builder`. The publisher checks the
+production path against the Git remote used for deployment. Rebuilds replace only a directory carrying
 this builder's manifest; arbitrary directories, unknown added files and the
 workflow-state root are refused. In-checkout output belongs under
 `.nrpe/site/<name>`, not `.nrpe` itself.
@@ -140,6 +140,10 @@ commit that should be shown on the website:
 .nrpe/site-venv/bin/python website/publish.py
 .nrpe/site-venv/bin/python website/publish.py --push
 ```
+
+While the GitHub repository still uses the `nrpe-custom` slug, build with
+`website/build.py --base-path /nrpe-custom` before previewing or publishing
+that deployment. The publisher checks both the repository and the base path.
 
 The default is a read-only preview. `--push` checks source identity, base path,
 all asset hashes and the human author/committer. A separate temporary Git index
@@ -162,8 +166,8 @@ The requested hosting source is **gh-pages**, repository root. In GitHub:
 3. Select **gh-pages**, **/ (root)**, then save.
 4. Wait for deployment and verify the homepage, FAQ and a deep link.
 
-The expected URL is `https://nojokefna.github.io/nrpe-custom/`. The repository
-visibility is managed by the owner and is not changed by the publisher. Pages
+The current site uses `https://nojokefna.github.io/nrpe-custom/`. The repository
+visibility is managed by the owner. Pages
 availability and site visibility depend on GitHub's plan and settings.
 Review content for public disclosure; never include private logs, actual
 infrastructure addresses or keys.
@@ -173,6 +177,27 @@ must complete setup in Settings. A pushed branch alone does not prove the
 website is live. Deployment and HTTP/browser checks must complete before
 claiming successful hosting. See
 [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+### Changing the repository URL
+
+The project name and preview path can be reviewed and integrated before
+changing the GitHub repository slug. Coordinate the rename and Pages
+publication because GitHub redirects the old repository URL and Git operations
+but does not redirect the project Pages URL.
+[GitHub repository rename behavior](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)
+
+1. After the rename changes are integrated, rename the repository to
+   `monitoring-package-builder` in GitHub Settings.
+2. Update the local remote with
+   `git remote set-url origin https://github.com/NoJokeFNA/monitoring-package-builder.git`.
+   Update the push URL too if it was configured separately.
+3. Build from the reviewed checkout with the default base path. Use the
+   publication preview and publish the reviewed site when authorized.
+4. Verify `https://nojokefna.github.io/monitoring-package-builder/` and a deep
+   link after deployment, then update any references to the previous Pages URL.
+
+The `nrpe.py` and `build.py` entry points, Docker image names, and existing
+package archive names and signing identities continue to work across the rename.
 
 
 ## Stylesheet maintenance

@@ -15,7 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.check_git_policy import check_author
-from website.build import BASE, REPOSITORY, identity, validate
+from website.build import GENERATOR, SITE_OUTPUT, identity, site_repository, validate
 
 
 def git(root, *arguments, **kwargs):
@@ -28,11 +28,13 @@ def publish(root, output, push=False, remote='origin'):
         raise RuntimeError('Publication requires a clean committed source checkout')
     if git(root, 'branch', '--show-current') not in ('develop', 'master'):
         raise RuntimeError('Integrate and review website sources in develop before publication')
+    repository = site_repository(root, remote)
+    base = '/' + repository.rsplit('/', 1)[1]
     manifest = json.loads((output / 'site-manifest.json').read_text(encoding='utf-8'))
-    if (manifest.get('generator') != 'nrpe-custom-pages' or manifest.get('source_commit') != commit
-            or manifest.get('dirty') is not False or manifest.get('base_path') != BASE
-            or manifest.get('repository') != REPOSITORY):
-        raise RuntimeError('Rebuild from this exact clean source commit with the production base path')
+    if (manifest.get('generator') != GENERATOR or manifest.get('source_commit') != commit
+            or manifest.get('dirty') is not False or manifest.get('base_path') != base
+            or manifest.get('repository') != repository):
+        raise RuntimeError('Rebuild from this exact clean source commit with the production base path ' + base)
     files, actual = manifest['files'], set()
     for path in [output, *output.rglob('*')]:
         info = path.lstat()
@@ -47,7 +49,7 @@ def publish(root, output, push=False, remote='origin'):
             raise RuntimeError('Unsafe deployment filename')
         if hashlib.sha256((output / name).read_bytes()).hexdigest() != expected:
             raise RuntimeError('Deployment asset changed since build: ' + name)
-    validate(output, BASE)
+    validate(output, base)
     message = 'docs(pages): publish documentation from ' + commit[:12]
     for kind in ('AUTHOR', 'COMMITTER'):
         ident = git(root, 'var', 'GIT_' + kind + '_IDENT')
@@ -84,7 +86,7 @@ def publish(root, output, push=False, remote='origin'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory', type=Path, default=ROOT / '.nrpe/site/nrpe-custom')
+    parser.add_argument('--directory', type=Path, default=SITE_OUTPUT)
     parser.add_argument('--push', action='store_true')
     args = parser.parse_args()
     publish(ROOT, args.directory, args.push)
