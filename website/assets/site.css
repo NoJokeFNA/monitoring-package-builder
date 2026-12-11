@@ -346,6 +346,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .header-source:hover{
   color:var(--paper)
 }
+.header-package-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
 .header-download{
   font-size:16px;
   line-height:24px;
@@ -360,6 +365,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   background:#1c6be8;
   text-decoration:none;
   color:var(--paper)
+}
+.header-install{
+  background:#303038
 }
 .search-label{
   display:flex;
@@ -1196,6 +1204,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 }
 .product-actions{
   display:flex;
+  flex-wrap:wrap;
   align-items:center;
   gap:22px;
   margin-bottom:58px
@@ -1602,12 +1611,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .header-tools{
   display:contents
 }
+.header-package-actions{
+  grid-column:1/-1
+}
 .header-download{
-  grid-row:1;
-  grid-column:2;
   font-size:13px;
-  padding:7px 16px;
-  justify-self:end
+  padding:7px 16px
 }
 .search-label{
   grid-column:1/-1;
@@ -1817,7 +1826,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   margin-bottom:30px
 }
 .product-actions{
-  display:block;
+  gap:12px;
   margin-bottom:38px
 }
 .product-actions .button{
@@ -1826,8 +1835,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   padding:12px 22px
 }
 .product-actions span{
-  display:block;
-  margin-top:16px;
+  flex-basis:100%;
   font-size:12px
 }
 .product-screen{

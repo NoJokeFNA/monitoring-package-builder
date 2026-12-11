@@ -108,7 +108,7 @@ from `all` and the five-target release bundle. Select it explicitly after
 reviewing the linked security and installation notes.
 
 **Optional:** [`icinga2-oraclelinux9`](docs/icinga2-oraclelinux9.md) builds
-Icinga 2.16.7 as a native Oracle Linux 9 x86_64 RPM with matching source RPM
+the latest stable Icinga 2 as a native Oracle Linux 9 x86_64 RPM with matching source RPM
 and license notices. Select it explicitly. It is outside `all` and the
 standard NRPE release bundle.
 
