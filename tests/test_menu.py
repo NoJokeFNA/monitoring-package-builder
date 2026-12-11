@@ -68,7 +68,7 @@ class MenuWorkflowTests(unittest.TestCase):
         browse.return_value = fixture
         self.assertEqual(menu.workflow(self.root, 'test'),
                          ['test', 'debian12', '--ca-cert', str(fixture)])
-        self.assertIn(str(fixture), choose.call_args.args[0])
+        self.assertIn(f'Company CA [manual]: {menu.compact(fixture)}', choose.call_args.args[0])
 
     @patch('nrpe_cli.menu.pause')
     @patch('nrpe_cli.menu.choose', side_effect=['doctor', 'status', 'quit'])

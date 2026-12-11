@@ -88,7 +88,7 @@ class MenuPathTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             self.assertEqual(menu.workflow(self.root, 'test'),
                              ['test', 'debian12', '--ca-cert', str(fixture)])
-        self.assertIn(str(fixture), choose.call_args.args[0])
+        self.assertIn(f'Company CA [manual]: {menu.compact(fixture)}', choose.call_args.args[0])
 
 
 @unittest.skipIf(terminal_prompt is None, 'Install requirements-menu.txt for terminal input tests')
