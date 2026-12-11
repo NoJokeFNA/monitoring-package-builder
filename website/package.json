@@ -6,8 +6,8 @@
     "node": ">=24 <25"
   },
   "devDependencies": {
-    "shiki": "4.6.0",
-    "mermaid": "12.3.0",
-    "puppeteer": "25.16.0"
+    "shiki": "4.6.1",
+    "mermaid": "12.4.1",
+    "puppeteer": "26.0.0"
   }
 }
