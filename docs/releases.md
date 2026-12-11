@@ -6,6 +6,10 @@ releases. Release-relevant PRs run the build and archive checks without publishi
 manual workflow dispatch is validation-only unless the optional Arch publication
 input below is explicitly enabled.
 
+A [separate Icinga workflow](../.github/workflows/icinga2-oraclelinux9.yml)
+builds and publishes Icinga for Oracle Linux 9 x86_64 on each master push.
+See the [Icinga release assets and review gate](icinga2-oraclelinux9.md#automatic-release).
+
 The [optional Arch target](archlinux.md) has a separate validation-only workflow
 and source-complete build artifact. It is excluded from the five-target bundle
 and automatic release publication. Arch publication is an explicit maintainer action: manually dispatch this

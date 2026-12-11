@@ -40,8 +40,24 @@ The Fedora feed supplies the source archive. Compilation and runtime
 dependencies come from Oracle Linux 9. The build requires a signature from
 the pinned Icinga key and checks the package identity before extracting code.
 If the matching signed source RPM is unavailable, the build fails and can be
-retried once the feed publishes it. Test and review packaging and licenses for
-new upstream versions before distributing any new binary.
+retried once the feed publishes it.
+
+## Automatic release
+
+Each merge into `master` triggers the
+[Icinga release workflow](../.github/workflows/icinga2-oraclelinux9.yml).
+It builds the latest stable source and runs the installation test on a fresh
+Oracle Linux 9 x86_64 container. It prepares the RPM, matching SRPM, notices
+archive, verification report and SHA-256 manifest from that exact Git commit.
+Only the master push job can publish. It uploads a GitHub release draft,
+downloads the uploaded assets, and checks their digests before publishing the
+separate release. The NRPE release remains the repository's latest release.
+
+The release compares packaged license notices with the
+[reviewed license inventory](../packaging/icinga2-oraclelinux9/release-license-review.json).
+A change to the notices requires review before publication. Update the inventory
+after reviewing the changes in the corresponding upstream source. If an upload
+leaves an incomplete draft, inspect it before rerunning the workflow.
 
 ## Files and licensing
 
