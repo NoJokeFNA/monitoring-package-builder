@@ -46,6 +46,26 @@ Icinga DB Web view of the same host. Services run inside the disposable
 container. Test a real systemd boot, SELinux enforcing operation, upgrades
 and rollback separately before production use.
 
+## Automatic release
+
+Each push to master runs the core and full-stack builds in GitHub Actions.
+The stack job reuses the verified Icinga 2 RPM and SRPM from the same run and
+installs the full stack in a fresh OL9 container before packaging the release.
+Pull requests with build changes and manual workflow runs validate the stack
+and produce a downloadable workflow artifact.
+
+After a successful master build, the workflow uploads the ZIP, a SHA-256
+manifest and the test report to a draft release. It downloads and verifies
+the assets before publishing the separate GitHub release tagged
+<code>icinga-stack-ol9-build-&lt;commit&gt;</code>. The ZIP contains the RPMs,
+their matching SRPMs, license notices, source provenance and package checksums.
+Verify both levels after downloading the files.
+
+    sha256sum --strict -c SHA256SUMS
+    unzip icinga-stack-ol9-x86_64.zip
+    cd icinga-stack-oraclelinux9
+    sha256sum --strict -c SHA256SUMS
+
 ## Install on a fresh OL9 x86_64 host
 
 Copy the complete output directory from a trusted source. Check the files
