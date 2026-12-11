@@ -56,6 +56,9 @@ dnf -y "${epel_options[@]}" --repofrompath="icinga-stack-local,file://$work/repo
     --setopt=icinga-stack-local.gpgcheck=0 --setopt=install_weak_deps=False install icinga-stack
 rpm -q "${required[@]}"
 rpm -q "$datastore"
+for plugin in disk dummy http load ping procs ssh swap users; do
+    test -x "/usr/lib64/nagios/plugins/check_$plugin"
+done
 for rpm in "${binaries[@]}"; do
     name="$(rpm -qp --qf '%{NAME}' "$rpm")"
     [[ "$(rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}.rpm' "$name")" == "$rpm" ]]

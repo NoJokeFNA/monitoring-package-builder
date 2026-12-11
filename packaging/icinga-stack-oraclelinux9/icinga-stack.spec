@@ -1,6 +1,6 @@
 Name: icinga-stack
 Version: 1
-Release: 1.nrpecustom%{?dist}
+Release: 2.nrpecustom%{?dist}
 Summary: Install the native Icinga server stack on Enterprise Linux
 License: MIT
 URL: https://github.com/NoJokeFNA/monitoring-package-builder
@@ -18,6 +18,8 @@ Requires: redis >= 6.2
 %endif
 Requires: mariadb-server >= 10.2.2
 Requires: nagios-plugins-dummy, nagios-plugins-ping, nagios-plugins-load
+Requires: nagios-plugins-disk, nagios-plugins-http, nagios-plugins-procs
+Requires: nagios-plugins-ssh, nagios-plugins-swap, nagios-plugins-users
 
 %description
 Installs Icinga 2, Icinga DB, Icinga Web and the Icinga DB Web module,
