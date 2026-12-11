@@ -1,4 +1,4 @@
-# Oracle Linux 9 Icinga stack
+# Oracle Linux Icinga stack
 
 The project MIT license covers the locally authored RPM recipes and integration
 scripts. The Icinga components and their dependencies retain their respective

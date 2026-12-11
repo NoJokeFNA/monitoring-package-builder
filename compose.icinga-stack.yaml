@@ -23,6 +23,48 @@ services:
     image: nrpe-custom-test:icinga-stack-oraclelinux9
     volumes:
       - ./output/icinga-stack-oraclelinux9:/packages:ro
+  icinga2-oraclelinux10:
+    platform: linux/amd64
+    profiles: [oraclelinux10]
+    build:
+      context: .
+      dockerfile: docker/icinga2-oraclelinux9/build.Dockerfile
+      secrets: [nrpe_ca_cert]
+      args:
+        ORACLE_MAJOR: "10"
+        NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
+    image: nrpe-custom-builder:icinga2-oraclelinux10
+    environment:
+      CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
+    volumes:
+      - ./output:/output
+  icinga-stack-oraclelinux10:
+    platform: linux/amd64
+    profiles: [oraclelinux10]
+    build:
+      context: .
+      dockerfile: docker/icinga-stack-oraclelinux9/build.Dockerfile
+      secrets: [nrpe_ca_cert]
+      args:
+        ORACLE_MAJOR: "10"
+        NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
+    image: nrpe-custom-builder:icinga-stack-oraclelinux10
+    volumes:
+      - ./output:/output
+      - ./output/icinga2-oraclelinux10:/core:ro
+  test-icinga-stack-oraclelinux10:
+    platform: linux/amd64
+    profiles: [integration]
+    build:
+      context: .
+      dockerfile: docker/icinga-stack-oraclelinux9/test.Dockerfile
+      secrets: [nrpe_ca_cert]
+      args:
+        ORACLE_MAJOR: "10"
+        NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
+    image: nrpe-custom-test:icinga-stack-oraclelinux10
+    volumes:
+      - ./output/icinga-stack-oraclelinux10:/packages:ro
 secrets:
   nrpe_ca_cert:
     environment: NRPE_CA_PEM

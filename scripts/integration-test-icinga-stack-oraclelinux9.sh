@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 . /etc/os-release
-[[ "$ID" == ol && "${VERSION_ID%%.*}" == 9 && "$(uname -m)" == x86_64 ]]
+oracle_major=${VERSION_ID%%.*}
+[[ "$ID" == ol && "$oracle_major" =~ ^(9|10)$ && "$(uname -m)" == x86_64 ]]
+if [[ "$oracle_major" == 10 ]]; then
+    datastore=valkey
+    epel_options=()  # The OL10 release package enables the matching EPEL repository.
+else
+    datastore=redis
+    epel_options=(--enablerepo=ol9_developer_EPEL)
+fi
 shopt -s nullglob
 work="$(mktemp -d)"
 chmod 0755 "$work"
@@ -31,6 +39,7 @@ sources=(*.src.rpm)
 required=(icinga2 icingadb icingaweb2 icingadb-web icinga-php-library icinga-php-thirdparty icinga-php-legacy icinga-l10n icinga-stack)
 (( ${#binaries[@]} == ${#required[@]} && ${#sources[@]} == ${#required[@]} ))
 for rpm in "${binaries[@]}"; do
+    [[ "$rpm" == *.el"$oracle_major".*.rpm ]]
     source="$(rpm -qp --qf '%{SOURCERPM}' "$rpm")"
     name="$(rpm -qp --qf '%{NAME}' "$rpm")"
     [[ -f "$source" && "$(rpm -qp --qf '%{NAME} %{SOURCEPACKAGE}' "$source")" == "$name 1" ]]
@@ -40,9 +49,10 @@ done
 mkdir "$work/repo"
 cp -- "${binaries[@]}" "$work/repo/"
 createrepo_c "$work/repo"
-dnf -y --enablerepo=ol9_developer_EPEL --repofrompath="icinga-stack-local,file://$work/repo" \
+dnf -y "${epel_options[@]}" --repofrompath="icinga-stack-local,file://$work/repo" \
     --setopt=icinga-stack-local.gpgcheck=0 --setopt=install_weak_deps=False install icinga-stack
 rpm -q "${required[@]}"
+rpm -q "$datastore"
 for rpm in "${binaries[@]}"; do
     name="$(rpm -qp --qf '%{NAME}' "$rpm")"
     [[ "$(rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}.rpm' "$name")" == "$rpm" ]]
@@ -52,7 +62,7 @@ icingadb --version
 icingacli --version
 icingacli module list | grep -Ei 'icingadb.*enabled|enabled.*icingadb'
 php -r 'exit(PHP_VERSION_ID < 80300 || !extension_loaded("pdo_mysql") || !extension_loaded("intl"));'
-systemd-analyze verify --man=no /usr/lib/systemd/system/{icinga2,icingadb,httpd,php-fpm,redis,mariadb}.service
+systemd-analyze verify --man=no /usr/lib/systemd/system/{icinga2,icingadb,httpd,php-fpm,"$datastore",mariadb}.service
 
 wait_for() {
     local label=$1
@@ -80,8 +90,8 @@ socket="$work/mysql/server.sock"
 start mariadb mariadbd --user=mysql --datadir="$work/mysql" --bind-address=127.0.0.1 --port=3306 \
     --socket="$socket" --pid-file="$work/mysql/server.pid"
 wait_for MariaDB mariadb-admin --socket="$socket" ping
-start redis redis-server --bind 127.0.0.1 --port 6379 --save '' --appendonly no --dir "$work"
-wait_for Redis redis-cli ping
+start "$datastore" "$datastore-server" --bind 127.0.0.1 --port 6379 --save '' --appendonly no --dir "$work"
+wait_for "$datastore" "$datastore-cli" ping
 sql() {
     mariadb --socket="$socket" -N "$@"
 }
@@ -154,8 +164,8 @@ start icingadb runuser -u icingadb -- /usr/bin/icingadb --config /etc/icingadb/c
 host_synced() {
     [[ "$(sql icingadb -e "SELECT COUNT(*) FROM host_state JOIN host ON host.id = host_state.host_id WHERE host.name='stack-smoke-host'")" == 1 ]]
 }
-wait_for 'Icinga Core to Redis to MariaDB data flow' host_synced
-echo 'PASS: Icinga 2 monitoring data reached MariaDB through Redis and Icinga DB'
+wait_for "Icinga Core to $datastore to MariaDB data flow" host_synced
+printf 'PASS: Icinga 2 monitoring data reached MariaDB through %s and Icinga DB\n' "$datastore"
 
 install -d -m2770 -g icingaweb2 /etc/icingaweb2/modules/icingadb
 cat > /etc/icingaweb2/config.ini <<'INI'

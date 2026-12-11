@@ -1,4 +1,4 @@
-# Icinga 2 for Oracle Linux 9
+# Icinga 2 for Oracle Linux
 
 This is an unofficial build of Icinga 2. Icinga 2 is copyright Icinga GmbH
 and its contributors and distributed under GPL version 3 or later. Preserve
