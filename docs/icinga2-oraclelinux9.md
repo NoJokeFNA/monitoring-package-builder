@@ -4,6 +4,9 @@ The optional `icinga2-oraclelinux9` target builds the latest stable Icinga 2
 release for Oracle Linux 9 x86_64. Select it explicitly. It is outside `all`
 and the standard NRPE release bundle.
 
+For Icinga DB, Icinga Web and the Icinga DB Web module, see the
+[full Oracle Linux 9 stack](icinga-stack-oraclelinux9.md).
+
 ## Install a published package
 
 Download the binary RPM, corresponding source RPM, notices archive,

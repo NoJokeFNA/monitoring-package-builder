@@ -39,6 +39,17 @@ mmatch code and the LGPL-2.1-or-later execvpe fallback. This target disables
 OpenTelemetry. The matching SRPM includes the exact source archive and the
 independently authored MIT RPM recipe.
 
+## Optional Icinga stack for Oracle Linux 9
+
+The separate stack builds Icinga DB (GPL-2.0-only), Icinga Web and Icinga DB
+Web (GPL-3.0-or-later) from the signed upstream source RPMs. It includes the
+upstream Icinga PHP library and legacy library (MIT), the PHP third-party
+bundle with per-component notices, and Icinga localization (GPL-2.0-only).
+Icinga DB's corresponding source RPM includes its Go dependencies with their
+original license files. The PHP source RPMs preserve the upstream bundled
+libraries and their notices. The project MIT license covers the locally
+authored recipes, metapackage and integration scripts.
+
 ## Components in generated packages and sources
 
 | Component | Evidence inspected | Findings and remaining work |
