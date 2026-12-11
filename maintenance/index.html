@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Support and maintenance policy</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p>This independent open-source workflow has best-effort maintenance, without an
 SLA, guaranteed response times, enterprise support rights, or an extension of a
 distribution's lifecycle. See the <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">warranty notice</a>.</p>
@@ -105,7 +108,7 @@ for current upstream maintenance status. An archived target that still builds
 does not necessarily receive dependency security fixes. Never silently substitute
 another suite, SLES service pack, or Leap packages to preserve a passing result.</p>
 <h2 id="automated-dependency-monitoring">Automated dependency monitoring</h2>
-<p><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/.github/dependabot.yml">Dependabot</a> checks Python requirements, locked website
+<p><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/.github/dependabot.yml">Dependabot</a> checks Python requirements, locked website
 npm dependencies and GitHub Actions version tags weekly and proposes update PRs into <code>develop</code>, without automatic
 merging. Genuine Dependabot PRs may merge into develop after review under the
 <a href="/monitoring-package-builder/git-workflow/">Git policy</a>.
@@ -118,13 +121,13 @@ selected by the maintainer. Dependabot proposes major-version changes through PR
 compatible updates within the selected upstream major tag are picked up directly.
 The repository owner may need to enable Actions/Dependabot in GitHub settings;
 checkout configuration does not override those settings.</p>
-<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/.github/workflows/dependency-audit.yml">dependency audit</a> runs weekly,
+<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/.github/workflows/dependency-audit.yml">dependency audit</a> runs weekly,
 on relevant requirement changes, and manually. Pinned <code>pip-audit</code> checks menu
 requirements and resolved dependencies against published advisories. Findings
 and collection failures fail the job. It does not scan NRPE C code, DEB/RPM
 contents, system libraries, container images or SLES repositories. A clean result
 is not a security certification.</p>
-<p>The separate <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/.github/workflows/website.yml">website check</a> audits
+<p>The separate <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/.github/workflows/website.yml">website check</a> audits
 <code>requirements-website.txt</code> and validates generated documentation and publication
 guards. The renderer is isolated from the NRPE CLI/menu environment.</p>
 <p>To reproduce the audit using Python 3.11+ in an isolated development environment:</p>
@@ -155,7 +158,7 @@ review date. Record later reviews separately rather than overwriting that eviden
 <p>For every new package-compatibility review, resolve the latest stable upstream
 release and record its tag/date/source digest. Compare that release separately
 from the latest candidate in each OS release's refreshed native repositories.
-Follow the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/validation/README.md#version-selection-for-each-new-review">research procedure</a>.
+Follow the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/validation/README.md#version-selection-for-each-new-review">research procedure</a>.
 Old dated results must not be presented as a current-latest claim. A newer
 upstream release triggers review; it does not silently replace native packaging.</p>
 <p>Debian discovers its suite's official source version at build time. <code>--pull</code>
@@ -190,7 +193,7 @@ argument support from the OS family alone.</p>
 <p>The <a href="/monitoring-package-builder/package-reviews/2026-10-30/">30 October 2026 package review</a> adds five
 regular-package runtime probes and records current Arch source and FreeBSD source/binary findings.
 These are separate from the project custom-package release matrix.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/maintenance.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/maintenance.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -214,7 +217,7 @@ These are separate from the project custom-package release matrix.</p></article>
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

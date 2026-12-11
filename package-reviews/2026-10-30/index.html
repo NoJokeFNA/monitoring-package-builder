@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Distribution NRPE package review: 30 October 2026</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p>Use <strong><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a></strong> for the patch decision.
 This dated test report records exact versions, methods, results and remaining
 limits; it is the evidence behind that overview, not a second support matrix.</p>
@@ -170,7 +173,7 @@ packages and regular NRPE packages through normal verified APT repositories.
 Extract the verified release into two separate temporary directories. Run
 <code>./configure --with-nrpe-user=nagios --with-nrpe-group=nagios --with-ssl-lib=/usr/lib/x86_64-linux-gnu</code>,
 adding <code>--enable-command-args</code> only for the second build, then <code>make -j2 all</code>.
-Run the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/validation/README.md#version-selection-for-each-new-review">probe</a>
+Run the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/validation/README.md#version-selection-for-each-new-review">probe</a>
 with explicit server/client paths to each build's <code>src/nrpe</code> and <code>src/check_nrpe</code>.
 No command-argument option is passed for the default build; the earlier FreeBSD
 finding explains why an explicit disable option is not an equivalent control in
@@ -188,15 +191,15 @@ identities in the JSON evidence and discard the container after the probe.</p>
    NRPE. Package authenticity/dependency checks were not disabled.</li>
 <li>Record OS, exact installed versions, package origin/source where exposed,
    daemon/client versions and SHA-256 hashes. The
-   <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/package-reviews/2026-10-30.json">machine-readable record</a> retains image identities and these
+   <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/package-reviews/2026-10-30.json">machine-readable record</a> retains image identities and these
    observed binary hashes. Binary hashes are not package archive signatures.</li>
 <li>Use a real package-provided service account and temporary configuration,
    with a foreground daemon bound only to <code>127.0.0.1:15666</code>. Disable Bash
    command substitution. Test a fixed <code>/bin/echo</code> baseline before each policy,
    then a command with the controlled <code>$ARG1$</code> / <code>$ARG2$</code> pair.</li>
 <li>Stop only the probe's daemon, remove its temporary files and discard the
-   container. The reusable <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/validation/probe-installed-nrpe.sh">protocol helper</a>
-   and <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/validation/README.md">its requirements</a> document the equivalent
+   container. The reusable <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/validation/probe-installed-nrpe.sh">protocol helper</a>
+   and <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/validation/README.md">its requirements</a> document the equivalent
    check without installing packages or changing packaged configuration.</li>
 </ol>
 <p>The base image digest is recorded, but package repositories were live and not
@@ -382,7 +385,7 @@ policies over certificate-authenticated TLS with the negative controls above.</p
   release or derivative. Prioritize an actual missing feature over adding targets
   whose regular packages already provide the needed capability.</li>
 </ul></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/package-reviews/2026-10-30.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/package-reviews/2026-10-30.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -412,7 +415,7 @@ policies over certificate-authenticated TLS with the negative controls above.</p
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

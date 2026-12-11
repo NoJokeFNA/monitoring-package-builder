@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Optional Arch Linux package</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p><code>archlinux</code> builds a native x86_64 package from the latest reviewed stable NRPE
 release, currently <strong>4.2.0</strong>, with compiled command-argument support. It is an
 explicit opt-in target and is <strong>excluded from <code>all</code> and the five-target release
@@ -78,7 +81,7 @@ repository-signature checks. Company CAs can remain in local builder/test image
 layers; do not distribute those images without the appropriate approval.</p>
 <p>The builder uses the official Arch base-devel image, fully refreshes its matching
 rolling repositories, and runs <code>makepkg</code> as an unprivileged account. It compares
-the latest stable upstream release with <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/archlinux-source.json">the reviewed manifest</a>.
+the latest stable upstream release with <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/archlinux-source.json">the reviewed manifest</a>.
 A new upstream release fails for source, license and native-package review; it
 does not silently keep using a stale version or publish unreviewed sources.
 No packages are installed on the workstation host.</p>
@@ -179,7 +182,7 @@ reboot, rollback, firewall and production Nagios/plugin behavior remain separate
 <a href="/monitoring-package-builder/practical-validation/">host validation</a> tasks. These tests are not a complete
 security audit. The build is repeatable, not bit-for-bit reproducible: live Arch
 repository transactions and base images can change.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/archlinux.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/archlinux.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -203,7 +206,7 @@ repository transactions and base images can change.</p></article>
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

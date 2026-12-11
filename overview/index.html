@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Monitoring Package Builder</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p>Build and test Linux packages for monitoring software. The project rebuilds
 NRPE for Debian and SUSE Linux Enterprise Server (SLES) and includes optional
 builds for NRPE on Arch Linux and Icinga 2 on Oracle Linux 9. Use the
@@ -166,7 +169,7 @@ argument-security policy, keeps arguments disabled by default, and is excluded
 from <code>all</code> and the five-target release bundle. Select it explicitly after
 reviewing the linked security and installation notes.</p>
 <p><strong>Optional:</strong> <a href="/monitoring-package-builder/icinga2-oraclelinux9/"><code>icinga2-oraclelinux9</code></a> builds
-Icinga 2.16.7 as a native Oracle Linux 9 x86_64 RPM with matching source RPM
+the latest stable Icinga 2 as a native Oracle Linux 9 x86_64 RPM with matching source RPM
 and license notices. Select it explicitly. It is outside <code>all</code> and the
 standard NRPE release bundle.</p>
 <p>Target availability depends on distribution repositories and image availability.
@@ -329,7 +332,7 @@ These checks do not replace package builds and runtime integration tests.</p>
 <li><a href="/monitoring-package-builder/updates-and-rollback/">Updates and rollback</a>: retain packages/configuration and recover deployments.</li>
 <li><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a>: fixed checks, TLS and restricted argument profiles.</li>
 <li><a href="/monitoring-package-builder/maintenance/">Support and maintenance</a>: verification boundaries, dependencies and source updates.</li>
-<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docker/README.md">Container layout</a>: separate build/test recipes under <code>docker/</code>.</li>
+<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docker/README.md">Container layout</a>: separate build/test recipes under <code>docker/</code>.</li>
 <li><a href="/monitoring-package-builder/git-workflow/">Git workflow</a>: human authorship, integration, promotion and guarded branch cleanup.</li>
 <li><a href="/monitoring-package-builder/releases/">Release automation</a>: per-master-push packages, sources, licenses and verification.</li>
 <li><a href="/monitoring-package-builder/architecture/">Architecture</a>: control flow and every script's purpose.</li>
@@ -348,7 +351,7 @@ These checks do not replace package builds and runtime integration tests.</p>
 <p>These recipes provide a repeatable workflow, not a claim of bit-for-bit
 reproducibility. Sources, image tags, and repositories can change. Review
 upstream security updates and retain provenance with the artifacts you deploy.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/README.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/README.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -375,7 +378,7 @@ upstream security updates and retain provenance with the artifacts you deploy.</
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

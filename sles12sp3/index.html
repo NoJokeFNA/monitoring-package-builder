@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>SLES 12 SP3 RPM target</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p>The affected deployment is <strong>SLES 12 SP3</strong>, confirmed by <code>/etc/os-release</code> on
 2026-10-28. Its original package is NRPE <code>2.15-4.24</code>, linked to
 <code>libssl.so.1.0.0</code> and <code>libcrypto.so.1.0.0</code>. The target is <code>sles12sp3</code>.</p>
@@ -64,7 +67,7 @@ OpenSSL 1.0.2j. <code>SLES_BASE_IMAGE</code> can select an approved equivalent, 
 native guard rejects other distributions/releases and requires the OpenSSL 1.0
 ABI. The runtime image contains no compiler or preinstalled NRPE server.</p>
 <p>The historical image has no configured repositories and the old SP3 backports
-index is empty. Instead, the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-bootstrap.json">bootstrap manifest</a>
+index is empty. Instead, the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/sles12sp3-bootstrap.json">bootstrap manifest</a>
 pins original SLE-12 GA/SP3 Server and SDK RPMs available through SUSE's public
 OBS API. Each entry records its original URL, size, SHA-256, name, version,
 architecture, vendor and SUSE signing key.</p>
@@ -80,16 +83,16 @@ or accepted by this workflow. No system OpenSSL replacement is required.</p>
 compiled/packaged by SLES 12's own tools. An ISO is not required by this workflow.</p>
 <h2 id="sources-and-package-identities">Sources and package identities</h2>
 <ul>
-<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-source.json">NRPE</a>: reviewed immutable OBS revision
+<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/sles12sp3-source.json">NRPE</a>: reviewed immutable OBS revision
   <code>835292739a5736a9d8f0460f670b6f15</code>, version <code>4.1.1</code>, local Release <code>0.withargs1</code>.
   Command arguments remain compiled in, runtime-disabled by default; Bash command
   substitution stays disabled. This is a native rebuild, not a reproduction of
   the old installed NRPE 2.15 package.</li>
-<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-macros-source.json">Nagios build macros</a>: immutable OBS
+<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/sles12sp3-macros-source.json">Nagios build macros</a>: immutable OBS
   revision <code>a911087cc73b87e04465861110d43754</code>, version <code>0.14-0</code>, built natively.
   The upstream spec explicitly supports SLES 12. This build dependency is not
   faked or supplied by an incompatible binary.</li>
-<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-user-source.json">Nagios user package</a>: pinned original
+<li><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/sles12sp3-user-source.json">Nagios user package</a>: pinned original
   <code>system-user-nagios 1.0.0-0</code>, built natively after the macros. Existing users
   and groups are handled by the original package scripts.</li>
 </ul>
@@ -142,7 +145,7 @@ and <a href="/monitoring-package-builder/practical-validation/">practical valida
 support end as 2019-06-30 and LTSS end as 2022-06-30. This is a requested legacy
 compatibility build, not extended vendor maintenance or certification. Historical
 package/image availability can change and does not guarantee security support.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/sles12sp3.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/sles12sp3.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -165,7 +168,7 @@ package/image availability can change and does not guarantee security support.</
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Third-party provenance and license inventory</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p>This inventory records evidence inspected during release and website preparation
 on 2026-10-27 through 2026-10-30. It is not a completed redistribution approval. The root <a href="/monitoring-package-builder/license/">MIT
 license</a> applies to independently authored project code and
@@ -67,9 +70,9 @@ GPL, LEGAL and actual upstream license-output notices. The independently authore
 Arch recipe, service, sysusers and installation notice are project MIT code;
 they do not copy or relicense the AUR recipe. The AUR paths and historical Arch
 security policy are documented as compatibility context. Source and license
-hashes are bound by <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/archlinux-source.json">the manifest</a> and validated
+hashes are bound by <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/archlinux-source.json">the manifest</a> and validated
 before release staging. Future versions require a renewed source/license review.</p>
-<h2 id="optional-icinga-2167-build">Optional Icinga 2.16.7 build</h2>
+<h2 id="optional-icinga-2-build">Optional Icinga 2 build</h2>
 <p>The <a href="/monitoring-package-builder/icinga2-oraclelinux9/">Oracle Linux 9 target</a> uses the upstream
 archive from Icinga's public, signature-verified source RPM. The Icinga 2
 Core is GPL-3.0-or-later, with the upstream OpenSSL exception where applicable.
@@ -97,7 +100,7 @@ independently authored MIT RPM recipe.</p>
 </tr>
 <tr>
 <td>SLES NRPE <code>4.1.1</code></td>
-<td><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-source.json">Pinned source manifest</a>, revision <code>835292739a5736a9d8f0460f670b6f15</code>; actual upstream archive, modified spec and existing custom binary's license output</td>
+<td><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/sles12sp3-source.json">Pinned source manifest</a>, revision <code>835292739a5736a9d8f0460f670b6f15</code>; actual upstream archive, modified spec and existing custom binary's license output</td>
 <td><strong>Resolved:</strong> <code>src/utils.c:display_license()</code> explicitly allows compilation, linking and use with OpenSSL and grants GPLv2-or-later. This is evidence from the SLES source itself. The earlier search missed the word "exemption". Preserve the <a href="/monitoring-package-builder/license-notices/">upstream notice and full GPL text</a>; see the <a href="/monitoring-package-builder/sles-license-review/">source review</a>.</td>
 </tr>
 <tr>
@@ -127,7 +130,7 @@ independently authored MIT RPM recipe.</p>
 </tr>
 <tr>
 <td><code>system-user-nagios</code> <code>1.0.0-0</code></td>
-<td><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-user-source.json">Pinned manifest</a>, revision <code>b979817ae6424675519c86e80add617a</code>; actual original spec extracted from the source RPM and hash-verified</td>
+<td><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/packaging/sles12sp3-user-source.json">Pinned manifest</a>, revision <code>b979817ae6424675519c86e80add617a</code>; actual original spec extracted from the source RPM and hash-verified</td>
 <td><strong>Resolved:</strong> the source spec itself explicitly declares MIT and retains the SUSE LLC 2024 copyright/licensing header. The missing standalone full text is supplied as a <a href="/monitoring-package-builder/notices/system-user-nagios-MIT.txt">downstream companion notice</a>, not represented as an original upstream file or a new project license grant. Preserve the spec and README and include that notice in release assets.</td>
 </tr>
 </tbody>
@@ -257,13 +260,13 @@ JetBrains Mono Regular/Bold from the <a href="https://github.com/JetBrains/JetBr
 is additionally served locally under SIL OFL 1.1, with its full notice retained
 as <code>website/assets/JetBrainsMono-OFL.txt</code>. Font files are unmodified. No JetBrains
 logos or illustrations are distributed.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/THIRD_PARTY.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/THIRD_PARTY.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
 <ul>
 <li><a href="#optional-arch-nrpe-420-review">Optional Arch NRPE 4.2.0 review</a></li>
-<li><a href="#optional-icinga-2167-build">Optional Icinga 2.16.7 build</a></li>
+<li><a href="#optional-icinga-2-build">Optional Icinga 2 build</a></li>
 <li><a href="#components-in-generated-packages-and-sources">Components in generated packages and sources</a></li>
 <li><a href="#host-only-optional-menu-dependencies">Host-only optional menu dependencies</a></li>
 <li><a href="#build-and-runtime-dependencies">Build and runtime dependencies</a></li>
@@ -283,7 +286,7 @@ logos or illustrations are distributed.</p></article>
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

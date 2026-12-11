@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Oracle Linux 9 NRPE package review (10 December 2026)</h1>
-      <p class="article-meta">Source ee79c1c</p>
+      <p class="article-meta">Source 86f239a</p>
       <article class="prose"><p><strong>Oracle Linux 9.9 x86_64 needs no custom build for the tested NRPE
 command arguments and certificate-authenticated TLS 1.2.</strong> Oracle's
 <code>ol9_developer_EPEL</code> provided <code>nrpe</code> and <code>nagios-plugins-nrpe</code>, both at
@@ -90,7 +93,7 @@ the configured checks require remote arguments, and keep
 <li><code>/usr/sbin/nrpe</code>: <code>21a37141f0b1064d32b2605d8e441f7d726301c65be7434529001b582237ab08</code></li>
 <li><code>/usr/lib64/nagios/plugins/check_nrpe</code>: <code>3a30e66104e53f8bb74cefe83a6787488957957b25ef77cf4d24bef8cd1ee582</code></li>
 </ul>
-<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/validation/README.md">package probe</a> passed fixed-command baselines
+<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/validation/README.md">package probe</a> passed fixed-command baselines
 over TLS 1.2 under both argument policies. With <code>dont_blame_nrpe=0</code>, the
 argument-bearing request was rejected (exit 3). With <code>1</code>, it returned
 <code>NRPE_ARG_PROBE:ALPHA:BETA</code> (exit 0). The client rejected an unrelated server
@@ -168,7 +171,7 @@ The probe used each build's <code>src/nrpe</code> and <code>src/check_nrpe</code
 <p>All protocol tests used IPv4 loopback and temporary certificates with no
 published ports. Systemd boot, SELinux enforcement, production TLS and plugin
 configuration, upgrades and rollback remain untested.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/package-reviews/2026-12-10.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/package-reviews/2026-12-10.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -190,7 +193,7 @@ configuration, upgrades and rollback remain untested.</p></article>
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

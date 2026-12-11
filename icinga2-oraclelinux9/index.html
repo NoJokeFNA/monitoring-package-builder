@@ -22,7 +22,10 @@
 </a>
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+</div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -46,59 +49,69 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Icinga 2 for Oracle Linux 9</h1>
-      <p class="article-meta">Source ee79c1c</p>
-      <article class="prose"><p>The optional <code>icinga2-oraclelinux9</code> target builds Icinga 2.16.7 for
-Oracle Linux 9 x86_64. It uses Oracle Linux containers and public inputs.
-Select it explicitly. It is outside <code>all</code> and the standard NRPE release bundle.</p>
+      <p class="article-meta">Source 86f239a</p>
+      <article class="prose"><p>The optional <code>icinga2-oraclelinux9</code> target builds the latest stable Icinga 2
+release for Oracle Linux 9 x86_64. Select it explicitly. It is outside <code>all</code>
+and the standard NRPE release bundle.</p>
+<h2 id="install-a-published-package">Install a published package</h2>
+<p>Download the binary RPM, corresponding source RPM, notices archive,
+<code>verification.json</code> and <code>SHA256SUMS</code> from the
+<a href="https://github.com/NoJokeFNA/monitoring-package-builder/releases?q=Icinga+2">project's Icinga releases</a>
+into a directory containing only that release's files. On Oracle Linux 9
+x86_64, verify the downloads and install the binary:</p>
+<pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ffa657">sha256sum</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--strict</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--check</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">SHA256SUMS</span><span class="syntax-fg-e6edf3"> &amp;&amp;</span>
+<span class="syntax-fg-e6edf3">    </span><span class="syntax-fg-ffa657">sudo</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">dnf</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">install</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">./icinga2-</span><span class="syntax-fg-79c0ff">*</span><span class="syntax-fg-a5d6ff">.el9.x86_64.rpm</span>
+<span class="syntax-fg-ffa657">sudo</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icinga2</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">daemon</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">-C</span>
+<span class="syntax-fg-ffa657">sudo</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">systemctl</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">enable</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--now</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icinga2</span>
+</code></pre>
+<p>The build produces a core RPM with the Icinga DB output feature and a systemd
+unit. MySQL/PostgreSQL IDO and OpenTelemetry are disabled. Plugins, Icinga DB
+and Icinga Web are separately installed products. Replacing an existing vendor
+installation with its split RPMs requires a separate migration and upgrade test.</p>
+<h2 id="build-the-latest-stable-release">Build the latest stable release</h2>
 <pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ffa657">python3</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">nrpe.py</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">verify</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icinga2-oraclelinux9</span>
 </code></pre>
 <p>Compilation uses two jobs by default. For a builder with more memory, set
-<code>CMAKE_BUILD_PARALLEL_LEVEL</code> in the shell before starting the workflow.</p>
-<p>The build produces a single core RPM with the Icinga DB output feature and
-a systemd unit. MySQL/PostgreSQL IDO and OpenTelemetry are disabled. Plugins,
-Icinga DB and Icinga Web are separately installed products. The package is
-intended for a fresh installation. Replacing an existing vendor installation
-with its split RPMs requires a separate migration and upgrade test.</p>
+<code>CMAKE_BUILD_PARALLEL_LEVEL</code> in the shell before starting the workflow. Use
+<code>--rebuild</code> to replace an existing package output explicitly.</p>
+<p>The builder reads the current <a href="https://github.com/Icinga/icinga2/releases/latest">stable upstream release</a>
+and looks for its matching source RPM in the <a href="https://packages.icinga.com/fedora/44/release/src/icinga2/">public Icinga source feed</a>.
+The Fedora feed supplies the source archive. Compilation and runtime
+dependencies come from Oracle Linux 9. The build requires a signature from
+the pinned Icinga key and checks the package identity before extracting code.
+If the matching signed source RPM is unavailable, the build fails and can be
+retried once the feed publishes it. Test and review packaging and licenses for
+new upstream versions before distributing any new binary.</p>
 <h2 id="files-and-licensing">Files and licensing</h2>
-<p>Find these files in <code>output/icinga2-oraclelinux9/</code>:</p>
-<ul>
-<li><code>icinga2-2.16.7-1.nrpecustom.el9.x86_64.rpm</code> with the core program and
-  configuration.</li>
-<li><code>icinga2-2.16.7-1.nrpecustom.el9.src.rpm</code> with the identical upstream
-  archive, RPM recipe and notice files.</li>
-<li><code>licenses/</code>, <code>source-manifest.txt</code> and <code>SHA256SUMS</code>.</li>
-</ul>
-<p>The builder checks the SHA-256 and signature of the
-<a href="https://packages.icinga.com/fedora/44/release/src/icinga2/icinga2-2.16.7-1.fc44.src.rpm">public Icinga source RPM</a>
-against the <a href="https://packages.icinga.com/fedora/44/release/">published signing identity</a>.
-It takes the verified source archive from that RPM. The RPM recipe in this
-repository builds against Oracle Linux 9 libraries. Binary dependencies come
-from Oracle Linux, with CodeReady Builder enabled during compilation.</p>
-<p>Icinga 2.16.7 is GPL-3.0-or-later with the upstream OpenSSL exception where
+<p>The files in <code>output/icinga2-oraclelinux9/</code> include the binary RPM, its matching
+SRPM, <code>licenses/</code>, <code>source-manifest.txt</code> and <code>SHA256SUMS</code>. The two RPM names
+record the actual version. The source manifest records the upstream release,
+source RPM, source and archive SHA-256 digests, and signing key. The generated
+SRPM contains the identical upstream archive, RPM recipe and notice files.</p>
+<p>Icinga 2 is GPL-3.0-or-later with the upstream OpenSSL exception where
 applicable. The archive retains its original file notices. The project MIT
-license covers the independently authored build recipe. If you distribute a
-binary RPM, provide the matching complete source RPM and notices with it.
-See the <a href="/monitoring-package-builder/third-party/">license inventory</a> and
-<a href="https://github.com/Icinga/icinga2/blob/v2.16.7/README.md#license">upstream license</a>.</p>
+license covers the independently authored build recipe. Distribute the matching
+complete source RPM and notices with any binary release. See the
+<a href="/monitoring-package-builder/third-party/">license inventory</a>. The generated binary RPM is unsigned.</p>
 <h2 id="installation-test">Installation test</h2>
-<p>The workflow first verifies the artifact checksums. It then installs the
-binary with DNF in a separate Oracle Linux 9 container, checks its installed
-identity and service account, verifies the systemd unit and runs
-<code>icinga2 daemon -C</code> on the packaged configuration. It starts and stops the
-daemon with a temporary local configuration and no API listener. To repeat
-these checks against the existing output:</p>
+<p>The workflow first verifies the artifact checksums. It installs the binary
+with DNF in a separate Oracle Linux 9 container, checks its installed identity
+and service account, verifies the systemd unit and runs <code>icinga2 daemon -C</code>
+on the packaged configuration. It starts and stops the daemon with a
+temporary local configuration and no API listener. To repeat these checks
+against the existing output:</p>
 <pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ffa657">python3</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">nrpe.py</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">test</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icinga2-oraclelinux9</span>
 </code></pre>
-<p>This validates a fresh package transaction and a local daemon run. A real
-systemd boot, SELinux enforcing operation, distributed connections, upgrade and
-rollback require separate tests. The package does not include an Icinga-specific
-SELinux policy. The generated RPM is unsigned. Use the project's SHA-256
-manifest to verify a local copy from a trusted source.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/icinga2-oraclelinux9.md">View this page on GitHub ↗︎</a>
+<p>Real systemd boot, SELinux enforcing operation, distributed connections,
+upgrade and rollback require separate tests. The package does not include an
+Icinga-specific SELinux policy.</p></article>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/icinga2-oraclelinux9.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
 <ul>
+<li><a href="#install-a-published-package">Install a published package</a></li>
+<li><a href="#build-the-latest-stable-release">Build the latest stable release</a></li>
 <li><a href="#files-and-licensing">Files and licensing</a></li>
 <li><a href="#installation-test">Installation test</a></li>
 </ul>
@@ -115,7 +128,7 @@ manifest to verify a local copy from a trusted source.</p></article>
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source ee79c1c</span>
+<span>Source 86f239a</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
