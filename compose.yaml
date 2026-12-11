@@ -8,6 +8,18 @@ x-nrpe-build: &nrpe-build
       target: /output
 
 services:
+  icinga2-oraclelinux9:
+    <<: *nrpe-build
+    profiles: [optional]
+    build:
+      context: .
+      dockerfile: docker/icinga2-oraclelinux9/build.Dockerfile
+      secrets: [nrpe_ca_cert]
+      args:
+        NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
+    image: nrpe-custom-builder:icinga2-oraclelinux9
+    environment:
+      CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
   archlinux:
     <<: *nrpe-build
     profiles: [optional]

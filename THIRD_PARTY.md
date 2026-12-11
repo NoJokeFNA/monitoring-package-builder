@@ -26,6 +26,19 @@ security policy are documented as compatibility context. Source and license
 hashes are bound by [the manifest](packaging/archlinux-source.json) and validated
 before release staging. Future versions require a renewed source/license review.
 
+## Optional Icinga 2.16.7 build
+
+The [Oracle Linux 9 target](docs/icinga2-oraclelinux9.md) uses the upstream
+archive from Icinga's public, signature-verified source RPM. The Icinga 2
+Core is GPL-3.0-or-later, with the upstream OpenSSL exception where applicable.
+The source archive preserves file-level and vendored dependency notices.
+The accompanying licenses include MIT for nlohmann/json, Boost Software
+License 1.0 for utf8cpp and Apache 2.0 for the OpenTelemetry Protocol sources.
+The notices include the BSD 3-Clause socketpair code, the GPL-1.0-or-later
+mmatch code and the LGPL-2.1-or-later execvpe fallback. This target disables
+OpenTelemetry. The matching SRPM includes the exact source archive and the
+independently authored MIT RPM recipe.
+
 ## Components in generated packages and sources
 
 | Component | Evidence inspected | Findings and remaining work |

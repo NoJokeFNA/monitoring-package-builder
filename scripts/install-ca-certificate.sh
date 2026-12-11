@@ -27,7 +27,7 @@ case "$ID" in
       cat "$certificate" >> /etc/ssl/certs/ca-certificates.crt
     fi
     ;;
-  arch)
+  arch|ol)
     install -D -m 0644 "$certificate" /etc/ca-certificates/trust-source/anchors/nrpe-custom-company.pem
     update-ca-trust
     ;;

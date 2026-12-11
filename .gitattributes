@@ -7,3 +7,5 @@ Dockerfile.* text eol=lf
 *.yaml text eol=lf
 *.yml text eol=lf
 *.md text eol=lf
+packaging/icinga2-oraclelinux9/icinga2.spec text eol=lf
+packaging/icinga2-oraclelinux9/LGPL-2.1.txt text eol=lf
