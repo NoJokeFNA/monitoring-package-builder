@@ -7,6 +7,9 @@ MariaDB, Apache, PHP 8.3 and the basic monitoring plugins come from Oracle
 Linux 9 repositories. Director and other optional Icinga modules are outside
 this stack.
 
+An [Oracle Linux 10 target](icinga-stack-oraclelinux10.md) builds the same
+components natively and uses Valkey for the Redis protocol.
+
 ## Build and verify
 
 Run from the checkout on a workstation with Docker Compose. First build
