@@ -148,3 +148,95 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'five'):
                 release.assemble(self.root, incoming, self.commit, self.root / 'final')
         self.assertFalse((self.root / 'final').exists())
+
+
+class IcingaReleaseTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.commit = 'b' * 40
+        self.identity = {'commit': self.commit, 'dirty': False}
+        self.target = 'icinga2-oraclelinux9'
+        self.directory = self.root / 'output' / self.target
+        self.version = '2.17.10'
+        self.binary = f'icinga2-{self.version}-1.nrpecustom.el9.x86_64.rpm'
+        self.source = f'icinga2-{self.version}-1.nrpecustom.el9.src.rpm'
+        self.files = {
+            self.binary: b'binary', self.source: b'corresponding source',
+            'source-manifest.txt': (
+                f'Upstream release: https://github.com/Icinga/icinga2/releases/tag/v{self.version}\n'.encode()
+            ),
+        }
+        notice_paths = (
+            'AUTHORS', 'BUILD-RECIPE-MIT.txt', 'LICENSE.md', 'NOTICE.md',
+            'execvpe/LGPL-2.1.txt', 'execvpe/NOTICE', 'mmatch/NOTICE',
+            'nlohmann_json/LICENSE', 'opentelemetry-proto/LICENSE', 'socketpair/NOTICE',
+            'utf8cpp/LICENSE',
+        )
+        self.files.update({f'licenses/{name}': (name + '\n').encode() for name in notice_paths})
+        policy = self.root / 'packaging/icinga2-oraclelinux9/release-license-review.json'
+        policy.parent.mkdir(parents=True)
+        policy.write_text(json.dumps({'files': {
+            name: hashlib.sha256(data).hexdigest() for name, data in self.files.items()
+            if name.startswith('licenses/') and name != 'licenses/AUTHORS'
+        }}), encoding='utf-8')
+        self.destination = self.root / 'release'
+
+    def save_verified_run(self):
+        for name, data in self.files.items():
+            path = self.directory / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        (self.directory / 'SHA256SUMS').write_text(''.join(
+            f'{hashlib.sha256(data).hexdigest()}  {name}\n' for name, data in self.files.items()
+        ), encoding='utf-8')
+        result = dict.fromkeys(('build', 'package', 'test'), 'passed')
+        result['artifact'] = state.artifact(self.root, self.target)
+        result['release_assets'] = release.snapshot_assets(self.root, self.target)
+        directory = self.root / '.nrpe/runs/icinga-verify'
+        directory.mkdir(parents=True, exist_ok=True)
+        state.save_report(directory, {
+            'schema': 1, 'id': 'icinga-verify', 'action': 'verify', 'status': 'passed', 'exit_code': 0,
+            'workflow_before': self.identity, 'workflow_after': self.identity,
+            'targets': {self.target: result},
+        })
+
+    def assemble(self):
+        with patch('nrpe_cli.release.workflow_identity', return_value=self.identity):
+            release.assemble_icinga(self.root, self.commit, self.destination)
+
+    def test_separate_assets_have_matching_source_reviewed_notices_and_checksums(self):
+        self.files['licenses/AUTHORS'] = b'Updated contributors'
+        self.files['licenses/BUILD-RECIPE-MIT.txt'] = b'BUILD-RECIPE-MIT.txt\r\n'
+        self.save_verified_run()
+        self.assemble()
+        notices = f'icinga2-{self.version}-oraclelinux9-notices.tar.gz'
+        names = {self.binary, self.source, notices, 'verification.json'}
+        self.assertEqual({path.name for path in self.destination.iterdir()},
+                         names | {'RELEASE_NOTES.md', 'SHA256SUMS'})
+        self.assertEqual((self.destination / 'SHA256SUMS').read_text().splitlines(), [
+            f'{release.digest(self.destination / name)}  {name}'
+            for name in (self.binary, self.source, notices, 'verification.json')
+        ])
+        self.assertEqual(json.loads((self.destination / 'verification.json').read_text())['commit'],
+                         self.commit)
+        with tarfile.open(self.destination / notices) as archive:
+            self.assertEqual(set(archive.getnames()), set(self.files) - {self.binary, self.source})
+            self.assertEqual(archive.extractfile('licenses/AUTHORS').read(), b'Updated contributors')
+            self.assertEqual(archive.extractfile('licenses/BUILD-RECIPE-MIT.txt').read(),
+                             b'BUILD-RECIPE-MIT.txt\r\n')
+
+    def test_changed_license_requires_review_even_after_a_passed_installation(self):
+        self.files['licenses/LICENSE.md'] = b'Changed license terms'
+        self.save_verified_run()
+        with self.assertRaisesRegex(RuntimeError, 'license notices changed'):
+            self.assemble()
+        self.assertFalse(self.destination.exists())
+
+    def test_mismatched_upstream_release_cannot_be_published(self):
+        self.files['source-manifest.txt'] = b'Upstream release: https://example.invalid/other\n'
+        self.save_verified_run()
+        with self.assertRaisesRegex(RuntimeError, 'does not match'):
+            self.assemble()
+        self.assertFalse(self.destination.exists())
