@@ -13,7 +13,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from website.build import ROOT as PROJECT, build, validate
+from website.build import BASE, LEGACY_REPOSITORY, PROJECT_NAME, REPOSITORY, ROOT as PROJECT, build, validate
 from website.publish import publish, git
 
 
@@ -26,11 +26,12 @@ class SiteTests(unittest.TestCase):
 
     def test_every_source_page_and_anchor_resolves_at_project_base(self):
         manifest = build(self.output)
-        validate(self.output, '/nrpe-custom')
+        validate(self.output, BASE)
         self.assertGreaterEqual(manifest['pages'], 32)
         home = (self.output / 'index.html').read_text()
-        self.assertIn('The right NRPE build.', home)
-        self.assertIn('/nrpe-custom/faq/', home)
+        self.assertIn(PROJECT_NAME, home)
+        self.assertIn(BASE + '/faq/', home)
+        self.assertIn(BASE + '/icinga2-oraclelinux9/', home)
         faq = (self.output / 'faq/index.html').read_text()
         self.assertIn('class="faq-question"', faq)
         self.assertIn('Which SLES version does this project target?', faq)
@@ -61,14 +62,14 @@ class SiteTests(unittest.TestCase):
         entry = next(page for page in search if page['url'].endswith('/local-cleanup/'))
         self.assertIn('--apply', entry['text'])
         self.assertIn('maintenance guard', entry['text'])
-        self.assertTrue(all(page['url'].startswith('/nrpe-custom/') for page in search))
+        self.assertTrue(all(page['url'].startswith(BASE + '/') for page in search))
 
     def test_missing_internal_anchor_is_a_build_validation_error(self):
         build(self.output)
         path = self.output / 'index.html'
-        path.write_text(path.read_text() + '<a href="/nrpe-custom/faq/#missing-anchor">Broken</a>')
+        path.write_text(path.read_text() + f'<a href="{BASE}/faq/#missing-anchor">Broken</a>')
         with self.assertRaisesRegex(ValueError, 'Missing anchor'):
-            validate(self.output, '/nrpe-custom')
+            validate(self.output, BASE)
 
     def test_arbitrary_nonempty_output_is_never_replaced(self):
         self.output.mkdir()
@@ -126,7 +127,7 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('Debian 12 Bookworm', homepage)
         listing = (self.output / 'field-notes/index.html').read_text()
         self.assertIn('A fixture observation', listing)
-        self.assertIn('/nrpe-custom/field-notes/test%20observation/', listing)
+        self.assertIn(BASE + '/field-notes/test%20observation/', listing)
 
 
 class PublicationTests(unittest.TestCase):
@@ -145,7 +146,7 @@ class PublicationTests(unittest.TestCase):
         self.source = git(self.repo, 'rev-parse', 'HEAD')
         self.output = self.repo / '.nrpe/site'
         self.output.parent.mkdir()
-        build(self.output)
+        build(self.output, repository=REPOSITORY)
         self.bind_manifest()
         self.remote = self.directory / 'remote.git'
         subprocess.check_call(['git', 'init', '--bare', str(self.remote)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -208,8 +209,21 @@ class PublicationTests(unittest.TestCase):
         path.write_text(json.dumps(manifest))
         with self.assertRaisesRegex(RuntimeError, 'production base path'):
             publish(self.repo, self.output, push=True)
-        manifest['base_path'] = '/nrpe-custom'
+        manifest['base_path'] = BASE
         path.write_text(json.dumps(manifest))
         git(self.repo, 'config', 'user.name', 'github-actions[bot]')
         with self.assertRaisesRegex(ValueError, 'human author'):
             publish(self.repo, self.output, push=True)
+
+    def test_publication_base_follows_the_repository_push_url(self):
+        git(self.repo, 'remote', 'set-url', '--push', 'origin', 'git@github.com:' + LEGACY_REPOSITORY + '.git')
+        with self.assertRaisesRegex(RuntimeError, r'production base path /nrpe-custom'):
+            publish(self.repo, self.output)
+        manifest = build(self.output, base='/nrpe-custom', repository=LEGACY_REPOSITORY)
+        self.bind_manifest()
+        self.assertEqual(manifest['repository'], LEGACY_REPOSITORY)
+        self.assertIn('https://github.com/' + LEGACY_REPOSITORY, (self.output / 'index.html').read_text())
+        self.assertIsNone(publish(self.repo, self.output))
+        git(self.repo, 'remote', 'set-url', '--push', 'origin', 'https://github.com/' + REPOSITORY + '.git')
+        with self.assertRaisesRegex(RuntimeError, 'production base path ' + BASE):
+            publish(self.repo, self.output)

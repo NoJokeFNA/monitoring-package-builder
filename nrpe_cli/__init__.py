@@ -1,1 +1,1 @@
-"""NRPE package workflow controller."""
+"""Monitoring Package Builder workflow controller."""

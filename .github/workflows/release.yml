@@ -174,7 +174,7 @@ jobs:
           fi
           assets=(*)
           gh release create "$tag" "${assets[@]}" --draft --target "$COMMIT" \
-            --title "NRPE custom build ${GITHUB_RUN_NUMBER}" --notes-file RELEASE_NOTES.md
+            --title "Monitoring Package Builder build ${GITHUB_RUN_NUMBER}" --notes-file RELEASE_NOTES.md
           current_master="$(gh api "repos/$GH_REPO/git/ref/heads/master" --jq .object.sha)"
           if [[ "$current_master" == "$COMMIT" ]]; then
             gh release edit "$tag" --draft=false --latest

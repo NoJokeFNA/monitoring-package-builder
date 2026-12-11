@@ -11,7 +11,7 @@ import tarfile
 import tempfile
 
 from .state import artifact, reports, workflow_identity
-from .targets import TARGETS, DEFAULT_TARGETS
+from .targets import DEFAULT_TARGETS
 from scripts.export_debian_sources import source_files
 from scripts.sles_source import patch_spec
 
@@ -37,8 +37,10 @@ def snapshot_assets(root, target):
 
 
 def verified_evidence(root, target, commit):
-    if target not in TARGETS or not re.fullmatch('[0-9a-f]{40}', commit):
-        raise RuntimeError('Invalid target or full commit SHA')
+    if target not in (*DEFAULT_TARGETS, 'archlinux'):
+        raise RuntimeError('Target is not supported by the NRPE release workflow: ' + target)
+    if not re.fullmatch('[0-9a-f]{40}', commit):
+        raise RuntimeError('Invalid full commit SHA')
     identity = {'commit': commit, 'dirty': False}
     if workflow_identity(root) != identity:
         raise RuntimeError('Release preparation requires the exact clean workflow checkout')
@@ -353,7 +355,7 @@ def assemble_arch(root, commit, destination):
         'These checks are not a complete security audit or a host startup/real upgrade/reboot/rollback test.',
         'The target archive includes the native binary, complete corresponding sources, recipe, policy and license notices.',
         'Native package is unsigned. Unsigned manifest checksums provide integrity, not independent publisher authentication.', '',
-        'Review https://nojokefna.github.io/nrpe-custom/archlinux/ before deployment.',
+        'Review docs/archlinux.md in the included workflow source before deployment.',
         'Provided AS IS under the included licenses.', 'Verified workflow commit: ' + commit,
     ]
     (destination / 'RELEASE_NOTES.md').write_text('\n'.join(notes) + '\n')

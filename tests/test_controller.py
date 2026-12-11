@@ -26,17 +26,30 @@ class WorkflowTests(unittest.TestCase):
         directory = self.root / 'output' / target
         directory.mkdir(parents=True, exist_ok=True)
         config = TARGET_CONFIG[target]
-        name = config['prefix'] + '4.1.3-1+withargs1' + config['suffix']
+        version = '2.16.7-1.nrpecustom.el9' if target == 'icinga2-oraclelinux9' else '4.1.3-1+withargs1'
+        name = config['prefix'] + version + config['suffix']
         (directory / name).write_bytes(data)
         digest = hashlib.sha256(data).hexdigest()
         (directory / 'SHA256SUMS').write_text(f'{digest}  {name}\n')
-        if target == 'sles12sp3':
-            for helper_name in ('system-user-nagios-1.0.0-0.noarch.rpm',
-                                'monitoring-plugins-nrpe-4.1.1-0.withargs1.x86_64.rpm'):
-                helper_data = helper_name.encode()
-                (directory / helper_name).write_bytes(helper_data)
-                with (directory / 'SHA256SUMS').open('a') as checksums:
-                    checksums.write(hashlib.sha256(helper_data).hexdigest() + '  ' + helper_name + '\n')
+        companions = {
+            'sles12sp3': ('system-user-nagios-1.0.0-0.noarch.rpm',
+                         'monitoring-plugins-nrpe-4.1.1-0.withargs1.x86_64.rpm'),
+            'icinga2-oraclelinux9': (
+                f'icinga2-{version}.src.rpm', 'source-manifest.txt',
+                'licenses/AUTHORS', 'licenses/BUILD-RECIPE-MIT.txt', 'licenses/LICENSE.md',
+                'licenses/NOTICE.md', 'licenses/execvpe/LGPL-2.1.txt', 'licenses/execvpe/NOTICE',
+                'licenses/mmatch/NOTICE',
+                'licenses/nlohmann_json/LICENSE', 'licenses/opentelemetry-proto/LICENSE',
+                'licenses/socketpair/NOTICE', 'licenses/utf8cpp/LICENSE',
+            ),
+        }
+        for helper_name in companions.get(target, ()):
+            helper_data = helper_name.encode()
+            helper = directory / helper_name
+            helper.parent.mkdir(parents=True, exist_ok=True)
+            helper.write_bytes(helper_data)
+            with (directory / 'SHA256SUMS').open('a') as checksums:
+                checksums.write(hashlib.sha256(helper_data).hexdigest() + '  ' + helper_name + '\n')
         return directory / name
 
     def report(self):
@@ -126,6 +139,13 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'checksum'):
             state.artifact(self.root, 'debian12')
 
+    def test_icinga_source_checksum_is_required(self):
+        package = self.package('icinga2-oraclelinux9')
+        source = package.with_name('icinga2-2.16.7-1.nrpecustom.el9.src.rpm')
+        source.write_bytes(b'replaced corresponding source')
+        with self.assertRaisesRegex(RuntimeError, r'checksum for .*\.src\.rpm'):
+            state.artifact(self.root, 'icinga2-oraclelinux9')
+
     @patch('nrpe_cli.controller.check_docker', return_value='docker')
     @patch('nrpe_cli.controller.run_phase', return_value=0)
     def test_changed_companion_package_invalidates_sles_test_status(self, phase, docker):
@@ -174,6 +194,25 @@ class WorkflowTests(unittest.TestCase):
         commands = [call.args[0] for call in popen.call_args_list]
         self.assertEqual(commands[0][-3:], ['build', '--pull', 'debian12'])
         self.assertNotIn('--build', commands[1])
+
+    @patch('nrpe_cli.controller.subprocess.run', return_value=subprocess.CompletedProcess([], 0, '', ''))
+    @patch('nrpe_cli.controller.subprocess.Popen')
+    def test_container_unicode_is_logged_when_console_cannot_encode_it(self, popen, run):
+        process = popen.return_value
+        line = 'Created symlink source \u2192 target.\n'
+        process.stdout = io.StringIO(line)
+        process.wait.return_value = 0
+        process.poll.return_value = 0
+        console = io.BytesIO()
+        log = io.StringIO()
+        with io.TextIOWrapper(console, encoding='cp1252') as stdout:
+            with contextlib.redirect_stdout(stdout), state.target_lock(self.root, 'debian12', 'test') as lock:
+                result = controller.run_phase('docker', self.root, 'test', 'debian12',
+                                              'test', log, lock)
+            stdout.flush()
+            self.assertIn(b'\\u2192', console.getvalue())
+        self.assertEqual(result, 0)
+        self.assertEqual(log.getvalue(), line)
 
     @patch('nrpe_cli.cli.check_docker', side_effect=AssertionError('Must be offline'))
     def test_status_and_logs_work_without_docker(self, docker):
