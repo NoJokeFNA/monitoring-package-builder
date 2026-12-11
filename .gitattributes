@@ -9,3 +9,9 @@ Dockerfile.* text eol=lf
 *.md text eol=lf
 packaging/icinga2-oraclelinux9/icinga2.spec text eol=lf
 packaging/icinga2-oraclelinux9/LGPL-2.1.txt text eol=lf
+
+packaging/icinga-stack-oraclelinux9/*.spec text eol=lf
+packaging/icinga-stack-oraclelinux9/*.service text eol=lf
+packaging/icinga-stack-oraclelinux9/*.conf text eol=lf
+packaging/icinga-stack-oraclelinux9/icingacli text eol=lf
+packaging/icinga-stack-oraclelinux9/sources.sha256 text eol=lf
