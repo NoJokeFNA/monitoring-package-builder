@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Frequently asked questions · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Frequently asked questions · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<span>NRPE Custom</span>
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
 </a>
-<a class="collection-link" href="/nrpe-custom/overview/">Documentation <span aria-hidden="true">▾</span>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="https://github.com/NoJokeFNA/nrpe-custom">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -34,22 +34,22 @@
 <button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
   <aside class="sidebar" id="doc-nav">
     <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
-    <a class="sidebar-title" href="/nrpe-custom/overview/">NRPE Custom Help</a>
-    <details class="nav-group" open><summary>Getting started</summary><a href="/nrpe-custom/overview/">Overview</a><a href="/nrpe-custom/package-compatibility/">Package compatibility</a><a href="/nrpe-custom/package-reviews/2026-10-30/">Test results</a><a href="/nrpe-custom/installation/">Install a package</a><a href="/nrpe-custom/workflow/">Build &amp; verify</a><a aria-current="page" href="/nrpe-custom/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/nrpe-custom/sles12sp3/">SLES 12 SP3</a><a href="/nrpe-custom/archlinux/">Arch Linux (optional)</a><a href="/nrpe-custom/network/">Network &amp; company CA</a><a href="/nrpe-custom/menu/">Terminal menu</a><a href="/nrpe-custom/local-cleanup/">Local cleanup</a><a href="/nrpe-custom/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/nrpe-custom/configuration-examples/">Configuration examples</a><a href="/nrpe-custom/tls-validation/">Verify TLS &amp; identity</a><a href="/nrpe-custom/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/nrpe-custom/updates-and-rollback/">Update &amp; rollback</a><a href="/nrpe-custom/security/">Security</a><a href="/nrpe-custom/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/nrpe-custom/architecture/">Architecture</a><a href="/nrpe-custom/source-strategy/">Source &amp; patch strategy</a><a href="/nrpe-custom/maintenance/">Maintenance</a><a href="/nrpe-custom/releases/">Release workflow</a><a href="/nrpe-custom/release-history/">Release history</a><a href="/nrpe-custom/release-signing/">Release signatures</a><a href="/nrpe-custom/release-plan/">Open work</a><a href="/nrpe-custom/sles-license-review/">SLES license review</a><a href="/nrpe-custom/third-party/">Third-party notices</a><a href="/nrpe-custom/contributing/">Contributing</a><a href="/nrpe-custom/license/">Project license</a></details>
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a aria-current="page" href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
     </div>
   </aside>
   <main id="main" class="document">
     <div class="document-main">
       <div class="doc-breadcrumb">
-<a href="/nrpe-custom/">NRPE Custom</a>
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
 <span>/</span>
-<a href="/nrpe-custom/overview/">Documentation</a>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Frequently asked questions</h1>
-      <p class="article-meta">Source f3ccf8f</p>
+      <p class="article-meta">Source ee79c1c</p>
       <article class="prose"><p>Find answers about services, TLS and supported builds. Start with the running
 service before changing packages; for log analysis, see
-<a href="/nrpe-custom/troubleshooting/">troubleshooting</a>.</p>
+<a href="/monitoring-package-builder/troubleshooting/">troubleshooting</a>.</p>
 <div class="faq-tools" hidden><label for="faq-filter">Search the FAQ</label><div class="faq-search-field"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="faq-filter" type="search" placeholder="Search services, TLS or builds…" aria-controls="faq-answers" aria-describedby="faq-count"></div><div class="faq-search-status"><p id="faq-count" role="status"></p><button id="faq-clear" type="button" hidden>Clear search</button></div></div><nav class="faq-index" aria-label="Questions by topic"><section class="faq-index-group"><h3><a href="#installation-services">Installation &amp; services</a></h3><ul><li><a data-question="does-a-separate-nrpe-agent-also-need-nagios-core-locally" href="#does-a-separate-nrpe-agent-also-need-nagios-core-locally">Does a separate NRPE agent also need Nagios Core locally?</a></li></ul></section><section class="faq-index-group"><h3><a href="#tls-certificates">TLS &amp; certificates</a></h3><ul><li><a data-question="nrpe-checks-on-sles-services-first-then-ssltls" href="#nrpe-checks-on-sles-services-first-then-ssltls">NRPE checks on SLES: services first, then SSL/TLS</a></li></ul></section><section class="faq-index-group"><h3><a href="#versions-builds">Versions &amp; builds</a></h3><ul><li><a data-question="which-sles-version-does-this-project-target" href="#which-sles-version-does-this-project-target">Which SLES version does this project target?</a></li><li><a data-question="when-do-i-actually-need-a-custom-build" href="#when-do-i-actually-need-a-custom-build">When do I actually need a custom build?</a></li></ul></section></nav><p id="faq-empty" hidden>No answers match your search. Try a shorter term, such as “TLS”, or clear the search to browse all questions.</p><div id="faq-answers"><section class="faq-group" aria-labelledby="installation-services"><h2 id="installation-services">Installation &amp; services</h2>
 <section class="faq-question" aria-labelledby="does-a-separate-nrpe-agent-also-need-nagios-core-locally"><h3 id="does-a-separate-nrpe-agent-also-need-nagios-core-locally">Does a separate NRPE agent also need Nagios Core locally?<a class="question-link" href="#does-a-separate-nrpe-agent-also-need-nagios-core-locally" aria-label="Link to this question">#</a></h3><div class="faq-answer">
 <p>No. Nagios Core schedules checks on the monitoring server. Its <code>check_nrpe</code>
@@ -59,7 +59,7 @@ daemon and required plugins, but does not need a local Nagios scheduler.
 Starting Nagios alone does not start a separately packaged NRPE daemon.</p>
 <p>The <a href="#which-services-must-run-on-a-combined-nagios-and-nrpe-server">two-service command</a>
 applies to the combined server, not every NRPE agent. See the
-<a href="/nrpe-custom/network/#connection-map">connection map</a> for the separate roles.</p>
+<a href="/monitoring-package-builder/network/#connection-map">connection map</a> for the separate roles.</p>
 </div></section></section><section class="faq-group" aria-labelledby="tls-certificates"><h2 id="tls-certificates">TLS &amp; certificates</h2>
 <section class="faq-question" aria-labelledby="nrpe-checks-on-sles-services-first-then-ssltls"><h3 id="nrpe-checks-on-sles-services-first-then-ssltls">NRPE checks on SLES: services first, then SSL/TLS<a class="question-link" href="#nrpe-checks-on-sles-services-first-then-ssltls" aria-label="Link to this question">#</a></h3><div class="faq-answer">
 <p><strong>Check the managed NRPE service first.</strong> On a combined Nagios/NRPE server,
@@ -117,20 +117,20 @@ commenting it out removes the warning but does not fix TLS compatibility.</p>
 <code>monitoring-plugins-nrpe</code> updates <code>check_nrpe</code>; it does not replace the daemon
 provided by <code>nrpe</code>. The operator's later installation attempt still showed
 server 2.15 after installing client 4.1.1. Follow the
-<a href="/nrpe-custom/installation/#choose-the-server-package">server-package identity and installation checks</a>
-and <a href="/nrpe-custom/sles12sp3-deployment-checklist/">SLES deployment checklist</a>.</p>
+<a href="/monitoring-package-builder/installation/#choose-the-server-package">server-package identity and installation checks</a>
+and <a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a>.</p>
 <p>The message <code>Could not complete SSL handshake. 1</code> alone does not identify a
 specific cipher, certificate or trust failure. Compare the actual server/client
 versions, command, TLS settings and simultaneous logs. Do not disable encryption
 or certificate verification to hide the error. Build-time <code>--ca-cert</code> affects
 source downloads, not the deployed NRPE certificate configuration.</p>
 <p>To isolate this on SLES 12 SP3 before upgrading, the
-<a href="/nrpe-custom/sles12sp3-plaintext-diagnostic/">temporary plaintext diagnostic</a> documents the
+<a href="/monitoring-package-builder/sles12sp3-plaintext-diagnostic/">temporary plaintext diagnostic</a> documents the
 user's successful NRPE 2.15 / <code>check_nrpe</code> 4.1.0 test on a separate port. It
 includes anonymized examples, the encountered errors and cleanup; it does not
 recommend disabling TLS in production.</p>
 <p>For NRPE 4.1.1 on SLES 12, also review the
-<a href="/nrpe-custom/installation/#sles-certificate-authenticated-tls">complete authenticated DHE-RSA policy</a>.
+<a href="/monitoring-package-builder/installation/#sles-certificate-authenticated-tls">complete authenticated DHE-RSA policy</a>.
 With this old OpenSSL integration, <code>ssl_use_adh=0</code> skips DH initialization and
 can produce <code>no shared cipher</code> with modern clients. Use the complete documented
 policy, which explicitly excludes anonymous ciphers, rather than enabling ADH
@@ -138,10 +138,10 @@ alone. It was tested against OpenSSL 3.5.7 with certificate verification intact.
 </div></section></section><section class="faq-group" aria-labelledby="versions-builds"><h2 id="versions-builds">Versions &amp; builds</h2>
 <section class="faq-question" aria-labelledby="which-sles-version-does-this-project-target"><h3 id="which-sles-version-does-this-project-target">Which SLES version does this project target?<a class="question-link" href="#which-sles-version-does-this-project-target" aria-label="Link to this question">#</a></h3><div class="faq-answer">
 <p><strong>SLES 12 SP3</strong>, confirmed by <code>/etc/os-release</code>. The active target is
-<code>sles12sp3</code>; see the <a href="/nrpe-custom/sles12sp3/">native build guide</a>.</p>
+<code>sles12sp3</code>; see the <a href="/monitoring-package-builder/sles12sp3/">native build guide</a>.</p>
 </div></section><section class="faq-question" aria-labelledby="when-do-i-actually-need-a-custom-build"><h3 id="when-do-i-actually-need-a-custom-build">When do I actually need a custom build?<a class="question-link" href="#when-do-i-actually-need-a-custom-build" aria-label="Link to this question">#</a></h3><div class="faq-answer">
 <p><strong>Use the distribution package when it already provides the required feature.</strong>
-The <a href="/nrpe-custom/package-compatibility/">package compatibility matrix</a> records inspected
+The <a href="/monitoring-package-builder/package-compatibility/">package compatibility matrix</a> records inspected
 versions, sources and review dates, including confirmed cases and open candidates.
 It distinguishes package build options from this tool's supported targets.</p>
 <p>A custom build makes sense when a required compiled feature is missing. Before
@@ -163,9 +163,9 @@ compiled command-argument support; it preserves disabled runtime arguments by
 default and disabled Bash command substitution.</p>
 <p>After changing configuration, restart the applicable NRPE service and repeat
 the actual remote check. <code>enable --now</code> does not restart an already active
-service to reload modified configuration. See <a href="/nrpe-custom/installation/">installation</a>
-and <a href="/nrpe-custom/security/">deployment security</a> for this project's custom package scope.</p></div></section></section></div></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/docs/faq.md">View this page on GitHub ↗︎</a>
+service to reload modified configuration. See <a href="/monitoring-package-builder/installation/">installation</a>
+and <a href="/monitoring-package-builder/security/">deployment security</a> for this project's custom package scope.</p></div></section></section></div></article>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/faq.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -190,18 +190,18 @@ and <a href="/nrpe-custom/security/">deployment security</a> for this project's 
 </div>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

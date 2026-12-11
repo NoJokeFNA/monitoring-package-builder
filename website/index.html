@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Documentation website and GitHub Pages · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Documentation website and GitHub Pages · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<span>NRPE Custom</span>
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
 </a>
-<a class="collection-link" href="/nrpe-custom/overview/">Documentation <span aria-hidden="true">▾</span>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="https://github.com/NoJokeFNA/nrpe-custom">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -34,19 +34,19 @@
 <button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
   <aside class="sidebar" id="doc-nav">
     <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
-    <a class="sidebar-title" href="/nrpe-custom/overview/">NRPE Custom Help</a>
-    <details class="nav-group" open><summary>Getting started</summary><a href="/nrpe-custom/overview/">Overview</a><a href="/nrpe-custom/package-compatibility/">Package compatibility</a><a href="/nrpe-custom/package-reviews/2026-10-30/">Test results</a><a href="/nrpe-custom/installation/">Install a package</a><a href="/nrpe-custom/workflow/">Build &amp; verify</a><a href="/nrpe-custom/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/nrpe-custom/sles12sp3/">SLES 12 SP3</a><a href="/nrpe-custom/archlinux/">Arch Linux (optional)</a><a href="/nrpe-custom/network/">Network &amp; company CA</a><a href="/nrpe-custom/menu/">Terminal menu</a><a href="/nrpe-custom/local-cleanup/">Local cleanup</a><a href="/nrpe-custom/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/nrpe-custom/configuration-examples/">Configuration examples</a><a href="/nrpe-custom/tls-validation/">Verify TLS &amp; identity</a><a href="/nrpe-custom/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/nrpe-custom/updates-and-rollback/">Update &amp; rollback</a><a href="/nrpe-custom/security/">Security</a><a href="/nrpe-custom/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/nrpe-custom/architecture/">Architecture</a><a href="/nrpe-custom/source-strategy/">Source &amp; patch strategy</a><a href="/nrpe-custom/maintenance/">Maintenance</a><a href="/nrpe-custom/releases/">Release workflow</a><a href="/nrpe-custom/release-history/">Release history</a><a href="/nrpe-custom/release-signing/">Release signatures</a><a href="/nrpe-custom/release-plan/">Open work</a><a href="/nrpe-custom/sles-license-review/">SLES license review</a><a href="/nrpe-custom/third-party/">Third-party notices</a><a href="/nrpe-custom/contributing/">Contributing</a><a href="/nrpe-custom/license/">Project license</a></details>
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
     </div>
   </aside>
   <main id="main" class="document">
     <div class="document-main">
       <div class="doc-breadcrumb">
-<a href="/nrpe-custom/">NRPE Custom</a>
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
 <span>/</span>
-<a href="/nrpe-custom/overview/">Documentation</a>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Documentation website and GitHub Pages</h1>
-      <p class="article-meta">Source f3ccf8f</p>
+      <p class="article-meta">Source ee79c1c</p>
       <article class="prose"><p>The website is static HTML/CSS/JavaScript with no analytics, remote fonts,
 submission database or hosted backend. Existing Markdown remains the source of
 documentation. The builder rewrites internal links, creates a local search index
@@ -55,7 +55,7 @@ are copied without changing their text.</p>
 <p>Presentation and field notes live under <code>website/</code>. English matches the project
 documentation. The initial SLES note uses only reported observations, not an
 invented testimonial or production TLS claim. New reports follow the
-<a href="/nrpe-custom/field-notes/contributing-a-note/">field-note guide</a>.</p>
+<a href="/monitoring-package-builder/field-notes/contributing-a-note/">field-note guide</a>.</p>
 <h2 id="homepage-content-and-cli-capture">Homepage content and CLI capture</h2>
 <p>The product homepage, help documentation and editorial field notes use distinct
 layouts from the approved design exploration. Documentation has a compact tree,
@@ -91,7 +91,7 @@ changes, preserving the same empty-workspace provenance.</p>
 scrollable navigation so its background meets the footer. The project favicon
 matches the blue/teal NRPE mark. Code uses self-hosted JetBrains Mono.</p>
 <h2 id="faq-structure">FAQ structure</h2>
-<p>The <a href="/nrpe-custom/faq/">FAQ</a> remains canonical Markdown: level-two headings define topics,
+<p>The <a href="/monitoring-package-builder/faq/">FAQ</a> remains canonical Markdown: level-two headings define topics,
 level-three headings define questions, and level-four headings divide longer
 answers. Keep existing heading IDs stable so shared troubleshooting links work.
 The website derives a compact question index, per-question links and its page
@@ -123,7 +123,7 @@ theme. Shell/Bash, PowerShell, INI, Python, YAML, JSON, Dockerfile and diff use
 Shiki's existing TextMate grammars. NRPE snippets use a small project-owned
 TextMate grammar for flat directives, full-line comments, <code>command[name]</code>,
 <code>$ARGn$</code> and upstream build-template placeholders. General INI and NRPE files
-are distinct languages; see <a href="/nrpe-custom/configuration-examples/#nrpe-file-syntax-and-upstream-defaults">the configuration reference</a>.</p>
+are distinct languages; see <a href="/monitoring-package-builder/configuration-examples/#nrpe-file-syntax-and-upstream-defaults">the configuration reference</a>.</p>
 <p>Colors and font styles come from the theme, including token background colors.
 The Python builder turns tokens into scoped CSS classes so no inline style or
 browser highlighter is needed. No Shiki runtime, grammar, WASM, CDN or remote font
@@ -142,14 +142,14 @@ servers. Install locked npm dependencies without package lifecycle scripts:</p>
 code batches during a build. It never downloads grammars while rendering. Missing
 Node/dependencies are build errors with installation guidance, not silent plain-
 text publication. CI audits both the npm lockfile and Python renderer requirements.</p>
-<p>Open <code>http://localhost:8000/nrpe-custom/</code>. On Windows use
+<p>Open <code>http://localhost:8000/monitoring-package-builder/</code>. On Windows use
 <code>.nrpe\site-venv\Scripts\python.exe</code> for environment-local Python commands.
-The production base path is <code>/nrpe-custom</code>; builds for another path cannot be
-published by the guarded publisher. Rebuilds replace only a directory carrying
+The preview uses <code>/monitoring-package-builder</code>. The publisher checks the
+production path against the Git remote used for deployment. Rebuilds replace only a directory carrying
 this builder's manifest; arbitrary directories, unknown added files and the
 workflow-state root are refused. In-checkout output belongs under
 <code>.nrpe/site/&lt;name&gt;</code>, not <code>.nrpe</code> itself.</p>
-<p>The <a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/.github/workflows/website.yml">website workflow</a> tests rendering, links
+<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/.github/workflows/website.yml">website workflow</a> tests rendering, links
 and publication guards and uploads a preview artifact. It never commits or
 publishes automatically, preserving human-only Git authorship.</p>
 <h2 id="reviewed-publication-to-gh-pages">Reviewed publication to gh-pages</h2>
@@ -160,6 +160,9 @@ commit that should be shown on the website:</p>
 <span class="syntax-fg-ffa657">.nrpe/site-venv/bin/python</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">website/publish.py</span>
 <span class="syntax-fg-ffa657">.nrpe/site-venv/bin/python</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">website/publish.py</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--push</span>
 </code></pre>
+<p>While the GitHub repository still uses the <code>nrpe-custom</code> slug, build with
+<code>website/build.py --base-path /nrpe-custom</code> before previewing or publishing
+that deployment. The publisher checks both the repository and the base path.</p>
 <p>The default is a read-only preview. <code>--push</code> checks source identity, base path,
 all asset hashes and the human author/committer. A separate temporary Git index
 creates a commit containing only the generated website, without replacing the
@@ -178,8 +181,8 @@ a separate workflow.</p>
 <li>Select <strong>gh-pages</strong>, <strong>/ (root)</strong>, then save.</li>
 <li>Wait for deployment and verify the homepage, FAQ and a deep link.</li>
 </ol>
-<p>The expected URL is <code>https://nojokefna.github.io/nrpe-custom/</code>. The repository
-visibility is managed by the owner and is not changed by the publisher. Pages
+<p>The current site uses <code>https://nojokefna.github.io/nrpe-custom/</code>. The repository
+visibility is managed by the owner. Pages
 availability and site visibility depend on GitHub's plan and settings.
 Review content for public disclosure; never include private logs, actual
 infrastructure addresses or keys.</p>
@@ -188,13 +191,32 @@ must complete setup in Settings. A pushed branch alone does not prove the
 website is live. Deployment and HTTP/browser checks must complete before
 claiming successful hosting. See
 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages setup</a>.</p>
+<h3 id="changing-the-repository-url">Changing the repository URL</h3>
+<p>The project name and preview path can be reviewed and integrated before
+changing the GitHub repository slug. Coordinate the rename and Pages
+publication because GitHub redirects the old repository URL and Git operations
+but does not redirect the project Pages URL.
+<a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository">GitHub repository rename behavior</a></p>
+<ol>
+<li>After the rename changes are integrated, rename the repository to
+   <code>monitoring-package-builder</code> in GitHub Settings.</li>
+<li>Update the local remote with
+   <code>git remote set-url origin https://github.com/NoJokeFNA/monitoring-package-builder.git</code>.
+   Update the push URL too if it was configured separately.</li>
+<li>Build from the reviewed checkout with the default base path. Use the
+   publication preview and publish the reviewed site when authorized.</li>
+<li>Verify <code>https://nojokefna.github.io/monitoring-package-builder/</code> and a deep
+   link after deployment, then update any references to the previous Pages URL.</li>
+</ol>
+<p>The <code>nrpe.py</code> and <code>build.py</code> entry points, Docker image names, and existing
+package archive names and signing identities continue to work across the rename.</p>
 <h2 id="stylesheet-maintenance">Stylesheet maintenance</h2>
 <p>Shared colors use the existing <code>:root</code> tokens (<code>--accent</code>, <code>--ink</code>, <code>--muted</code>,
 <code>--line</code>, <code>--paper</code>). Extend the relevant component rule instead of appending a
 second unconditional override for the same selector. Keep responsive rules at
 their cascade boundaries and validate desktop/mobile layout and interaction
 states when consolidating styles. A future component/layout/content structure
-is recorded separately in <a href="/nrpe-custom/architecture/#future-website-structure-deferred">architecture</a>.</p>
+is recorded separately in <a href="/monitoring-package-builder/architecture/#future-website-structure-deferred">architecture</a>.</p>
 <h2 id="browser-regression-checks">Browser regression checks</h2>
 <p>After building the static site, run the same browser checks used by CI:</p>
 <pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ffa657">node</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--test</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">website/browser-tests.mjs</span>
@@ -208,7 +230,7 @@ Failure screenshots go to ignored <code>.nrpe/browser-results/</code> and are up
 CI for seven days. No deployment or package build is performed by these tests.
 They complement static links and rendering tests; they do not replace testing
 with actual assistive technology or native Windows terminals.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/docs/website.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/website.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -218,7 +240,10 @@ with actual assistive technology or native Windows terminals.</p></article>
 <li><a href="#diagrams-and-wide-tables">Diagrams and wide tables</a></li>
 <li><a href="#local-preview">Local preview</a></li>
 <li><a href="#reviewed-publication-to-gh-pages">Reviewed publication to gh-pages</a></li>
-<li><a href="#github-pages-setup-by-the-repository-owner">GitHub Pages setup by the repository owner</a></li>
+<li><a href="#github-pages-setup-by-the-repository-owner">GitHub Pages setup by the repository owner</a><ul>
+<li><a href="#changing-the-repository-url">Changing the repository URL</a></li>
+</ul>
+</li>
 <li><a href="#stylesheet-maintenance">Stylesheet maintenance</a></li>
 <li><a href="#browser-regression-checks">Browser regression checks</a></li>
 </ul>
@@ -228,18 +253,18 @@ with actual assistive technology or native Windows terminals.</p></article>
 </div>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

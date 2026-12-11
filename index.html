@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Custom NRPE builds. Clear, practical docs. · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Linux packages for monitoring · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header home-header">
-<a class="brand" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<span>NRPE Custom</span>
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
 </a>
 <nav class="home-global-nav" aria-label="Main navigation">
-<a href="/nrpe-custom/overview/">Documentation</a>
-<a href="/nrpe-custom/field-notes/">Field notes</a>
-<a href="https://github.com/NoJokeFNA/nrpe-custom">GitHub ↗</a>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
+<a href="/monitoring-package-builder/field-notes/">Field notes</a>
+<a href="https://github.com/NoJokeFNA/monitoring-package-builder">GitHub ↗</a>
 </nav>
 <div class="header-tools"><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
@@ -33,13 +33,13 @@
 </div>
 </header>
 <nav class="product-bar" aria-label="Product navigation">
-<a class="product-title" href="/nrpe-custom/">NRPE Custom</a>
+<a class="product-title" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 <span class="product-type">Open-source tooling</span>
 <div class="product-links">
-<a href="/nrpe-custom/overview/">Overview</a>
-<a href="/nrpe-custom/workflow/">Build & verify</a>
-<a href="/nrpe-custom/faq/">FAQ</a>
-<a class="download-pill" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Download</a>
+<a href="/monitoring-package-builder/overview/">Overview</a>
+<a href="/monitoring-package-builder/workflow/">Build & verify</a>
+<a href="/monitoring-package-builder/faq/">FAQ</a>
+<a class="download-pill" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Download</a>
 </div>
 </nav>
 <main id="main">
@@ -49,30 +49,30 @@
 <p class="product-kicker">
 <span class="dot">
 </span>Independent packaging. Open source.</p>
-<h1>The right NRPE build.<br>For the system you run.</h1>
+<h1>Build and verify<br>monitoring packages.</h1>
 <nav class="platform-selector" aria-label="Platform guides">
-<a href="/nrpe-custom/workflow/">Debian 11–14</a>
-<a href="/nrpe-custom/sles12sp3/">SLES 12 SP3</a>
-<a href="/nrpe-custom/menu/">Terminal workflow</a>
+<a href="/monitoring-package-builder/workflow/">Debian 11–14</a>
+<a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a>
+<a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a>
 </nav>
 </div>
 <figure class="product-art">
 <span class="art-label">YOUR WORKSTATION. YOUR BUILD.</span>
-<img src="/nrpe-custom/assets/cli-help.png" width="1280" height="720" alt="Actual NRPE Custom CLI help output">
+<img src="/monitoring-package-builder/assets/cli-help.png" width="1280" height="720" alt="Terminal help for the NRPE package workflow">
 <figcaption>Direct commands, with the build and verification steps in your hands.</figcaption>
 </figure>
 </div>
 </section>
 <section class="product-intro">
 <div class="product-intro-inner">
-<h2>NRPE Custom</h2>
-<p class="product-subtitle">Build, verify and package NRPE for Debian and SLES.</p>
+<h2>Monitoring Package Builder</h2>
+<p class="product-subtitle">Build and test NRPE and Icinga 2 packages in Linux containers.</p>
 <div class="product-actions">
-<a class="button button-primary" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Download NRPE packages</a>
+<a class="button button-primary" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Download NRPE packages</a>
 <span>Open source · Corresponding sources and checksums included</span>
 </div>
-<figure class="product-screen"><img src="/nrpe-custom/assets/terminal-menu.png" width="1325" height="770" alt="Actual keyboard-driven NRPE Custom menu in an empty workspace"></figure>
-<p class="product-caption">Actual terminal menu in an empty workspace. Runtime arguments stay disabled until explicitly enabled.</p>
+<figure class="product-screen"><img src="/monitoring-package-builder/assets/terminal-menu.png" width="1325" height="770" alt="Keyboard-driven menu for the original NRPE workflow"></figure>
+<p class="product-caption">The terminal menu in an empty NRPE workspace. NRPE runtime arguments stay disabled until explicitly enabled.</p>
 </div>
 </section>
 <section class="start-section" aria-labelledby="start-title">
@@ -88,16 +88,16 @@
 <span class="card-number">01 / DOWNLOAD</span>
 <h3>Start with a release</h3>
 <p>Choose the archive for your exact distribution and architecture. Each release includes packages, corresponding sources, notices and checksums.</p>
-<a class="button button-primary" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">View package releases ↗︎</a>
-<a class="text-link secondary-link" href="/nrpe-custom/installation/">Verify and install your package →</a>
+<a class="button button-primary" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">View package releases ↗︎</a>
+<a class="text-link secondary-link" href="/monitoring-package-builder/installation/">Verify and install your package →</a>
 <span class="entry-requirements">Destination: matching Linux release · x86_64</span>
 </article>
 <article class="guide-card">
 <span class="card-number">02 / BUILD</span>
 <h3>Keep the build in your hands</h3>
-<p>Inspect the recipes, choose your target and run the same build, installation and TLS checks in containers on your workstation.</p>
-<a class="button button-quiet" href="/nrpe-custom/workflow/">Follow the build guide →</a>
-<a class="text-link secondary-link" href="/nrpe-custom/menu/">Prefer arrow keys? Use the menu →</a>
+<p>Inspect the recipes, choose your target and run its build and integration checks in containers on your workstation.</p>
+<a class="button button-quiet" href="/monitoring-package-builder/workflow/">Follow the build guide →</a>
+<a class="text-link secondary-link" href="/monitoring-package-builder/menu/">Prefer arrow keys? Use the menu →</a>
 <span class="entry-requirements">Workstation: Git · Python 3.11+ · Docker + Compose</span>
 </article>
 </div>
@@ -147,12 +147,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>Need Arch Linux? Review the separate <a href="/nrpe-custom/archlinux/">optional Arch package and its argument-security policy</a>.</p>
+<p>Optional builds include <a href="/monitoring-package-builder/archlinux/">NRPE on Arch Linux</a> and <a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a>.</p>
 <div class="target-notes">
-<p>Container checks cover package builds, fresh installation and NRPE argument handling over TLS. Real-server reboot, update and rollback tests remain open.</p>
+<p>Container checks cover package builds, fresh installation, NRPE argument handling over TLS and Icinga 2 configuration and daemon startup.</p>
 <p>Debian 14 Forky is a moving testing suite. Historical targets depend on archive availability; listing them does not extend upstream support.</p>
 </div>
-<a class="text-link" href="/nrpe-custom/practical-validation/">See exactly what has and hasn't been tested →</a>
+<a class="text-link" href="/monitoring-package-builder/practical-validation/">See exactly what has and hasn't been tested →</a>
 </section>
 <section class="project-story" aria-labelledby="why-title">
 <div>
@@ -160,9 +160,9 @@
 <h2 id="why-title">One monitoring problem.<br>A workflow worth keeping.</h2>
 </div>
 <div>
-<p>NRPE Custom grew out of practical Nagios troubleshooting: packages needed command-argument support, company certificates complicated builds, and an SSL error turned out to involve a much older SUSE installation than expected.</p>
-<p>Those lessons became a shared build workflow, explicit checks and documentation that records what worked. The NRPE server itself comes from upstream and distribution packaging.</p>
-<a class="text-link" href="/nrpe-custom/field-notes/sles12-handshake/">Read the SLES 12 SP3 story →</a>
+<p>Monitoring Package Builder grew out of practical Nagios troubleshooting: packages needed command-argument support, company certificates complicated builds, and an SSL error turned out to involve a much older SUSE installation than expected.</p>
+<p>Those lessons became a shared build workflow for NRPE and Icinga 2, with native packages and tests on matching Linux distributions.</p>
+<a class="text-link" href="/monitoring-package-builder/field-notes/sles12-handshake/">Read the SLES 12 SP3 story →</a>
 </div>
 </section>
 <section class="field-feature">
@@ -174,7 +174,7 @@
 <div>
 <h2>Start with the service.<br>Then follow the evidence.</h2>
 <p>The operator resolved the checks by starting the missing NRPE service. The earlier diagnosis shows why service state, OS versions and TLS evidence belong in one troubleshooting sequence.</p>
-<a class="text-link" href="/nrpe-custom/field-notes/sles12-handshake/">Read the troubleshooting story <span>↗︎</span>
+<a class="text-link" href="/monitoring-package-builder/field-notes/sles12-handshake/">Read the troubleshooting story <span>↗︎</span>
 </a>
 </div>
 <div class="field-proof">
@@ -191,29 +191,29 @@
 <p>Maintained by <a href="https://github.com/NoJokeFNA">NoJokeFNA</a>, with source code and build recipes open for inspection. Have a useful failure, a fix or a deployment lesson? Help make the next person's path shorter.</p>
 </div>
 <div class="community-links">
-<a href="https://github.com/NoJokeFNA/nrpe-custom/issues">Report a problem <span>↗︎</span>
+<a href="https://github.com/NoJokeFNA/monitoring-package-builder/issues">Report a problem <span>↗︎</span>
 </a>
-<a href="/nrpe-custom/field-notes/contributing-a-note/">Share a field note <span>→</span>
+<a href="/monitoring-package-builder/field-notes/contributing-a-note/">Share a field note <span>→</span>
 </a>
-<a href="/nrpe-custom/contributing/">Contribute a change <span>→</span>
+<a href="/monitoring-package-builder/contributing/">Contribute a change <span>→</span>
 </a>
 </div>
 </section>
 </main>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

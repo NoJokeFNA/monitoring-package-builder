@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>NRPE package compatibility matrix · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>NRPE package compatibility matrix · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<span>NRPE Custom</span>
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
 </a>
-<a class="collection-link" href="/nrpe-custom/overview/">Documentation <span aria-hidden="true">▾</span>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="https://github.com/NoJokeFNA/nrpe-custom">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -34,27 +34,27 @@
 <button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
   <aside class="sidebar" id="doc-nav">
     <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
-    <a class="sidebar-title" href="/nrpe-custom/overview/">NRPE Custom Help</a>
-    <details class="nav-group" open><summary>Getting started</summary><a href="/nrpe-custom/overview/">Overview</a><a aria-current="page" href="/nrpe-custom/package-compatibility/">Package compatibility</a><a href="/nrpe-custom/package-reviews/2026-10-30/">Test results</a><a href="/nrpe-custom/installation/">Install a package</a><a href="/nrpe-custom/workflow/">Build &amp; verify</a><a href="/nrpe-custom/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/nrpe-custom/sles12sp3/">SLES 12 SP3</a><a href="/nrpe-custom/archlinux/">Arch Linux (optional)</a><a href="/nrpe-custom/network/">Network &amp; company CA</a><a href="/nrpe-custom/menu/">Terminal menu</a><a href="/nrpe-custom/local-cleanup/">Local cleanup</a><a href="/nrpe-custom/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/nrpe-custom/configuration-examples/">Configuration examples</a><a href="/nrpe-custom/tls-validation/">Verify TLS &amp; identity</a><a href="/nrpe-custom/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/nrpe-custom/updates-and-rollback/">Update &amp; rollback</a><a href="/nrpe-custom/security/">Security</a><a href="/nrpe-custom/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/nrpe-custom/architecture/">Architecture</a><a href="/nrpe-custom/source-strategy/">Source &amp; patch strategy</a><a href="/nrpe-custom/maintenance/">Maintenance</a><a href="/nrpe-custom/releases/">Release workflow</a><a href="/nrpe-custom/release-history/">Release history</a><a href="/nrpe-custom/release-signing/">Release signatures</a><a href="/nrpe-custom/release-plan/">Open work</a><a href="/nrpe-custom/sles-license-review/">SLES license review</a><a href="/nrpe-custom/third-party/">Third-party notices</a><a href="/nrpe-custom/contributing/">Contributing</a><a href="/nrpe-custom/license/">Project license</a></details>
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a aria-current="page" href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
     </div>
   </aside>
   <main id="main" class="document">
     <div class="document-main">
       <div class="doc-breadcrumb">
-<a href="/nrpe-custom/">NRPE Custom</a>
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
 <span>/</span>
-<a href="/nrpe-custom/overview/">Documentation</a>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>NRPE package compatibility matrix</h1>
-      <p class="article-meta">Source f3ccf8f</p>
-      <article class="prose"><p>Reviewed: <strong>30 October 2026</strong>. The assessment answers whether a custom build is
+      <p class="article-meta">Source ee79c1c</p>
+      <article class="prose"><p>Last updated: <strong>10 December 2026</strong>. The assessment answers whether a custom build is
 needed because the installed NRPE package lacks required command-argument or
 TLS/SSL support. It applies to the listed package and requirement, not every
 installation of that OS.</p>
-<p>For exact tested versions, argument settings, TLS checks and source/binary
-inspection, open <strong><a href="/nrpe-custom/package-reviews/2026-10-30/">Test results — 30 October 2026</a></strong>.
-That report is also available as <strong>Test results</strong> in the documentation navigation.
-This page summarizes the patch decision; the report keeps the technical evidence.</p>
+<p>The <a href="/monitoring-package-builder/package-reviews/2026-12-10/">Oracle Linux 9 review — 10 December 2026</a>
+records the latest test results and is linked in the documentation navigation.
+The <a href="/monitoring-package-builder/package-reviews/2026-10-30/">30 October 2026 review</a> retains the earlier
+distribution and upstream results.</p>
 <p><strong>Assessment:</strong> <strong>Yes</strong> means a custom build is needed for the stated requirement;
 <strong>No</strong> means the reviewed regular package already provides it; <strong>Unconfirmed</strong>
 means the evidence is insufficient. Debian's <strong>Yes</strong> applies only when remote
@@ -65,8 +65,8 @@ patch firewall rules, missing plugins or TLS configuration.</p>
 <h2 id="version-selection">Version selection</h2>
 <p>New reviews compare the latest stable upstream release with the newest candidate
 from each OS release's refreshed native repositories. The
-<a href="/nrpe-custom/package-reviews/2026-10-30/#latest-stable-upstream-comparison">test results</a>
-record the current 4.2.0 upstream check and distribution versions separately.
+<a href="/monitoring-package-builder/package-reviews/2026-12-10/#latest-stable-upstream-comparison">latest test results</a>
+record the 4.2.0 upstream check and the Oracle Linux package version separately.
 Previous versions remain dated evidence, not pins for the next review.</p>
 <h2 id="confirmed-packaging-and-runtime-findings">Confirmed packaging and runtime findings</h2>
 <p>Each row applies to the exact listed package. Source inspection, container tests
@@ -115,38 +115,44 @@ source markers for details. Only targets marked <strong>supported</strong> are i
 <tr>
 <td>FreeBSD 14 amd64; official <code>nrpe 4.2.0</code> package</td>
 <td>Argument-enabled code confirmed in the official binary; runtime/TLS not tested</td>
-<td><strong>No</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/#freebsd-official-binary-follow-up">F</a></td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/#freebsd-official-binary-follow-up">F</a></td>
 <td><strong>Not supported</strong></td>
 </tr>
 <tr>
 <td>Ubuntu 22.04; <code>4.0.3-1ubuntu2</code></td>
 <td>Confirmed by container argument probe</td>
-<td><strong>No</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
 <td><strong>Not supported</strong></td>
 </tr>
 <tr>
 <td>Ubuntu 24.04; <code>4.1.0-1ubuntu3</code></td>
 <td>Confirmed by container argument probe</td>
-<td><strong>No</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
 <td><strong>Not supported</strong></td>
 </tr>
 <tr>
 <td>Alpine 3.22.7; <code>nrpe 4.1.1-r0</code></td>
 <td>Confirmed by container argument probe</td>
-<td><strong>No</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
 <td><strong>Not supported</strong></td>
 </tr>
 <tr>
 <td>Fedora 43; <code>nrpe 4.1.3-4.fc43</code></td>
 <td>Confirmed by container argument probe</td>
-<td><strong>No</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
 <td><strong>Not supported</strong></td>
 </tr>
 <tr>
 <td>AlmaLinux 9.8 / EPEL 9; <code>nrpe 4.1.2-2.el9</code></td>
 <td>Confirmed by container argument probe</td>
-<td><strong>No</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">P</a></td>
 <td><strong>Not supported</strong></td>
+</tr>
+<tr>
+<td>Oracle Linux 9.9 x86_64 / Oracle EPEL; <code>nrpe 4.1.2-2.el9</code></td>
+<td>Confirmed by signed source RPM and container TLS argument probe</td>
+<td><strong>No</strong> <a href="/monitoring-package-builder/package-reviews/2026-12-10/">O</a></td>
+<td>Use the Oracle EPEL package</td>
 </tr>
 <tr>
 <td>Ubuntu; inspected <code>plucky-proposed</code> source <code>4.1.3-1ubuntu1</code></td>
@@ -163,11 +169,11 @@ source markers for details. Only targets marked <strong>supported</strong> are i
 </tbody>
 </table></div>
 <p>For Debian, recorded versions come from the
-<a href="/nrpe-custom/release-history/#sles-12-sp3-release-2026-10-28">published package evidence</a>.
+<a href="/monitoring-package-builder/release-history/#sles-12-sp3-release-2026-10-28">published package evidence</a>.
 The builder discovers the actual source from the selected suite; this matrix
 does not pin a future build to those examples. It fails for review if arguments
 are already enabled in a changed Debian configure recipe. Repository availability
-and <a href="/nrpe-custom/maintenance/">upstream support lifecycles</a> are separate concerns.</p>
+and <a href="/monitoring-package-builder/maintenance/">upstream support lifecycles</a> are separate concerns.</p>
 <p>The Ubuntu finding applies to the cited package, not automatically every Ubuntu
 release, derivative, PPA or locally rebuilt binary. The Alpine master recipe is
 not a verification of every stable branch. FreeBSD Ports options may be changed
@@ -185,8 +191,8 @@ than assuming every binary uses the defaults.</p>
 <tbody>
 <tr>
 <td>Arch Linux / AUR <code>nrpe 4.1.2-1</code></td>
-<td>Inspected AUR recipe omits argument support <a href="/nrpe-custom/package-reviews/2026-10-30/#arch-current-repository-absence-and-aur-source-review">AR</a>. The former official package deliberately disabled it for security reasons <a href="https://security.archlinux.org/AVG-587">R</a></td>
-<td>The separate <a href="/nrpe-custom/archlinux/">optional custom target</a> uses reviewed current upstream sources. No automatic patch recommendation; AUR runtime remains untested</td>
+<td>Inspected AUR recipe omits argument support <a href="/monitoring-package-builder/package-reviews/2026-10-30/#arch-current-repository-absence-and-aur-source-review">AR</a>. The former official package deliberately disabled it for security reasons <a href="https://security.archlinux.org/AVG-587">R</a></td>
+<td>The separate <a href="/monitoring-package-builder/archlinux/">optional custom target</a> uses reviewed current upstream sources. No automatic patch recommendation; AUR runtime remains untested</td>
 </tr>
 <tr>
 <td>Debian-derived distributions using unchanged Debian NRPE packaging</td>
@@ -200,7 +206,7 @@ than assuming every binary uses the defaults.</p>
 </tr>
 </tbody>
 </table></div>
-<p>The separate <strong><a href="/nrpe-custom/archlinux/">optional Arch target</a></strong> is implemented and passed
+<p>The separate <strong><a href="/monitoring-package-builder/archlinux/">optional Arch target</a></strong> is implemented and passed
 native container packaging/install/TLS/rejection checks. It changes the historical
 security policy deliberately, is excluded from <code>all</code>, and does not establish the
 behavior or security of an AUR-installed binary.</p>
@@ -215,32 +221,34 @@ our amd64 outputs are not ARM packages for a Raspberry Pi.</p>
 <h2 id="tls-and-patch-necessity">TLS and patch necessity</h2>
 <p>A TLS failure alone is <strong>not</strong> a reason to apply this tool's patch. First check
 TCP reachability, matching TLS settings, trusted certificates, permissions and
-the actual daemon version using <a href="/nrpe-custom/tls-validation/">Verify TLS &amp; identity</a>.
+the actual daemon version using <a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a>.
 A custom build or newer server can be necessary when the installed binary
 cannot provide the required TLS/SSL support. This tool enables compiled
 arguments on Debian and provides a native newer server for the cited legacy
 SLES case; its current changes are not a general fix for every TLS failure.</p>
-<p>The <a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">dated TLS follow-up</a> records
+<p>The <a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">dated TLS follow-up</a> records
 successful certificate-authenticated TLS 1.2 tests for the five container-tested
 regular packages above. Their assessment remains <strong>No</strong> for the tested argument
 and TLS requirements. A passing
 TLS test adds no need for a custom build; a failed handshake remains unconfirmed
 until its cause is established. Certificate-policy changes need configuration,
 not automatically a rebuilt binary.</p>
+<p>The <a href="/monitoring-package-builder/package-reviews/2026-12-10/">Oracle Linux 9 review</a> separately confirmed certificate-authenticated
+TLS 1.2 with Oracle's RPM on Oracle Linux 9.9 x86_64.</p>
 <h2 id="evidence-sources">Evidence sources</h2>
 <ul>
 <li><strong><a href="https://sources.debian.org/src/nagios-nrpe/4.1.3-1/debian/rules/">D</a> Debian:</strong> inspected <a href="https://sources.debian.org/src/nagios-nrpe/4.1.3-1/debian/rules/">4.1.3-1 build rules</a>
   omit <code>--enable-command-args</code>. Recorded Debian 11–14 source/custom versions and
   actual project build/install/TLS evidence are in the linked release history.
-  The <a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/scripts/enable_command_args.py">Debian transformation</a> makes the narrow
+  The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/scripts/enable_command_args.py">Debian transformation</a> makes the narrow
   option insertion and rejects an already-enabled recipe.</li>
-<li><strong><a href="https://api.opensuse.org/public/source/server:monitoring/nrpe/nrpe.spec?rev=835292739a5736a9d8f0460f670b6f15">S</a> SLES:</strong> the <a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/packaging/sles12sp3-source.json">pinned OBS source manifest</a>
+<li><strong><a href="https://api.opensuse.org/public/source/server:monitoring/nrpe/nrpe.spec?rev=835292739a5736a9d8f0460f670b6f15">S</a> SLES:</strong> the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-source.json">pinned OBS source manifest</a>
   identifies NRPE 4.1.1 at revision <code>835292739a5736a9d8f0460f670b6f15</code>.
-  The <a href="/nrpe-custom/sles12sp3/">native build guide</a> describes the actual policy changes;
-  the <a href="/nrpe-custom/field-notes/sles12-handshake/">operator field note</a> separates the
+  The <a href="/monitoring-package-builder/sles12sp3/">native build guide</a> describes the actual policy changes;
+  the <a href="/monitoring-package-builder/field-notes/sles12-handshake/">operator field note</a> separates the
   old server, client/server package confusion, firewall and plugin problems.</li>
-<li><strong><a href="/nrpe-custom/package-reviews/2026-10-30/#freebsd-official-binary-follow-up">F</a> FreeBSD:</strong> the <a href="https://github.com/freebsd/freebsd-ports/blob/main/net-mgmt/nrpe/Makefile">official port</a>
-  and the <a href="/nrpe-custom/package-reviews/2026-10-30/#freebsd-official-binary-follow-up">exact official binary</a>
+<li><strong><a href="/monitoring-package-builder/package-reviews/2026-10-30/#freebsd-official-binary-follow-up">F</a> FreeBSD:</strong> the <a href="https://github.com/freebsd/freebsd-ports/blob/main/net-mgmt/nrpe/Makefile">official port</a>
+  and the <a href="/monitoring-package-builder/package-reviews/2026-10-30/#freebsd-official-binary-follow-up">exact official binary</a>
   were inspected. The report explains why <code>ARGS=off</code> does not describe the compiled
   behavior of that binary. Native runtime and TLS checks remain open.</li>
 <li><strong><a href="https://lists.ubuntu.com/archives/plucky-changes/2024-December/003845.html">U</a> Ubuntu:</strong> the official <a href="https://lists.ubuntu.com/archives/plucky-changes/2024-December/003845.html">4.1.3-1ubuntu1 acceptance record</a>
@@ -258,8 +266,8 @@ not automatically a rebuilt binary.</p>
   current-version vulnerability assessment.</p>
 </li>
 <li>
-<p><strong><a href="/nrpe-custom/package-reviews/2026-10-30/#tls-follow-up">P</a> Runtime/source follow-up:</strong> <a href="/nrpe-custom/package-reviews/2026-10-30/">30 October 2026 review</a>
-  and <a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/docs/package-reviews/2026-10-30.json">machine-readable identities/results</a>.
+<p><strong><a href="/monitoring-package-builder/package-reviews/2026-10-30/#tls-follow-up">P</a> Runtime/source follow-up:</strong> <a href="/monitoring-package-builder/package-reviews/2026-10-30/">30 October 2026 review</a>
+  and <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/package-reviews/2026-10-30.json">machine-readable identities/results</a>.
   Five container probes passed; Arch's current AUR evidence is source-only.</p>
 </li>
 </ul>
@@ -267,7 +275,7 @@ not automatically a rebuilt binary.</p>
 <ol>
 <li>Record OS/release/architecture, package name/version, repository origin and
    the daemon executable's version/owner. Distinguish <code>nrpe</code> from <code>check_nrpe</code>.
-   The <a href="/nrpe-custom/troubleshooting/#read-only-target-server-inspection">read-only diagnostic</a>
+   The <a href="/monitoring-package-builder/troubleshooting/#read-only-target-server-inspection">read-only diagnostic</a>
    can help inventory an existing Linux host.</li>
 <li>Inspect the exact package's build recipe/options for compiled argument support.
    A generic comment in <code>nrpe.cfg</code> or a version number alone is not evidence.</li>
@@ -279,16 +287,16 @@ not automatically a rebuilt binary.</p>
    definitions; a timeout or TLS failure does not prove a missing build option.</li>
 <li>Before adding a new supported target, implement matching native packaging,
    source/license export, fresh installation and protocol tests, then the
-   <a href="/nrpe-custom/practical-validation/">separate host lifecycle checks</a>.</li>
+   <a href="/monitoring-package-builder/practical-validation/">separate host lifecycle checks</a>.</li>
 </ol>
 <h2 id="keep-the-matrix-current">Keep the matrix current</h2>
-<p>During the <a href="/nrpe-custom/maintenance/#human-review-cadence">maintenance review</a>, record the
+<p>During the <a href="/monitoring-package-builder/maintenance/#human-review-cadence">maintenance review</a>, record the
 review date, exact package/repository and recipe revision or immutable version,
 source link, relevant configure options and evidence type. Keep source inspection,
 container protocol results and real-host outcomes distinct. Recheck moving
 branches before acting on their entries and update changed findings rather than
 silently extending them to all releases of a distribution.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/docs/package-compatibility.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/package-compatibility.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -307,18 +315,18 @@ silently extending them to all releases of a distribution.</p></article>
 </div>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Interactive terminal menu · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Interactive terminal menu · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<span>NRPE Custom</span>
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
 </a>
-<a class="collection-link" href="/nrpe-custom/overview/">Documentation <span aria-hidden="true">▾</span>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="https://github.com/NoJokeFNA/nrpe-custom">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -34,32 +34,32 @@
 <button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
   <aside class="sidebar" id="doc-nav">
     <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
-    <a class="sidebar-title" href="/nrpe-custom/overview/">NRPE Custom Help</a>
-    <details class="nav-group" open><summary>Getting started</summary><a href="/nrpe-custom/overview/">Overview</a><a href="/nrpe-custom/package-compatibility/">Package compatibility</a><a href="/nrpe-custom/package-reviews/2026-10-30/">Test results</a><a href="/nrpe-custom/installation/">Install a package</a><a href="/nrpe-custom/workflow/">Build &amp; verify</a><a href="/nrpe-custom/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/nrpe-custom/sles12sp3/">SLES 12 SP3</a><a href="/nrpe-custom/archlinux/">Arch Linux (optional)</a><a href="/nrpe-custom/network/">Network &amp; company CA</a><a aria-current="page" href="/nrpe-custom/menu/">Terminal menu</a><a href="/nrpe-custom/local-cleanup/">Local cleanup</a><a href="/nrpe-custom/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/nrpe-custom/configuration-examples/">Configuration examples</a><a href="/nrpe-custom/tls-validation/">Verify TLS &amp; identity</a><a href="/nrpe-custom/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/nrpe-custom/updates-and-rollback/">Update &amp; rollback</a><a href="/nrpe-custom/security/">Security</a><a href="/nrpe-custom/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/nrpe-custom/architecture/">Architecture</a><a href="/nrpe-custom/source-strategy/">Source &amp; patch strategy</a><a href="/nrpe-custom/maintenance/">Maintenance</a><a href="/nrpe-custom/releases/">Release workflow</a><a href="/nrpe-custom/release-history/">Release history</a><a href="/nrpe-custom/release-signing/">Release signatures</a><a href="/nrpe-custom/release-plan/">Open work</a><a href="/nrpe-custom/sles-license-review/">SLES license review</a><a href="/nrpe-custom/third-party/">Third-party notices</a><a href="/nrpe-custom/contributing/">Contributing</a><a href="/nrpe-custom/license/">Project license</a></details>
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a aria-current="page" href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
     </div>
   </aside>
   <main id="main" class="document">
     <div class="document-main">
       <div class="doc-breadcrumb">
-<a href="/nrpe-custom/">NRPE Custom</a>
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
 <span>/</span>
-<a href="/nrpe-custom/overview/">Documentation</a>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Interactive terminal menu</h1>
-      <p class="article-meta">Source f3ccf8f</p>
+      <p class="article-meta">Source ee79c1c</p>
       <article class="prose"><p>The menu is an optional frontend to the same controller used by direct commands.
 It does not implement separate build, locking, or cleanup behavior.</p>
 <p>The workspace overview shows package presence, the latest recorded outcome and
 Docker readiness from the last explicit check. It never checks Docker merely by
 opening the menu, or treats package presence as a successful verification.</p>
-<p><img alt="Terminal menu in an empty workspace" src="/nrpe-custom/assets/terminal-menu.png"></p>
+<p><img alt="Terminal menu in an empty workspace" src="/monitoring-package-builder/assets/terminal-menu.png"></p>
 <p>The screenshot is an actual prompt_toolkit render of an empty temporary workspace,
 not evidence of a package build. Use direct commands for automation; see the
-<a href="/nrpe-custom/assets/cli-help.png">CLI help capture</a> for the command list.</p>
+<a href="/monitoring-package-builder/assets/cli-help.png">CLI help capture</a> for the command list.</p>
 <p>The target picker also lists <strong>Arch Linux (optional; argument-policy change)</strong>.
 Selecting all visible targets in the menu includes that optional entry; review
 the selection before running. The CLI shortcut <code>all</code> selects only the five regular
-targets. Read the <a href="/nrpe-custom/archlinux/">Arch policy and installation guide</a> before opting
+targets. Read the <a href="/monitoring-package-builder/archlinux/">Arch policy and installation guide</a> before opting
 in; the CLI also prints its policy notice when that workflow starts.</p>
 <h2 id="install-and-start">Install and start</h2>
 <p>From the repository root, install the pinned host-only dependencies:</p>
@@ -172,7 +172,7 @@ changing it; direct commands can use <code>--no-ca-cert</code>. The CLI rejects 
 that option with <code>--ca-cert</code>. Choices are kept only in memory until the menu exits.</p>
 <p>This CA trusts build downloads. It does not configure NRPE server/client
 certificates or Docker Engine/registry trust.
-See <a href="/nrpe-custom/network/#optional-company-ca-certificate">company CA trust</a> for scope and image-cache details.</p>
+See <a href="/monitoring-package-builder/network/#optional-company-ca-certificate">company CA trust</a> for scope and image-cache details.</p>
 <h2 id="diagnostics-and-cleanup">Diagnostics and cleanup</h2>
 <p>Diagnostics checks Docker explicitly or explains a recorded/local log. For a
 local file, choose build/download or NRPE context and state whether a build CA
@@ -180,7 +180,7 @@ was supplied. Diagnosis reads text; it never runs log content or changes TLS.
 Runs are filterable by date/ID, target, action and outcome.</p>
 <p>Local cleanup exposes retention age, number of runs to keep
 and optional explicit project image tags. It uses the same planner and guards
-as <a href="/nrpe-custom/local-cleanup/">the cleanup CLI</a>. Preview is read-only and remains visible
+as <a href="/monitoring-package-builder/local-cleanup/">the cleanup CLI</a>. Preview is read-only and remains visible
 before a separate confirmation, with cancellation selected by default. Changed
 candidates require another preview. There is no Docker-wide prune or forced
 removal; current packages and retained evidence remain protected.</p>
@@ -230,8 +230,8 @@ tests, and an actual Linux PTY cancellation exercise passed locally. The PTY
 exercise used simulated build output to check main-thread interruption, retained
 logs and lock release; it was not a real package build. Real Windows Terminal,
 mapped/network drive and Docker Desktop scenarios remain not run here; use the
-<a href="/nrpe-custom/practical-validation/#windows-docker-desktop">practical validation checklist</a>.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/docs/menu.md">View this page on GitHub ↗︎</a>
+<a href="/monitoring-package-builder/practical-validation/#windows-docker-desktop">practical validation checklist</a>.</p></article>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/menu.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -251,18 +251,18 @@ mapped/network drive and Docker Desktop scenarios remain not run here; use the
 </div>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

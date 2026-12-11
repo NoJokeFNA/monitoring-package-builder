@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Third-party provenance and license inventory · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Third-party provenance and license inventory · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<span>NRPE Custom</span>
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
 </a>
-<a class="collection-link" href="/nrpe-custom/overview/">Documentation <span aria-hidden="true">▾</span>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="https://github.com/NoJokeFNA/nrpe-custom">Source code ↗</a>
-<a class="header-download" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -34,21 +34,21 @@
 <button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
   <aside class="sidebar" id="doc-nav">
     <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
-    <a class="sidebar-title" href="/nrpe-custom/overview/">NRPE Custom Help</a>
-    <details class="nav-group" open><summary>Getting started</summary><a href="/nrpe-custom/overview/">Overview</a><a href="/nrpe-custom/package-compatibility/">Package compatibility</a><a href="/nrpe-custom/package-reviews/2026-10-30/">Test results</a><a href="/nrpe-custom/installation/">Install a package</a><a href="/nrpe-custom/workflow/">Build &amp; verify</a><a href="/nrpe-custom/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/nrpe-custom/sles12sp3/">SLES 12 SP3</a><a href="/nrpe-custom/archlinux/">Arch Linux (optional)</a><a href="/nrpe-custom/network/">Network &amp; company CA</a><a href="/nrpe-custom/menu/">Terminal menu</a><a href="/nrpe-custom/local-cleanup/">Local cleanup</a><a href="/nrpe-custom/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/nrpe-custom/configuration-examples/">Configuration examples</a><a href="/nrpe-custom/tls-validation/">Verify TLS &amp; identity</a><a href="/nrpe-custom/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/nrpe-custom/updates-and-rollback/">Update &amp; rollback</a><a href="/nrpe-custom/security/">Security</a><a href="/nrpe-custom/practical-validation/">Validation limits</a></details><details class="nav-group" open><summary>Project reference</summary><a href="/nrpe-custom/architecture/">Architecture</a><a href="/nrpe-custom/source-strategy/">Source &amp; patch strategy</a><a href="/nrpe-custom/maintenance/">Maintenance</a><a href="/nrpe-custom/releases/">Release workflow</a><a href="/nrpe-custom/release-history/">Release history</a><a href="/nrpe-custom/release-signing/">Release signatures</a><a href="/nrpe-custom/release-plan/">Open work</a><a href="/nrpe-custom/sles-license-review/">SLES license review</a><a aria-current="page" href="/nrpe-custom/third-party/">Third-party notices</a><a href="/nrpe-custom/contributing/">Contributing</a><a href="/nrpe-custom/license/">Project license</a></details>
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group" open><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a aria-current="page" href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
     </div>
   </aside>
   <main id="main" class="document">
     <div class="document-main">
       <div class="doc-breadcrumb">
-<a href="/nrpe-custom/">NRPE Custom</a>
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
 <span>/</span>
-<a href="/nrpe-custom/overview/">Documentation</a>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Third-party provenance and license inventory</h1>
-      <p class="article-meta">Source f3ccf8f</p>
+      <p class="article-meta">Source ee79c1c</p>
       <article class="prose"><p>This inventory records evidence inspected during release and website preparation
-on 2026-10-27 through 2026-10-30. It is not a completed redistribution approval. The root <a href="/nrpe-custom/license/">MIT
+on 2026-10-27 through 2026-10-30. It is not a completed redistribution approval. The root <a href="/monitoring-package-builder/license/">MIT
 license</a> applies to independently authored project code and
 documentation; it does not relicense NRPE, distribution packaging, embedded
 code, dependencies, or public signing keys.</p>
@@ -67,8 +67,19 @@ GPL, LEGAL and actual upstream license-output notices. The independently authore
 Arch recipe, service, sysusers and installation notice are project MIT code;
 they do not copy or relicense the AUR recipe. The AUR paths and historical Arch
 security policy are documented as compatibility context. Source and license
-hashes are bound by <a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/packaging/archlinux-source.json">the manifest</a> and validated
+hashes are bound by <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/archlinux-source.json">the manifest</a> and validated
 before release staging. Future versions require a renewed source/license review.</p>
+<h2 id="optional-icinga-2167-build">Optional Icinga 2.16.7 build</h2>
+<p>The <a href="/monitoring-package-builder/icinga2-oraclelinux9/">Oracle Linux 9 target</a> uses the upstream
+archive from Icinga's public, signature-verified source RPM. The Icinga 2
+Core is GPL-3.0-or-later, with the upstream OpenSSL exception where applicable.
+The source archive preserves file-level and vendored dependency notices.
+The accompanying licenses include MIT for nlohmann/json, Boost Software
+License 1.0 for utf8cpp and Apache 2.0 for the OpenTelemetry Protocol sources.
+The notices include the BSD 3-Clause socketpair code, the GPL-1.0-or-later
+mmatch code and the LGPL-2.1-or-later execvpe fallback. This target disables
+OpenTelemetry. The matching SRPM includes the exact source archive and the
+independently authored MIT RPM recipe.</p>
 <h2 id="components-in-generated-packages-and-sources">Components in generated packages and sources</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Components in generated packages and sources table"><table>
 <thead>
@@ -86,8 +97,8 @@ before release staging. Future versions require a renewed source/license review.
 </tr>
 <tr>
 <td>SLES NRPE <code>4.1.1</code></td>
-<td><a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/packaging/sles12sp3-source.json">Pinned source manifest</a>, revision <code>835292739a5736a9d8f0460f670b6f15</code>; actual upstream archive, modified spec and existing custom binary's license output</td>
-<td><strong>Resolved:</strong> <code>src/utils.c:display_license()</code> explicitly allows compilation, linking and use with OpenSSL and grants GPLv2-or-later. This is evidence from the SLES source itself. The earlier search missed the word "exemption". Preserve the <a href="/nrpe-custom/license-notices/">upstream notice and full GPL text</a>; see the <a href="/nrpe-custom/sles-license-review/">source review</a>.</td>
+<td><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-source.json">Pinned source manifest</a>, revision <code>835292739a5736a9d8f0460f670b6f15</code>; actual upstream archive, modified spec and existing custom binary's license output</td>
+<td><strong>Resolved:</strong> <code>src/utils.c:display_license()</code> explicitly allows compilation, linking and use with OpenSSL and grants GPLv2-or-later. This is evidence from the SLES source itself. The earlier search missed the word "exemption". Preserve the <a href="/monitoring-package-builder/license-notices/">upstream notice and full GPL text</a>; see the <a href="/monitoring-package-builder/sles-license-review/">source review</a>.</td>
 </tr>
 <tr>
 <td>NRPE ACL implementation</td>
@@ -107,7 +118,7 @@ before release staging. Future versions require a renewed source/license review.
 <tr>
 <td>Nagios RPM macros 0.14</td>
 <td>Immutable OBS revision <code>a911087cc73b87e04465861110d43754</code>; actual <code>nagios-rpm-macros-COPYING</code> and spec</td>
-<td>BSD-3-Clause, Lars Vogdt 2011. Retain the verbatim <a href="/nrpe-custom/notices/nagios-rpm-macros-BSD.txt">BSD notice</a>, source RPM and complete original source set. The binary is a native build dependency, not a released runtime package.</td>
+<td>BSD-3-Clause, Lars Vogdt 2011. Retain the verbatim <a href="/monitoring-package-builder/notices/nagios-rpm-macros-BSD.txt">BSD notice</a>, source RPM and complete original source set. The binary is a native build dependency, not a released runtime package.</td>
 </tr>
 <tr>
 <td>SUSE NRPE packaging</td>
@@ -116,8 +127,8 @@ before release staging. Future versions require a renewed source/license review.
 </tr>
 <tr>
 <td><code>system-user-nagios</code> <code>1.0.0-0</code></td>
-<td><a href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/packaging/sles12sp3-user-source.json">Pinned manifest</a>, revision <code>b979817ae6424675519c86e80add617a</code>; actual original spec extracted from the source RPM and hash-verified</td>
-<td><strong>Resolved:</strong> the source spec itself explicitly declares MIT and retains the SUSE LLC 2024 copyright/licensing header. The missing standalone full text is supplied as a <a href="/nrpe-custom/notices/system-user-nagios-MIT.txt">downstream companion notice</a>, not represented as an original upstream file or a new project license grant. Preserve the spec and README and include that notice in release assets.</td>
+<td><a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/packaging/sles12sp3-user-source.json">Pinned manifest</a>, revision <code>b979817ae6424675519c86e80add617a</code>; actual original spec extracted from the source RPM and hash-verified</td>
+<td><strong>Resolved:</strong> the source spec itself explicitly declares MIT and retains the SUSE LLC 2024 copyright/licensing header. The missing standalone full text is supplied as a <a href="/monitoring-package-builder/notices/system-user-nagios-MIT.txt">downstream companion notice</a>, not represented as an original upstream file or a new project license grant. Preserve the spec and README and include that notice in release assets.</td>
 </tr>
 </tbody>
 </table></div>
@@ -133,7 +144,7 @@ differences explicitly. New SLES builds now export the complete original OBS
 input sets under <code>obs-sources/</code>; release preparation verifies every file against
 the pinned manifests and includes the history alongside the SRPMs. The original
 comparison alone is not evidence of a fresh build.</p>
-<p>The <a href="/nrpe-custom/debian-source-review/">Debian 4.2.0-1 source review</a> additionally
+<p>The <a href="/monitoring-package-builder/debian-source-review/">Debian 4.2.0-1 source review</a> additionally
 covers the version now supplied by Debian 14. Its license grants and OpenSSL
 exception are unchanged; the Debian copyright edit removes obsolete FSF postal
 addresses. This does not approve later versions.</p>
@@ -199,7 +210,7 @@ transitive dependencies in <code>website/package-lock.json</code>. Installed <co
 <code>@shikijs/core</code>, <code>@shikijs/langs</code>, <code>@shikijs/themes</code> and <code>@shikijs/engine-oniguruma</code>
 LICENSE files were inspected and contain MIT terms; the installed
 <code>@shikijs/vscode-textmate</code> LICENSE.md also contains MIT terms. The
-<a href="/nrpe-custom/assets/shiki-LICENSE.txt">original Shiki license</a> is retained unchanged.
+<a href="/monitoring-package-builder/assets/shiki-LICENSE.txt">original Shiki license</a> is retained unchanged.
 Individual language/theme provenance is covered by the upstream
 <a href="https://github.com/shikijs/textmate-grammars-themes/blob/main/NOTICE">grammar/theme notices</a>.
 These dependencies, their grammars and WASM remain build-only, not vendored or
@@ -208,7 +219,7 @@ bundled GitHub Dark Default theme. The small NRPE syntax grammar and static
 HTML/CSS adapter are independently authored project code. The upstream NRPE
 sample configuration is referenced, not copied or relicensed as project code.
 Static diagrams use build-only <code>mermaid@12.2.0</code> (MIT; the installed LICENSE was
-inspected and is <a href="/nrpe-custom/assets/mermaid-LICENSE.txt">retained unchanged</a>) and
+inspected and is <a href="/monitoring-package-builder/assets/mermaid-LICENSE.txt">retained unchanged</a>) and
 <code>puppeteer@25.16.0</code> (Apache-2.0 in its package metadata), also locked with integrity
 hashes. The renderer uses the workstation's installed Chrome/Chromium and ships
 SVG output, not a browser binary, Mermaid runtime, fonts or Node dependencies.
@@ -228,15 +239,15 @@ repository. Retain their issuer identity and provenance.</p>
 actual notices from the source packages being distributed. Source archives must
 retain their full upstream and distribution license files. The generic GitHub
 repository source archive does not replace corresponding NRPE sources.</p>
-<p>For SLES, include the <a href="/nrpe-custom/license-notices/">prepared notice directory</a>
+<p>For SLES, include the <a href="/monitoring-package-builder/license-notices/">prepared notice directory</a>
 as separate release assets alongside the unchanged binary and source RPMs.
-The <a href="/nrpe-custom/sles-license-review/">review</a> closes the previously recorded SLES
+The <a href="/monitoring-package-builder/sles-license-review/">review</a> closes the previously recorded SLES
 OpenSSL, ACL-version and companion-MIT evidence gaps. It does not replace final
 candidate completeness and provenance checks.</p>
 <p>Keep the project's unofficial-build wording and NRPE's <code>LEGAL</code> trademark notice.
 No endorsement or support entitlement from Nagios, Debian, or SUSE is implied.
 Metadata labels alone do not establish that an arbitrary release bundle retains
-all required notices. See the <a href="/nrpe-custom/release-plan/">release plan</a>.</p>
+all required notices. See the <a href="/monitoring-package-builder/release-plan/">release plan</a>.</p>
 <h2 id="self-hosted-website-font">Self-hosted website font</h2>
 <p>The website bundles Inter Variable from the official
 <a href="https://github.com/rsms/inter">Inter project</a>, licensed under SIL OFL 1.1.
@@ -246,12 +257,13 @@ JetBrains Mono Regular/Bold from the <a href="https://github.com/JetBrains/JetBr
 is additionally served locally under SIL OFL 1.1, with its full notice retained
 as <code>website/assets/JetBrainsMono-OFL.txt</code>. Font files are unmodified. No JetBrains
 logos or illustrations are distributed.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/THIRD_PARTY.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/THIRD_PARTY.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
 <ul>
 <li><a href="#optional-arch-nrpe-420-review">Optional Arch NRPE 4.2.0 review</a></li>
+<li><a href="#optional-icinga-2167-build">Optional Icinga 2.16.7 build</a></li>
 <li><a href="#components-in-generated-packages-and-sources">Components in generated packages and sources</a></li>
 <li><a href="#host-only-optional-menu-dependencies">Host-only optional menu dependencies</a></li>
 <li><a href="#build-and-runtime-dependencies">Build and runtime dependencies</a></li>
@@ -264,18 +276,18 @@ logos or illustrations are distributed.</p></article>
 </div>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

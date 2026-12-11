@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Notes from the field · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Notes from the field · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header blog-header">
-<a class="brand" href="/nrpe-custom/field-notes/">NRPE Custom <span class="blog-brand-light">Blog</span>
+<a class="brand" href="/monitoring-package-builder/field-notes/"><span>Monitoring Package Builder <span class="blog-brand-light">Blog</span></span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="/nrpe-custom/field-notes/#topics">Topics</a><label class="search-label" for="site-search">
+<a class="header-source" href="/monitoring-package-builder/field-notes/#topics">Topics</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -30,32 +30,32 @@
 <div class="blog-container">
 <div class="blog-project">
 <div>
-<a class="blog-project-title" href="/nrpe-custom/">
-<span class="project-mark" aria-hidden="true">N_</span>
-<h1>NRPE Custom</h1>
+<a class="blog-project-title" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<h1>Monitoring Package Builder</h1>
 </a>
-<p class="blog-description">Field reports, build guides and lessons from real NRPE troubleshooting.</p>
+<p class="blog-description">Field reports and build guides for Linux monitoring packages.</p>
 </div>
 <div class="blog-follow">
 <span>Follow development:</span>
-<a href="https://github.com/NoJokeFNA/nrpe-custom">GitHub ↗</a>
-<a class="download-pill" href="https://github.com/NoJokeFNA/nrpe-custom/releases/latest">Download</a>
+<a href="https://github.com/NoJokeFNA/monitoring-package-builder">GitHub ↗</a>
+<a class="download-pill" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Download</a>
 </div>
 </div>
 <nav id="topics" class="blog-tabs" aria-label="Topics">
-<a aria-current="page" href="/nrpe-custom/field-notes/">All</a>
-<a href="/nrpe-custom/field-notes/sles12-handshake/">Field notes</a>
-<a href="/nrpe-custom/workflow/">Build guides</a>
-<a href="/nrpe-custom/troubleshooting/">Troubleshooting</a>
-<a href="/nrpe-custom/release-history/">Releases</a>
+<a aria-current="page" href="/monitoring-package-builder/field-notes/">All</a>
+<a href="/monitoring-package-builder/field-notes/sles12-handshake/">Field notes</a>
+<a href="/monitoring-package-builder/workflow/">Build guides</a>
+<a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a>
+<a href="/monitoring-package-builder/release-history/">Releases</a>
 </nav>
 </div>
 </section>
 <main id="main" class="blog-main">
 <div class="blog-container">
 <section class="editorial-feature" aria-labelledby="feature-title">
-<a class="feature-cover" href="/nrpe-custom/field-notes/sles12-handshake/">
-<span class="cover-kicker">NRPE CUSTOM / FIELD NOTE</span>
+<a class="feature-cover" href="/monitoring-package-builder/field-notes/sles12-handshake/">
+<span class="cover-kicker">NRPE / FIELD NOTE</span>
 <h2>SLES 12 SP3.<br>Services before TLS.</h2>
 <div class="cover-terminal">
 <code>NRPE_PLAIN_OK</code>
@@ -66,14 +66,14 @@
 <div class="feature-copy">
 <p class="article-label">Field note · 28–29 October 2026 · SLES 12 SP3 · NRPE 2.15 → 4.1.1</p>
 <h2 id="feature-title">
-<a href="/nrpe-custom/field-notes/sles12-handshake/">Service checks before TLS changes</a>
+<a href="/monitoring-package-builder/field-notes/sles12-handshake/">Service checks before TLS changes</a>
 </h2>
 <p>This account is based on the operator&#x27;s reported commands and output during troubleshooting. Hostnames and addresses are anonymized. It is an observation from one deployment, not a recommendation to disable production TLS.</p>
-<a class="read-article" href="/nrpe-custom/field-notes/sles12-handshake/">Read article →</a>
+<a class="read-article" href="/monitoring-package-builder/field-notes/sles12-handshake/">Read article →</a>
 </div>
 </section>
 <div class="editorial-grid">
-<a class="editorial-card" href="/nrpe-custom/sles12sp3/">
+<a class="editorial-card" href="/monitoring-package-builder/sles12sp3/">
 <div class="editorial-cover">
 <h3>Build for the SLES version you actually run.</h3>
 <span class="cover-symbol">12 SP3</span>
@@ -83,7 +83,7 @@
 <p>Sources, native packages and verification for SLES 12 SP3.</p>
 </div>
 </a>
-<a class="editorial-card" href="/nrpe-custom/troubleshooting/">
+<a class="editorial-card" href="/monitoring-package-builder/troubleshooting/">
 <div class="editorial-cover blue">
 <h3>Follow the evidence.<br>Then change the configuration.</h3>
 <span class="cover-symbol">TLS</span>
@@ -93,7 +93,7 @@
 <p>Diagnose service, network and certificate failures step by step.</p>
 </div>
 </a>
-<a class="editorial-card" href="/nrpe-custom/releases/">
+<a class="editorial-card" href="/monitoring-package-builder/releases/">
 <div class="editorial-cover dark">
 <h3>From source to verified package.</h3>
 <span class="cover-symbol">.deb .rpm</span>
@@ -106,25 +106,25 @@
 <aside class="contribute-box">
 <h3>Have a field note to share?</h3>
 <p>Help document a useful failure, a fix or an unexpected deployment lesson.</p>
-<a href="/nrpe-custom/field-notes/contributing-a-note/">Contribute a note →</a>
+<a href="/monitoring-package-builder/field-notes/contributing-a-note/">Contribute a note →</a>
 <small>Real observations only. Remove private hostnames, addresses and credentials.</small>
 </aside>
 </div></div>
 </main>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

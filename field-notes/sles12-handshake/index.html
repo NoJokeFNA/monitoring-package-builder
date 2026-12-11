@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Practical documentation for unofficial NRPE builds: Debian, SLES 12 SP3, TLS and lessons from real troubleshooting.">
-<title>Service checks before TLS changes · NRPE Custom</title>
-<link rel="icon" href="/nrpe-custom/assets/icon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="/nrpe-custom/assets/site.css">
-<link rel="stylesheet" href="/nrpe-custom/assets/highlight.css">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Service checks before TLS changes · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
 </head>
-<body data-base="/nrpe-custom">
+<body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header blog-header">
-<a class="brand" href="/nrpe-custom/field-notes/">NRPE Custom <span class="blog-brand-light">Blog</span>
+<a class="brand" href="/monitoring-package-builder/field-notes/"><span>Monitoring Package Builder <span class="blog-brand-light">Blog</span></span>
 </a>
 <div class="header-tools">
-<a class="header-source" href="/nrpe-custom/field-notes/#topics">Topics</a><label class="search-label" for="site-search">
+<a class="header-source" href="/monitoring-package-builder/field-notes/#topics">Topics</a><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
 <kbd>Ctrl K</kbd>
@@ -28,7 +28,7 @@
 </header>
 <main id="main" class="blog-article">
 <header class="field-note-header">
-<a class="back-link" href="/nrpe-custom/field-notes/">← All field notes</a>
+<a class="back-link" href="/monitoring-package-builder/field-notes/">← All field notes</a>
 <p class="article-label">Field note · 28–29 October 2026 · SLES 12 SP3 · NRPE 2.15 → 4.1.1</p>
 <h1>Service checks before TLS changes</h1>
 </header>
@@ -56,7 +56,7 @@ On the intended server, NRPE 2.15 also rejected <code>-f</code>; this version ne
 <p>Once those details were corrected, the reported response was:</p>
 <pre><code class="language-text">NRPE_PLAIN_OK
 </code></pre>
-<p>The <a href="/nrpe-custom/sles12sp3-plaintext-diagnostic/">full isolated procedure</a>
+<p>The <a href="/monitoring-package-builder/sles12sp3-plaintext-diagnostic/">full isolated procedure</a>
 records the configuration, checks and cleanup without requiring a systemd reload.</p>
 <h2 id="what-the-result-established">What the result established</h2>
 <p>The separate test confirmed basic NRPE communication and execution of a fixed
@@ -70,7 +70,7 @@ failed because another NRPE process was already running.</p>
 <p>The operator later reported that the missing <code>nrpe.service</code> was the cause of
 their non-working checks: starting it alongside <code>nagios.service</code> restored the
 combined setup. A custom package was not needed to correct that service state.
-See the <a href="/nrpe-custom/faq/#nrpe-checks-on-sles-services-first-then-ssltls">combined service and TLS FAQ</a>
+See the <a href="/monitoring-package-builder/faq/#nrpe-checks-on-sles-services-first-then-ssltls">combined service and TLS FAQ</a>
 for the service commands and the order of checks.</p>
 <p>This updates the outcome of the account. It does not establish that every
 previous handshake log entry came from a stopped daemon, or identify a cipher
@@ -83,8 +83,8 @@ certificate-authenticated TLS 1.2 against the original OpenSSL ABI; a separate
 modern OpenSSL client test also passed with server identity verification and a
 required client certificate. Those are separate test environments, not proof of
 installation on this operator's server.</p>
-<p>See the <a href="/nrpe-custom/installation/#sles-certificate-authenticated-tls">SLES TLS policy</a>
-and <a href="/nrpe-custom/practical-validation/">validation limits</a> before deployment.
+<p>See the <a href="/monitoring-package-builder/installation/#sles-certificate-authenticated-tls">SLES TLS policy</a>
+and <a href="/monitoring-package-builder/practical-validation/">validation limits</a> before deployment.
 Temporary plaintext instances must be stopped and the intended managed service
 restored. The next stages happened on a separate SLES 12 SP3 test host.</p>
 <h2 id="the-first-installation-attempt-updated-the-client-not-the-daemon">The first installation attempt updated the client, not the daemon</h2>
@@ -120,8 +120,8 @@ remote daemon, even when both packages are named after NRPE.</p>
 with RPM's upgrade operation, adding the companion user package when required.
 It does not require uninstalling Nagios Core or first installing NRPE 2.15.
 Existing configuration, includes, credentials and service overrides need backup
-and deliberate migration. The <a href="/nrpe-custom/installation/#sles-12-sp3">installation guide</a>
-contains the complete commands and <a href="/nrpe-custom/installation/#replace-an-existing-distribution-installation">replacement procedure</a>.</p>
+and deliberate migration. The <a href="/monitoring-package-builder/installation/#sles-12-sp3">installation guide</a>
+contains the complete commands and <a href="/monitoring-package-builder/installation/#replace-an-existing-distribution-installation">replacement procedure</a>.</p>
 <p>The later test-host output confirmed executable version <strong>4.1.1</strong>, an active
 <code>nrpe.service</code>, the foreground command <code>/usr/sbin/nrpe -c /etc/nrpe.cfg -f</code>,
 and listeners on TCP 5666. This established that the newer daemon was running.
@@ -199,7 +199,7 @@ confirmed that both checks worked afterwards:</p>
 Verify installed paths against <code>command[...]</code> and run plugins as <code>nagios</code> when
 troubleshooting. Installing an executable at an already configured path alone
 does not require restarting NRPE; changing its configuration does. The
-<a href="/nrpe-custom/troubleshooting/#nrpe-unable-to-read-output">plugin troubleshooting guide</a>
+<a href="/monitoring-package-builder/troubleshooting/#nrpe-unable-to-read-output">plugin troubleshooting guide</a>
 includes the exact argument mapping, local tests and anonymized remote calls.</p>
 <h2 id="outcome-and-limits">Outcome and limits</h2>
 <p>The reported sequence reached a running NRPE 4.1.1 server and working remote
@@ -210,13 +210,13 @@ They were separate problems, not evidence of one continuing SSL defect.</p>
 custom-server test are different stages and hosts. This account does not
 invent the missing package-transaction record, artifact checksums, certificate
 verification evidence, reboot or rollback results. Those remain covered by the
-<a href="/nrpe-custom/sles12sp3-deployment-checklist/">deployment checklist</a> and
-<a href="/nrpe-custom/practical-validation/">practical validation procedure</a>.</p>
+<a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">deployment checklist</a> and
+<a href="/monitoring-package-builder/practical-validation/">practical validation procedure</a>.</p>
 <p>Check in order: actual OS and server package, managed service and listener,
 network reachability, compatible TLS modes, then installed plugins and their
 argument definitions. Change one layer at a time and repeat the same remote
 check so each result has a clear meaning.</p></article>
-<a class="source-link" href="https://github.com/NoJokeFNA/nrpe-custom/blob/f3ccf8fda3c101f084c2d117e89d91e1125f7278/website/content/sles12-handshake.md">View this page on GitHub ↗︎</a>
+<a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/website/content/sles12-handshake.md">View this page on GitHub ↗︎</a>
 </div>
 <aside class="page-toc field-note-toc" aria-label="Article sections">
 <details class="article-outline" open>
@@ -242,18 +242,18 @@ check so each result has a clear meaning.</p></article>
 </main>
 <footer class="site-footer">
 <div>
-<a class="footer-brand" href="/nrpe-custom/">NRPE Custom</a>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
 
 </div>
 <div class="footer-links">
-<a href="/nrpe-custom/license/">License</a>
-<a href="/nrpe-custom/third-party/">Third-party notices</a>
-<a href="/nrpe-custom/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source f3ccf8f</span>
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
 </div>
-<p class="footer-note">Unofficial project, independent of Nagios and SUSE. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>
-<script type="module" src="/nrpe-custom/assets/site.js">
+<script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
 </body>
 </html>

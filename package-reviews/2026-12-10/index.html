@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Oracle Linux 9 NRPE package review (10 December 2026) · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
+</head>
+<body data-base="/monitoring-package-builder">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
+</a>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
+</a>
+<div class="header-tools">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a><label class="search-label" for="site-search">
+<span class="sr-only">Search documentation</span>
+<input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+<kbd>Ctrl K</kbd>
+</label>
+<div id="search-results" hidden>
+</div>
+</div>
+</header>
+<button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
+  <aside class="sidebar" id="doc-nav">
+    <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a aria-current="page" href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
+    </div>
+  </aside>
+  <main id="main" class="document">
+    <div class="document-main">
+      <div class="doc-breadcrumb">
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
+<span>/</span>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
+</div>
+      <h1>Oracle Linux 9 NRPE package review (10 December 2026)</h1>
+      <p class="article-meta">Source ee79c1c</p>
+      <article class="prose"><p><strong>Oracle Linux 9.9 x86_64 needs no custom build for the tested NRPE
+command arguments and certificate-authenticated TLS 1.2.</strong> Oracle's
+<code>ol9_developer_EPEL</code> provided <code>nrpe</code> and <code>nagios-plugins-nrpe</code>, both at
+<code>4.1.2-2.el9.x86_64</code>. See the <a href="/monitoring-package-builder/package-compatibility/">compatibility matrix</a>
+and the <a href="/monitoring-package-builder/package-reviews/2026-10-30/">30 October 2026 review</a> for other distributions.</p>
+<h2 id="what-to-install">What to install</h2>
+<p>On the monitored Oracle Linux 9 host, install <code>nrpe</code> from the Oracle EPEL
+mirror. <code>oracle-epel-release-el9</code> supplies the repository configuration.
+The following commands assume the host's repository policy permits Oracle EPEL.
+Oracle limits support for this repository to installation assistance.
+<a href="https://docs.oracle.com/en/operating-systems/oracle-linux/software-management/sfw-mgmt-AvailableYumRepositories.html">Oracle repository documentation</a></p>
+<pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ffa657">sudo</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">dnf</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">install</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">oracle-epel-release-el9</span>
+<span class="syntax-fg-ffa657">sudo</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">dnf</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--refresh</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--enablerepo=ol9_developer_EPEL</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">install</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">nrpe</span>
+</code></pre>
+<p>Install the necessary Nagios plugins for the checks the agent will run. The
+monitoring server needs <code>check_nrpe</code>. Its package is <code>nagios-plugins-nrpe</code> if
+that server also runs Oracle Linux 9. Both RPMs were installed together only
+to run the container probe.</p>
+<p>The daemon reads <code>/etc/nagios/nrpe.cfg</code> and ships <code>nrpe.service</code>. Review the
+permitted hosts, TLS certificates and check commands before enabling the
+service. Keep <code>dont_blame_nrpe=0</code> for fixed commands. Set it to <code>1</code> only when
+the configured checks require remote arguments, and keep
+<code>allow_bash_command_substitution=0</code>.</p>
+<h2 id="distribution-package-evidence">Distribution package evidence</h2>
+<ul>
+<li>Image: <code>docker.io/library/oraclelinux:9</code> at
+  <code>sha256:17c5d33f7fbd42170648439c5165d3911464a919d2a81871f19176c6bc413c4a</code>.
+  The container identified as Oracle Linux Server 9.9 (<code>ol</code>, x86_64).</li>
+<li>After refreshing DNF metadata on 10 December 2026, the latest candidates for
+  both package names in <code>ol9_developer_EPEL</code> were <code>0:4.1.2-2.el9.x86_64</code>.
+  Both installed from that repository and identified Oracle America and RSA/SHA256
+  key <code>bc4d06a08d8b756f</code>. OpenSSL was <code>1:3.5.9-1.0.1.el9_9.x86_64</code>.
+  <a href="https://yum.oracle.com/repo/OracleLinux/OL9/developer/EPEL/x86_64/">Oracle package index</a></li>
+<li>The corresponding source RPM passed <code>rpmkeys --checksig -v</code> using the
+  Oracle key shipped in the base image. Its SHA-256 was
+  <code>595478af7ae95064a0eaa896b0bfe6024729a5445abcfc12677bf9d358ce9eb8</code>.
+  The spec passes <code>--enable-command-args</code> and omits the Bash command-substitution
+  build option. The installed configuration sets both runtime switches to <code>0</code>.
+  <a href="https://yum.oracle.com/repo/OracleLinux/OL9/developer/EPEL/x86_64/getPackageSource/nrpe-4.1.2-2.el9.src.rpm">Oracle source RPM</a></li>
+<li>Executable SHA-256 values:</li>
+<li><code>/usr/sbin/nrpe</code>: <code>21a37141f0b1064d32b2605d8e441f7d726301c65be7434529001b582237ab08</code></li>
+<li><code>/usr/lib64/nagios/plugins/check_nrpe</code>: <code>3a30e66104e53f8bb74cefe83a6787488957957b25ef77cf4d24bef8cd1ee582</code></li>
+</ul>
+<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/validation/README.md">package probe</a> passed fixed-command baselines
+over TLS 1.2 under both argument policies. With <code>dont_blame_nrpe=0</code>, the
+argument-bearing request was rejected (exit 3). With <code>1</code>, it returned
+<code>NRPE_ARG_PROBE:ALPHA:BETA</code> (exit 0). The client rejected an unrelated server
+CA, the daemon rejected a missing client certificate, and a final trusted
+baseline passed. The probe used the package-provided service account.</p>
+<h2 id="latest-stable-upstream-comparison">Latest stable upstream comparison</h2>
+<p>On 10 December 2026, the <a href="https://api.github.com/repos/NagiosEnterprises/nrpe/releases/latest">authoritative latest release endpoint</a>
+returned <a href="https://github.com/NagiosEnterprises/nrpe/releases/tag/nrpe-4.2.0">NRPE 4.2.0</a>,
+published on 21 October 2026 at 15:27:46 UTC. The tag resolved to commit
+<code>cf47f059637fe4ad23dd4a5f2612e2787ce7c09d</code>. The release archive
+<code>nrpe-4.2.0.tar.gz</code> matched the reported SHA-256
+<code>0d1eac6845d360b200b037f2b8c0199f1acbe3bea36ad72236ad619e5447e555</code>.</p>
+<p>In a second disposable container from the same Oracle Linux image, GCC
+<code>11.5.0-17.0.1.el9_9.x86_64</code> and OpenSSL development files
+<code>1:3.5.9-1.0.1.el9_9.x86_64</code> built two separate copies with
+<code>--with-nrpe-user=nrpe --with-nrpe-group=nrpe --with-ssl-lib=/usr/lib64</code>
+and <code>make -j2 all</code>. Only the second configure run added
+<code>--enable-command-args</code>. Neither build compiled Bash command substitution.
+The probe used each build's <code>src/nrpe</code> and <code>src/check_nrpe</code> directly.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Latest stable upstream comparison table"><table>
+<thead>
+<tr>
+<th>Upstream configuration</th>
+<th>Arguments at runtime setting <code>0</code></th>
+<th>Arguments at runtime setting <code>1</code></th>
+<th>Fixed commands and TLS certificate controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td>Rejected (exit 3)</td>
+<td>Rejected (exit 3)</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td><code>--enable-command-args</code></td>
+<td>Rejected (exit 3)</td>
+<td>Exact ALPHA/BETA response (exit 0)</td>
+<td>Passed</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Latest stable upstream comparison table"><table>
+<thead>
+<tr>
+<th>Upstream configuration</th>
+<th>Executable</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default</td>
+<td><code>nrpe</code></td>
+<td><code>7f01547b50170d16cf4284f5f9a4f8476a3673dbc1adfca8fdfb4ace23172b5b</code></td>
+</tr>
+<tr>
+<td>Default</td>
+<td><code>check_nrpe</code></td>
+<td><code>054eb5df05e9e2ee0ba24158b78b799169157ad2413dd2ae847c784d168ad12a</code></td>
+</tr>
+<tr>
+<td><code>--enable-command-args</code></td>
+<td><code>nrpe</code></td>
+<td><code>082cd65be257e217f29342a953bc85aa9edf25008766eb03e2bc26dd873afa3d</code></td>
+</tr>
+<tr>
+<td><code>--enable-command-args</code></td>
+<td><code>check_nrpe</code></td>
+<td><code>39ee6c8490b232b5bb20835e692ef37756dd3dde8e0d40112990d50e375fe78a</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>All protocol tests used IPv4 loopback and temporary certificates with no
+published ports. Systemd boot, SELinux enforcement, production TLS and plugin
+configuration, upgrades and rollback remain untested.</p></article>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/ee79c1cc407abac4cf08ccdfad6ad8d8c42d722c/docs/package-reviews/2026-12-10.md">View this page on GitHub ↗︎</a>
+    </div>
+    <aside class="page-toc">
+<span>On this page</span><div class="toc">
+<ul>
+<li><a href="#what-to-install">What to install</a></li>
+<li><a href="#distribution-package-evidence">Distribution package evidence</a></li>
+<li><a href="#latest-stable-upstream-comparison">Latest stable upstream comparison</a></li>
+</ul>
+</div>
+</aside>
+  </main>
+</div>
+<footer class="site-footer">
+<div>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
+
+</div>
+<div class="footer-links">
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source ee79c1c</span>
+</div>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+</footer>
+<script type="module" src="/monitoring-package-builder/assets/site.js">
+</script>
+</body>
+</html>
