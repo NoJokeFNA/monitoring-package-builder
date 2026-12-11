@@ -7,7 +7,8 @@ import { existsSync } from 'node:fs';
 import { resolve, sep, extname } from 'node:path';
 import puppeteer from 'puppeteer';
 
-const root = resolve('.nrpe/site/nrpe-custom');
+const base = '/monitoring-package-builder/';
+const root = resolve('.nrpe/site' + base);
 const results = resolve('.nrpe/browser-results');
 let server, browser, origin;
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
@@ -18,8 +19,8 @@ before(async () => {
   server = createServer(async (request, response) => {
     try {
       let name = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-      if (!name.startsWith('/nrpe-custom/')) throw new Error('Unknown base path');
-      name = name.slice('/nrpe-custom/'.length);
+      if (!name.startsWith(base)) throw new Error('Unknown base path');
+      name = name.slice(base.length);
       if (!name || name.endsWith('/')) name += 'index.html';
       const file = resolve(root, name);
       if (!file.startsWith(root + sep)) throw new Error('Unsafe path');
@@ -55,7 +56,7 @@ async function check(name, run) {
     throw error;
   } finally { await page.close(); }
 }
-const visit = (page, path = '') => page.goto(origin + '/nrpe-custom/' + path, { waitUntil: 'networkidle0' });
+const visit = (page, path = '') => page.goto(origin + base + path, { waitUntil: 'networkidle0' });
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
 
 test('homepage and documents fit mobile, tablet and desktop', () => check('responsive', async page => {
@@ -127,7 +128,7 @@ test('documentation search and mobile navigation work from the keyboard', () => 
   assert.ok(await page.$eval('#site-search', e => document.activeElement === e));
   await page.type('#site-search', 'Swap');
   await page.waitForSelector('#search-results a');
-  assert.ok(await page.$$eval('#search-results a', nodes => nodes.every(e => e.pathname.startsWith('/nrpe-custom/'))));
+  assert.ok(await page.$$eval('#search-results a', (nodes, prefix) => nodes.every(e => e.pathname.startsWith(prefix)), base));
   await page.keyboard.press('Escape');
   assert.ok(await page.$eval('#search-results', e => e.hidden));
   await page.setViewport({ width: 390, height: 844 });

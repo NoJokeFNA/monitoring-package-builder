@@ -1,11 +1,12 @@
-# nrpe-custom
+# Monitoring Package Builder
 
-Build and test custom NRPE packages for Debian and SUSE Linux Enterprise Server
-(SLES). Use a keyboard-driven menu or scriptable CLI to rebuild distribution
-packages with command argument support, then verify the result in an isolated
-container.
+Build and test Linux packages for monitoring software. The project rebuilds
+NRPE for Debian and SUSE Linux Enterprise Server (SLES) and includes optional
+builds for NRPE on Arch Linux and Icinga 2 on Oracle Linux 9. Use the
+keyboard-driven menu or the scriptable CLI to build and verify packages in
+isolated containers.
 
-**Argument support is compiled in, but remains disabled at runtime by default.**
+**NRPE argument support is compiled in and remains disabled at runtime by default.**
 Enabling it on a server is an explicit administrator decision. Bash command
 substitution stays disabled.
 
@@ -43,8 +44,8 @@ ARM hosts need `linux/amd64` emulation. Allow disk space for separate builder an
 test images; Docker's `vfs` storage driver can consume considerably more space.
 
 ```sh
-git clone https://github.com/NoJokeFNA/nrpe-custom.git
-cd nrpe-custom
+git clone https://github.com/NoJokeFNA/nrpe-custom.git monitoring-package-builder
+cd monitoring-package-builder
 python3 nrpe.py doctor
 python3 nrpe.py verify debian12
 ```

@@ -355,7 +355,7 @@ def assemble_arch(root, commit, destination):
         'These checks are not a complete security audit or a host startup/real upgrade/reboot/rollback test.',
         'The target archive includes the native binary, complete corresponding sources, recipe, policy and license notices.',
         'Native package is unsigned. Unsigned manifest checksums provide integrity, not independent publisher authentication.', '',
-        'Review https://nojokefna.github.io/nrpe-custom/archlinux/ before deployment.',
+        'Review docs/archlinux.md in the included workflow source before deployment.',
         'Provided AS IS under the included licenses.', 'Verified workflow commit: ' + commit,
     ]
     (destination / 'RELEASE_NOTES.md').write_text('\n'.join(notes) + '\n')

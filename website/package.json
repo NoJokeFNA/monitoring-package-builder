@@ -1,5 +1,5 @@
 {
-  "name": "nrpe-custom-website",
+  "name": "monitoring-package-builder-website",
   "private": true,
   "version": "0.0.0",
   "engines": {

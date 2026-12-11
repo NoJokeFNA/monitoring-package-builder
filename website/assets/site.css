@@ -306,6 +306,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .project-mark{
   display:grid;
   place-items:center;
+  flex-shrink:0;
   width:47px;
   height:47px;
   background:#161619;
@@ -1586,7 +1587,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 }
 .brand{
   font-size:16px;
-  gap:12px
+  gap:12px;
+  min-width:0;
+  white-space:normal
 }
 .project-mark{
   width:36px;
@@ -2549,7 +2552,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 }
 .blog-header .brand{
   font-size:18px;
-  flex-shrink:0
+  flex-shrink:1
 }
 .blog-header .header-tools{
   display:flex;
