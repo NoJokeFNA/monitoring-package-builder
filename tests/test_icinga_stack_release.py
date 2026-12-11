@@ -1,0 +1,76 @@
+import contextlib
+from hashlib import sha256
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from scripts.prepare_icinga_stack_release import prepare
+
+
+class IcingaStackReleaseTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.source = Path(temp.name) / 'packages'
+        self.destination = Path(temp.name) / 'release'
+        for package, arch in {
+            'icinga2': 'x86_64',
+            'icingadb': 'x86_64',
+            'icingaweb2': 'noarch',
+            'icingadb-web': 'noarch',
+            'icinga-php-library': 'noarch',
+            'icinga-php-thirdparty': 'noarch',
+            'icinga-php-legacy': 'noarch',
+            'icinga-l10n': 'noarch',
+            'icinga-stack': 'noarch',
+        }.items():
+            self.write(f'{package}-1.0-1.nrpecustom.el9.{arch}.rpm')
+            self.write(f'{package}-1.0-1.nrpecustom.el9.src.rpm')
+            self.write(f'licenses/{package}/LICENSE')
+        self.write('icinga2-source-manifest.txt')
+        self.write('source-manifest.txt')
+        self.checksum_files()
+
+    def write(self, name):
+        path = self.source / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(name, encoding='ascii')
+
+    def checksum_files(self):
+        files = sorted(path for path in self.source.rglob('*') if path.is_file() and path.name != 'SHA256SUMS')
+        (self.source / 'SHA256SUMS').write_text(''.join(
+            f'{sha256(path.read_bytes()).hexdigest()}  {path.relative_to(self.source).as_posix()}\n'
+            for path in files
+        ), encoding='ascii')
+
+    def test_release_contains_complete_checked_bundle_and_commit_evidence(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            prepare(self.source, self.destination, 'a' * 40)
+        archive = self.destination / 'icinga-stack-ol9-x86_64.zip'
+        with ZipFile(archive) as release:
+            self.assertEqual(len(release.namelist()), 30)
+            self.assertIn('icinga-stack-oraclelinux9/icinga-stack-1.0-1.nrpecustom.el9.src.rpm',
+                          release.namelist())
+            self.assertIn('icinga-stack-oraclelinux9/licenses/icingadb/LICENSE', release.namelist())
+            self.assertEqual(release.read('icinga-stack-oraclelinux9/SHA256SUMS'),
+                             (self.source / 'SHA256SUMS').read_bytes())
+        report = json.loads((self.destination / 'verification.json').read_text(encoding='ascii'))
+        self.assertEqual(report['commit'], 'a' * 40)
+        self.assertIn(f'{sha256(archive.read_bytes()).hexdigest()}  {archive.name}',
+                      (self.destination / 'SHA256SUMS').read_text(encoding='ascii'))
+
+    def test_rejects_an_incomplete_source_set_even_with_updated_checksums(self):
+        (self.source / 'icingadb-1.0-1.nrpecustom.el9.src.rpm').unlink()
+        self.checksum_files()
+        with self.assertRaisesRegex(ValueError, 'matching pairs'):
+            prepare(self.source, self.destination, 'a' * 40)
+        self.assertFalse(self.destination.exists())
+
+    def test_rejects_a_modified_license(self):
+        (self.source / 'licenses/icingadb/LICENSE').write_text('altered', encoding='ascii')
+        with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+            prepare(self.source, self.destination, 'a' * 40)
+        self.assertFalse(self.destination.exists())
