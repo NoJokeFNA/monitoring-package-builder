@@ -13,7 +13,7 @@
 </head>
 <body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header docs-header">
 <a class="brand" href="/monitoring-package-builder/">
 <span class="project-mark" aria-hidden="true">M_</span>
 <span>Monitoring Package Builder</span>
@@ -49,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Distribution NRPE package review: 30 October 2026</h1>
-      <p class="article-meta">Source 381205b</p>
+      <p class="article-meta">Source 6b5ad64</p>
       <article class="prose"><p>Use <strong><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a></strong> for the patch decision.
 This dated test report records exact versions, methods, results and remaining
 limits; it is the evidence behind that overview, not a second support matrix.</p>
@@ -173,7 +173,7 @@ packages and regular NRPE packages through normal verified APT repositories.
 Extract the verified release into two separate temporary directories. Run
 <code>./configure --with-nrpe-user=nagios --with-nrpe-group=nagios --with-ssl-lib=/usr/lib/x86_64-linux-gnu</code>,
 adding <code>--enable-command-args</code> only for the second build, then <code>make -j2 all</code>.
-Run the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/validation/README.md#version-selection-for-each-new-review">probe</a>
+Run the <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/validation/README.md#version-selection-for-each-new-review">probe</a>
 with explicit server/client paths to each build's <code>src/nrpe</code> and <code>src/check_nrpe</code>.
 No command-argument option is passed for the default build; the earlier FreeBSD
 finding explains why an explicit disable option is not an equivalent control in
@@ -191,15 +191,15 @@ identities in the JSON evidence and discard the container after the probe.</p>
    NRPE. Package authenticity/dependency checks were not disabled.</li>
 <li>Record OS, exact installed versions, package origin/source where exposed,
    daemon/client versions and SHA-256 hashes. The
-   <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/docs/package-reviews/2026-10-30.json">machine-readable record</a> retains image identities and these
+   <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/docs/package-reviews/2026-10-30.json">machine-readable record</a> retains image identities and these
    observed binary hashes. Binary hashes are not package archive signatures.</li>
 <li>Use a real package-provided service account and temporary configuration,
    with a foreground daemon bound only to <code>127.0.0.1:15666</code>. Disable Bash
    command substitution. Test a fixed <code>/bin/echo</code> baseline before each policy,
    then a command with the controlled <code>$ARG1$</code> / <code>$ARG2$</code> pair.</li>
 <li>Stop only the probe's daemon, remove its temporary files and discard the
-   container. The reusable <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/validation/probe-installed-nrpe.sh">protocol helper</a>
-   and <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/validation/README.md">its requirements</a> document the equivalent
+   container. The reusable <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/validation/probe-installed-nrpe.sh">protocol helper</a>
+   and <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/validation/README.md">its requirements</a> document the equivalent
    check without installing packages or changing packaged configuration.</li>
 </ol>
 <p>The base image digest is recorded, but package repositories were live and not
@@ -385,7 +385,7 @@ policies over certificate-authenticated TLS with the negative controls above.</p
   release or derivative. Prioritize an actual missing feature over adding targets
   whose regular packages already provide the needed capability.</li>
 </ul></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/docs/package-reviews/2026-10-30.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/docs/package-reviews/2026-10-30.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -407,17 +407,17 @@ policies over certificate-authenticated TLS with the negative controls above.</p
   </main>
 </div>
 <footer class="site-footer">
-<div>
-<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
-
-</div>
-<div class="footer-links">
+<a class="footer-brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
+</a>
+<nav class="footer-links" aria-label="Footer">
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
-<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source 381205b</span>
-</div>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty &amp; responsibility</a>
+</nav>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<span class="footer-source">Source 6b5ad64</span>
 </footer>
 <script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>

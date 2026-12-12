@@ -13,7 +13,7 @@
 </head>
 <body data-base="/monitoring-package-builder">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header docs-header">
 <a class="brand" href="/monitoring-package-builder/">
 <span class="project-mark" aria-hidden="true">M_</span>
 <span>Monitoring Package Builder</span>
@@ -49,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Documentation website and GitHub Pages</h1>
-      <p class="article-meta">Source 381205b</p>
+      <p class="article-meta">Source 6b5ad64</p>
       <article class="prose"><p>The website is static HTML/CSS/JavaScript with no analytics, remote fonts,
 submission database or hosted backend. Existing Markdown remains the source of
 documentation. The builder rewrites internal links, creates a local search index
@@ -152,7 +152,7 @@ production path against the Git remote used for deployment. Rebuilds replace onl
 this builder's manifest; arbitrary directories, unknown added files and the
 workflow-state root are refused. In-checkout output belongs under
 <code>.nrpe/site/&lt;name&gt;</code>, not <code>.nrpe</code> itself.</p>
-<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/.github/workflows/website.yml">website workflow</a> tests rendering, links
+<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/.github/workflows/website.yml">website workflow</a> tests rendering, links
 and publication guards and uploads a preview artifact. It never commits or
 publishes automatically, preserving human-only Git authorship.</p>
 <h2 id="reviewed-publication-to-gh-pages">Reviewed publication to gh-pages</h2>
@@ -233,7 +233,7 @@ Failure screenshots go to ignored <code>.nrpe/browser-results/</code> and are up
 CI for seven days. No deployment or package build is performed by these tests.
 They complement static links and rendering tests; they do not replace testing
 with actual assistive technology or native Windows terminals.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/docs/website.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/6b5ad64aea941fe481713aa80609781a8266cc47/docs/website.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -255,17 +255,17 @@ with actual assistive technology or native Windows terminals.</p></article>
   </main>
 </div>
 <footer class="site-footer">
-<div>
-<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
-
-</div>
-<div class="footer-links">
+<a class="footer-brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
+</a>
+<nav class="footer-links" aria-label="Footer">
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
-<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source 381205b</span>
-</div>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty &amp; responsibility</a>
+</nav>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<span class="footer-source">Source 6b5ad64</span>
 </footer>
 <script type="module" src="/monitoring-package-builder/assets/site.js">
 </script>
