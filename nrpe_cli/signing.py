@@ -16,6 +16,8 @@ PAYLOADS = {'nrpe-custom-' + target + '.tar.gz' for target in DEFAULT_TARGETS} |
     'RELEASE_NOTES.md',
 }
 ARCH_PAYLOADS = (PAYLOADS - {'nrpe-custom-' + target + '.tar.gz' for target in DEFAULT_TARGETS}) | {'nrpe-custom-archlinux.tar.gz'}
+ICINGA_CORE_ARCHIVE = 'icinga2-ol9-x86_64.tar.gz'
+ICINGA_STACK_ARCHIVE = 'icinga-stack-ol9-x86_64.zip'
 
 
 def payloads(profile):
@@ -23,6 +25,8 @@ def payloads(profile):
         return PAYLOADS
     if profile == 'archlinux':
         return ARCH_PAYLOADS
+    if profile == 'unified':
+        return PAYLOADS | {ICINGA_CORE_ARCHIVE, ICINGA_STACK_ARCHIVE}
     raise RuntimeError('Unknown release profile')
 
 

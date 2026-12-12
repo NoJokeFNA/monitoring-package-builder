@@ -38,7 +38,7 @@ def main():
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--allowed-signers', type=Path, required=True,
                         help='Trusted signer file obtained independently of the release download')
-    parser.add_argument('--profile', choices=('regular', 'archlinux'), default='regular')
+    parser.add_argument('--profile', choices=('regular', 'archlinux', 'unified'), default='regular')
     parser.add_argument('--key-env', help='Environment variable containing the unencrypted OpenSSH Ed25519 private key')
     args = parser.parse_args()
     try:

@@ -47,20 +47,19 @@ retried once the feed publishes it.
 
 ## Automatic release
 
-Each merge into `master` triggers the
-[Icinga release workflow](../.github/workflows/icinga2-oraclelinux9.yml).
+Each merge into `master` runs the
+[Icinga build workflow](../.github/workflows/icinga2-oraclelinux9.yml).
 It builds the latest stable source and runs the installation test on a fresh
 Oracle Linux 9 x86_64 container. It prepares the RPM, matching SRPM, notices
 archive, verification report and SHA-256 manifest from that exact Git commit.
-Only the master push job can publish. It uploads a GitHub release draft,
-downloads the uploaded assets, and checks their digests before publishing the
-separate release. The NRPE release remains the repository's latest release.
+The [common release](releases.md) includes these files in
+`icinga2-ol9-x86_64.tar.gz`. It verifies the draft downloads before
+publishing the package set as a single GitHub release.
 
 The release compares packaged license notices with the
 [reviewed license inventory](../packaging/icinga2-oraclelinux9/release-license-review.json).
 A change to the notices requires review before publication. Update the inventory
-after reviewing the changes in the corresponding upstream source. If an upload
-leaves an incomplete draft, inspect it before rerunning the workflow.
+after reviewing the changes in the corresponding upstream source.
 
 ## Files and licensing
 
