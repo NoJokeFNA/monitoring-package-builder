@@ -8,7 +8,11 @@ Source0: %{name}-%{version}.tgz
 Source1: %{name}-%{version}-vendor.tar.gz
 Source2: icingadb.service
 Source3: BUILD-RECIPE-MIT.txt
+%if 0%{?rhel} == 8
+BuildRequires: icinga-go-toolset >= 1.27
+%else
 BuildRequires: golang >= 1.27
+%endif
 BuildRequires: gcc
 BuildRequires: systemd-rpm-macros
 Requires(pre): shadow-utils
@@ -28,7 +32,11 @@ test -s vendor/modules.txt
 %build
 export GOTOOLCHAIN=local
 export GOPROXY=off
+%if 0%{?rhel} == 8
+icinga-go build -mod=vendor -buildvcs=false -trimpath -o . ./cmd/...
+%else
 go build -mod=vendor -buildvcs=false -trimpath -o . ./cmd/...
+%endif
 
 %install
 install -Dpm 0755 icingadb %{buildroot}%{_bindir}/icingadb

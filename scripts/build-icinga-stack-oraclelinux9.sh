@@ -36,6 +36,11 @@ mkdir "$stage/licenses"
 mkdir -m 0700 "$work/keys"
 rpmdb="$work/rpmdb"
 manifest="$stage/source-manifest.txt"
+go_command=go
+if [[ "$el_major" == 8 ]]; then
+    go_command=icinga-go
+    cp -a /opt/nrpe/go-toolchain "$stage/toolchain"
+fi
 
 (
     mkdir "$work/core"
@@ -54,7 +59,7 @@ curl "${curl_options[@]}" https://packages.icinga.com/icinga.key -o "$work/icing
 gpg --no-options --homedir "$work/keys" --batch --with-colons --show-keys "$work/icinga.key" > "$work/key-info"
 [[ "$(awk -F: '$1=="pub"{primary=1} $1=="fpr" && primary {print $10; primary=0}' "$work/key-info")" == "$fingerprint" ]]
 rpmkeys --dbpath "$rpmdb" --import "$work/icinga.key"
-printf 'Signing key: %s\nBuild toolchain: %s\n' "$fingerprint" "$(go version)" > "$manifest"
+printf 'Signing key: %s\nBuild toolchain: %s\n' "$fingerprint" "$("$go_command" version)" > "$manifest"
 
 build_rpm() {
     local package=$1 topdir=$2
@@ -105,8 +110,8 @@ while read -r digest path; do
                 cd "$topdir/$package-$version"
                 export GOTOOLCHAIN=local
                 cp go.mod go.sum "$topdir/"
-                go mod vendor
-                go mod verify
+                "$go_command" mod vendor
+                "$go_command" mod verify
                 cmp go.mod "$topdir/go.mod"
                 cmp go.sum "$topdir/go.sum"
                 tar -czf "$topdir/SOURCES/$package-$version-vendor.tar.gz" vendor

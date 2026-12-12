@@ -11,6 +11,9 @@ RUN --mount=type=secret,id=nrpe_ca_cert \
     && dnf -y --refresh --enablerepo="$CRB_REPO" install \
         bison boost-devel cpio cmake flex gcc-c++ gnupg2 libedit-devel make \
         ninja-build openssl-devel python3 rpm-build systemd-devel systemd-rpm-macros \
+    && if [ "$ORACLE_MAJOR" = 8 ]; then \
+         dnf -y install gcc-toolset-15-gcc-c++ gcc-toolset-15-annobin-plugin-gcc; \
+       fi \
     && dnf clean all
 COPY packaging/icinga2-oraclelinux9/ /opt/nrpe/packaging/
 COPY LICENSE /opt/nrpe/packaging/BUILD-RECIPE-MIT.txt

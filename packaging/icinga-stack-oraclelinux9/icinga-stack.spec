@@ -16,7 +16,11 @@ Requires: valkey >= 8.0
 %else
 Requires: redis >= 6.2
 %endif
+%if 0%{?rhel} == 8
+Requires: mariadb-server >= 3:10.11
+%else
 Requires: mariadb-server >= 10.2.2
+%endif
 Requires: nagios-plugins-dummy, nagios-plugins-ping, nagios-plugins-load
 Requires: nagios-plugins-disk, nagios-plugins-http, nagios-plugins-procs
 Requires: nagios-plugins-ssh, nagios-plugins-swap, nagios-plugins-users

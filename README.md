@@ -114,6 +114,7 @@ standard NRPE release bundle. Master merges publish it in a
 [separate release](docs/icinga2-oraclelinux9.md#automatic-release).
 
 The full Icinga stack is also available as a native Compose build for
+[Oracle Linux 8](docs/icinga-stack-oraclelinux8.md),
 [Oracle Linux 9](docs/icinga-stack-oraclelinux9.md),
 [Oracle Linux 10](docs/icinga-stack-oraclelinux10.md), and
 [AlmaLinux and Rocky Linux 9 and 10](docs/icinga-stack-el.md).
