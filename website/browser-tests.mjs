@@ -89,6 +89,24 @@ test('documentation navigation scrolls independently and reaches the footer', ()
   assert.equal(await page.$eval('.sidebar-content', e => getComputedStyle(e).scrollbarWidth), 'thin');
 }));
 
+test('shared footer keeps its links visible across page layouts', () => check('footer-layout', async page => {
+  for (const [width, route] of [[390, ''], [958, 'icinga/'], [1920, 'field-notes/']]) {
+    await page.setViewport({ width, height: 900 });
+    await visit(page, route);
+    const footer = await page.$('footer.site-footer');
+    await footer.scrollIntoView();
+    const geometry = await footer.evaluate(element => {
+      const area = element.getBoundingClientRect();
+      const links = [...element.querySelectorAll('a')].map(link => link.getBoundingClientRect());
+      return { inside: links.every(link => link.left >= area.left && link.right <= area.right
+        && link.top >= area.top && link.bottom <= area.bottom), links: links.length };
+    });
+    assert.ok(geometry.inside, `Footer links fit at ${width}px`);
+    assert.equal(geometry.links, 4, 'Project link and three legal links are visible');
+    assert.ok(await noOverflow(page), `Footer does not cause overflow at ${width}px`);
+  }
+}));
+
 test('field-note outline links track the last section and collapse on mobile', () => check('outline', async page => {
   await page.setViewport({ width: 1440, height: 900 });
   await visit(page, 'field-notes/sles12-handshake/');

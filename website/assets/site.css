@@ -197,17 +197,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
   align-self:center;
   border-top:1px solid var(--line)
 }
-.footer-links{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:14px;
-  font-size:12px
-}
-.footer-note{
-  grid-column:1/-1;
-  font-size:11px
-}
 .editorial-feature .feature-cover:hover{
   text-decoration:none
 }
@@ -235,6 +224,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{
   --paper:#fff;
   --surface:#fff;
   --ink:#19191c;
+  --navigation-bg:#303033;
   --muted:#6c6c70;
   --line:#d3d3d5;
   --accent:#307fff;
@@ -281,7 +271,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   gap:20px;
   height:70px;
   padding:0 max(22px,calc((100% - 1920px)/2 + 22px));
-  background:#303033;
+  background:var(--navigation-bg);
   color:var(--paper);
   border:0
 }
@@ -947,30 +937,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 }
 .site-footer{
   display:grid;
-  grid-template-columns:1fr auto;
-  max-width:none;
-  margin:0;
-  background:#f7f7f8;
-  border-top:1px solid var(--line);
-  color:#707079
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px 24px;
+  padding:16px max(22px,calc((100% - 1920px)/2 + 22px));
+  background:var(--navigation-bg);
+  color:#d0d0d2;
+  font-size:12px;
+  line-height:18px
 }
 .footer-brand{
+  display:inline-flex;
+  justify-self:start;
+  align-items:center;
+  gap:10px;
+  color:var(--paper);
+  font-size:15px;
   font-weight:600;
-  text-decoration:none;
-  display:inline-block;
-  margin-bottom:10px
-;
-  color:var(--ink);
-  font-size:18px
+  text-decoration:none
 }
-.site-footer a{
-  color:var(--accent)
+.footer-brand .project-mark{
+  width:30px;
+  height:30px;
+  font-size:16px
 }
-.site-footer p,.footer-note,.footer-links{
-  color:#707079
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px
 }
-.site-footer p{
-  font-size:13px
+.footer-links a{
+  color:inherit;
+  text-decoration:none
+}
+.footer-brand:hover,.footer-links a:hover{
+  color:var(--paper);
+  text-decoration:underline
+}
+.footer-source{
+  justify-self:end;
+  white-space:nowrap
 }
 .docs-toggle{
   align-items:center;
@@ -1615,6 +1621,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   gap:12px;
   padding:12px 20px
 }
+.site-footer{
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  padding:18px 22px
+}
+.footer-source{
+  justify-self:start
+}
 .brand{
   font-size:16px;
   gap:12px;
@@ -1732,13 +1746,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .prose td,.prose th{
   font-size:14px;
   padding:12px
-}
-.site-footer{
-  display:block;
-  padding:32px 22px
-}
-.footer-links{
-  margin-top:20px
 }
 .faq-question h3,.faq-question h4,.faq-group>h2{
   scroll-margin-top:165px
@@ -2308,9 +2315,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   color:#6544d5;
   margin-bottom:32px
 }
-.blog-main~.site-footer{
-  background:#f7f7f8
-}
 @media(max-width:1565px){.blog-container{
   margin-left:48px;
   margin-right:48px
@@ -2634,9 +2638,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   font-size:27px;
   line-height:35px
 }
-.footer-links{
-  margin-top:20px
-}
 }
 /* The column reaches the footer; its navigation scrolls independently. */
 .docs-layout>.sidebar{
@@ -2691,37 +2692,6 @@ html,.sidebar-content,.page-toc,.table-scroll{
 .prose pre{
   scrollbar-width:thin;
   scrollbar-color:#606772 #151922
-}
-/* Compact legal/navigation footer. */
-.site-footer{
-  padding:16px 32px;
-  gap:6px 24px;
-  align-items:center
-}
-.site-footer .footer-brand{
-  font-size:16px;
-  line-height:24px;
-  margin:0
-}
-.site-footer .footer-links{
-  font-size:11px;
-  gap:6px 14px;
-  margin:0
-}
-.site-footer .footer-note{
-  font-size:11px;
-  line-height:18px;
-  margin:0
-}
-@media(max-width:720px){.site-footer{
-  padding:18px 22px
-}
-.site-footer .footer-links{
-  margin-top:10px
-}
-.site-footer .footer-note{
-  margin-top:10px
-}
 }
 /* Field notes retain their reading column and share the docs section outline. */
 .blog-article{
