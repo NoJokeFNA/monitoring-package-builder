@@ -21,7 +21,7 @@ packages, their complete `makepkg` source archives, upstream licenses, the
 AUR recipe provenance and `SHA256SUMS`. After verifying the manifest,
 install both packages together on a compatible Arch system with Icinga
 Web and the PHP third-party library already installed. Enable the Intl
-extension in the PHP interpreter used by Icinga Web.
+and Gettext extensions in the PHP interpreter used by Icinga Web.
 
 ```sh
 sha256sum --strict -c SHA256SUMS

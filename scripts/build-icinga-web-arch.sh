@@ -64,7 +64,7 @@ if pacman -U --noconfirm "${module[0]}" > "$work/rejected.log" 2>&1; then
 fi
 grep -F 'icinga-php-library>=1.2.2' "$work/rejected.log"
 pacman -U --noconfirm "${library[0]}" "${module[0]}"
-printf 'extension=intl\n' > /etc/php/conf.d/icinga-web-test.ini
+printf 'extension=intl\nextension=gettext\n' > /etc/php/conf.d/icinga-web-test.ini
 icingacli module enable icingadb
 icingacli module list > "$work/module-list"
 cat "$work/module-list"
