@@ -7,4 +7,5 @@ case "$ID" in
     almalinux|rocky) el_platform=$ID ;;
     *) printf 'Unsupported Icinga platform: %s\n' "$ID" >&2; exit 1 ;;
 esac
-[[ "$el_major" =~ ^(9|10)$ && "$(uname -m)" == x86_64 ]]
+[[ "$(uname -m)" == x86_64 ]]
+[[ "$el_major" =~ ^(9|10)$ || "$el_platform$el_major" == oraclelinux8 ]]

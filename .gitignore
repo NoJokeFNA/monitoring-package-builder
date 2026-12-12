@@ -43,3 +43,8 @@ local-certificates/
 /output/.icinga-stack-rocky*.lock/
 /output/icinga-web-arch/
 /output/.icinga-web-arch-stage.*/
+/output/icinga2-oraclelinux8/
+/output/.icinga2-oraclelinux8-stage.*/
+/output/icinga-stack-oraclelinux8/
+/output/.icinga-stack-oraclelinux8-stage.*/
+/output/.icinga-stack-oraclelinux8.lock/

@@ -8,8 +8,8 @@ else
 fi
 if [[ "$el_platform" != oraclelinux ]]; then
     epel_options=(--enablerepo=crb,epel)
-elif [[ "$el_major" == 9 ]]; then
-    epel_options=(--enablerepo=ol9_developer_EPEL)
+elif [[ "$el_major" != 10 ]]; then
+    epel_options=(--enablerepo="ol${el_major}_developer_EPEL")
 else
     epel_options=()  # The OL10 release package enables the matching EPEL repository.
 fi
@@ -67,7 +67,9 @@ icinga2 --version
 icingadb --version
 icingacli --version
 icingacli module list | grep -Ei 'icingadb.*enabled|enabled.*icingadb'
-php -r 'exit(PHP_VERSION_ID < 80300 || !extension_loaded("pdo_mysql") || !extension_loaded("intl"));'
+min_php=80300
+if [[ "$el_major" == 8 ]]; then min_php=80200; fi
+php -r 'exit(PHP_VERSION_ID < (int) $argv[1] || !extension_loaded("pdo_mysql") || !extension_loaded("intl"));' "$min_php"
 systemd-analyze verify --man=no /usr/lib/systemd/system/{icinga2,icingadb,httpd,php-fpm,"$datastore",mariadb}.service
 
 wait_for() {

@@ -13,6 +13,9 @@ Source3: LGPL-2.1.txt
 ExclusiveArch: x86_64
 BuildRequires: bison, boost-devel, cmake, flex, gcc-c++, libedit-devel, make
 BuildRequires: ninja-build, openssl-devel, systemd-devel, systemd-rpm-macros
+%if 0%{?rhel} == 8
+BuildRequires: gcc-toolset-15-gcc-c++, gcc-toolset-15-annobin-plugin-gcc
+%endif
 Requires: logrotate
 Requires(pre): shadow-utils
 %{?systemd_requires}
@@ -26,6 +29,9 @@ build includes Icinga DB support and the systemd service.
 grep -Fx 'Version: %{version}' ICINGA2_VERSION
 
 %build
+%if 0%{?rhel} == 8
+source /opt/rh/gcc-toolset-15/enable
+%endif
 cmake -S . -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
