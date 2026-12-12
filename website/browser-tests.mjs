@@ -197,6 +197,31 @@ test('wide documents center their content and keep table words readable', () => 
 }));
 
 
+test('documentation package buttons fit in a single row at compact desktop widths', () => check('docs-header-buttons', async page => {
+  for (const width of [958, 721, 950, 951, 1180, 1181]) {
+    await page.setViewport({ width, height: 998 });
+    await visit(page, 'icinga/');
+    const geometry = await page.evaluate(() => {
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      const bounds = selector => [...document.querySelectorAll(selector)].map(element => {
+        const { top, bottom, left, right, width } = element.getBoundingClientRect();
+        return { top, bottom, left, right, width };
+      });
+      return { header: { top: header.top, bottom: header.bottom },
+        buttons: bounds('.header-package-actions a'), search: bounds('.search-label')[0] };
+    });
+    const [download, install] = geometry.buttons;
+    assert.equal(download.top, install.top, `Package buttons share a row at ${width}px`);
+    assert.ok(download.right < install.left && install.right < geometry.search.left,
+      `Package buttons and search have room at ${width}px`);
+    assert.ok(geometry.search.width >= 90, `Search remains usable at ${width}px`);
+    for (const control of [...geometry.buttons, geometry.search]) {
+      assert.ok(control.top >= geometry.header.top && control.bottom <= geometry.header.bottom,
+        `Header contains all controls at ${width}px`);
+    }
+  }
+}));
+
 test('headers keep visible controls aligned from mobile to 4K', () => check('header-sizes', async page => {
   for (const width of [390, 768, 1440, 1920, 2560, 3440, 3840]) {
     await page.setViewport({ width, height: width === 3840 ? 2160 : 1080 });

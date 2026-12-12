@@ -348,8 +348,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 }
 .header-package-actions{
   display:flex;
-  flex-wrap:wrap;
+  flex:none;
   gap:8px
+}
+.docs-header .header-tools,
+.docs-header .search-label,
+.docs-header .search-label input{
+  min-width:0
 }
 .header-download{
   font-size:16px;
@@ -1527,6 +1532,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .search-label{
   width:230px
 }
+.docs-header .header-tools{
+  gap:12px
+}
 .collection-link{
   display:none
 }
@@ -1594,6 +1602,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   padding:35px 35px 0
 }
 }
+@media(max-width:820px){
+  .docs-header .search-label kbd{
+    display:none
+  }
+}
 @media(max-width:720px){.site-header{
   height:auto;
   min-height:116px;
@@ -1620,7 +1633,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   display:contents
 }
 .header-package-actions{
-  grid-column:1/-1
+  grid-column:1/-1;
+  flex-wrap:wrap
 }
 .header-download{
   font-size:13px;
