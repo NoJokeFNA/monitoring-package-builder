@@ -1,0 +1,16 @@
+services:
+  icinga-web-arch:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: docker/archlinux/icinga-web-fix.Dockerfile
+      secrets: [nrpe_ca_cert]
+      args:
+        NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
+    image: nrpe-custom-builder:icinga-web-arch
+    volumes:
+      - ./output:/output
+
+secrets:
+  nrpe_ca_cert:
+    environment: NRPE_CA_PEM
