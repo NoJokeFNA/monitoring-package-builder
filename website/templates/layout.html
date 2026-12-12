@@ -14,17 +14,17 @@
 <body data-base="${base}">
 <a class="skip-link" href="#main">Skip to content</a>
 ${header}${docs_toggle}${body}<footer class="site-footer">
-<div>
-<a class="footer-brand" href="${base}/">${project_name}</a>
-
-</div>
-<div class="footer-links">
+<a class="footer-brand" href="${base}/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>${project_name}</span>
+</a>
+<nav class="footer-links" aria-label="Footer">
 <a href="${base}/license/">License</a>
 <a href="${base}/third-party/">Third-party notices</a>
-<a href="${base}/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>${meta}</span>
-</div>
+<a href="${base}/overview/#warranty-and-responsibility">Warranty &amp; responsibility</a>
+</nav>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+<span class="footer-source">${meta}</span>
 </footer>
 <script type="module" src="${base}/assets/site.js">
 </script>
