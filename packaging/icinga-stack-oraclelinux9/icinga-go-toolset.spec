@@ -29,6 +29,8 @@ goroot=%{buildroot}%{_libexecdir}/%{name}
 install -d "$goroot/pkg" %{buildroot}%{_bindir}
 cp -a bin lib src VERSION go.env "$goroot/"
 cp -a pkg/include pkg/tool "$goroot/pkg/"
+# The Linux runtime does not need the Plan 9 launchers from the source archive.
+rm -- "$goroot"/src/{all,clean,make,run}.rc
 cat > %{buildroot}%{_bindir}/icinga-go <<'SCRIPT'
 #!/bin/sh
 exec %{_libexecdir}/icinga-go-toolset/bin/go "$@"
