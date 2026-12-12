@@ -2,8 +2,8 @@
 
 The optional build packages Icinga 2, Icinga DB, Icinga Web and Icinga DB
 Web with a metapackage and the PHP support packages. It uses Oracle Linux
-8 build and runtime repositories. Enable the PHP 8.2 and Redis 6 streams
-on the target system.
+8 build and runtime repositories. Enable the PHP 8.2, Redis 6 and
+MariaDB 10.11 streams on the target system.
 
 Icinga DB requires Go 1.27 or newer. The OL8 build uses Oracle's Go
 compiler to bootstrap a private Go toolchain from the verified upstream
@@ -32,7 +32,7 @@ build toolchain and a SHA-256 manifest covering the full directory. Add
 ```sh
 sha256sum --strict -c SHA256SUMS
 sudo dnf install oracle-epel-release-el8
-sudo dnf module enable php:8.2 redis:6
+sudo dnf module enable php:8.2 redis:6 mariadb:10.11
 sudo dnf --enablerepo=ol8_developer_EPEL install ./*.x86_64.rpm ./*.noarch.rpm
 ```
 
