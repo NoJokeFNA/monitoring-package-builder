@@ -23,8 +23,8 @@
 <div class="header-tools">
 <a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
 <div class="header-package-actions">
-<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get NRPE packages</a>
-<a class="header-download header-install" href="/monitoring-package-builder/icinga2-oraclelinux9/">Install Icinga 2</a>
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga/">Install Icinga</a>
 </div><label class="search-label" for="site-search">
 <span class="sr-only">Search documentation</span>
 <input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
@@ -38,7 +38,7 @@
   <aside class="sidebar" id="doc-nav">
     <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
     <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
-    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a aria-current="page" href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">Icinga 2 on Oracle Linux 9</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a aria-current="page" href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Icinga installation</summary><a href="/monitoring-package-builder/icinga/">Choose an Icinga platform</a><a href="/monitoring-package-builder/icinga-stack-oraclelinux8/">Oracle Linux 8 stack</a><a href="/monitoring-package-builder/icinga-stack-oraclelinux9/">Oracle Linux 9 stack</a><a href="/monitoring-package-builder/icinga-stack-oraclelinux10/">Oracle Linux 10 stack</a><a href="/monitoring-package-builder/icinga-stack-el/">AlmaLinux and Rocky Linux stacks</a><a href="/monitoring-package-builder/icinga-web-arch/">Arch Linux DB Web updates</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">OL9 core and agent</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
     </div>
   </aside>
   <main id="main" class="document">
@@ -49,7 +49,7 @@
 <a href="/monitoring-package-builder/overview/">Documentation</a>
 </div>
       <h1>Oracle Linux 9 NRPE package review (10 December 2026)</h1>
-      <p class="article-meta">Source 86f239a</p>
+      <p class="article-meta">Source 381205b</p>
       <article class="prose"><p><strong>Oracle Linux 9.9 x86_64 needs no custom build for the tested NRPE
 command arguments and certificate-authenticated TLS 1.2.</strong> Oracle's
 <code>ol9_developer_EPEL</code> provided <code>nrpe</code> and <code>nagios-plugins-nrpe</code>, both at
@@ -93,7 +93,7 @@ the configured checks require remote arguments, and keep
 <li><code>/usr/sbin/nrpe</code>: <code>21a37141f0b1064d32b2605d8e441f7d726301c65be7434529001b582237ab08</code></li>
 <li><code>/usr/lib64/nagios/plugins/check_nrpe</code>: <code>3a30e66104e53f8bb74cefe83a6787488957957b25ef77cf4d24bef8cd1ee582</code></li>
 </ul>
-<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/validation/README.md">package probe</a> passed fixed-command baselines
+<p>The <a href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/validation/README.md">package probe</a> passed fixed-command baselines
 over TLS 1.2 under both argument policies. With <code>dont_blame_nrpe=0</code>, the
 argument-bearing request was rejected (exit 3). With <code>1</code>, it returned
 <code>NRPE_ARG_PROBE:ALPHA:BETA</code> (exit 0). The client rejected an unrelated server
@@ -171,7 +171,7 @@ The probe used each build's <code>src/nrpe</code> and <code>src/check_nrpe</code
 <p>All protocol tests used IPv4 loopback and temporary certificates with no
 published ports. Systemd boot, SELinux enforcement, production TLS and plugin
 configuration, upgrades and rollback remain untested.</p></article>
-      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/86f239a8ae5bffa4ee57666f4704ce41946c0011/docs/package-reviews/2026-12-10.md">View this page on GitHub ↗︎</a>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/docs/package-reviews/2026-12-10.md">View this page on GitHub ↗︎</a>
     </div>
     <aside class="page-toc">
 <span>On this page</span><div class="toc">
@@ -193,7 +193,7 @@ configuration, upgrades and rollback remain untested.</p></article>
 <a href="/monitoring-package-builder/license/">License</a>
 <a href="/monitoring-package-builder/third-party/">Third-party notices</a>
 <a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
-<span>Source 86f239a</span>
+<span>Source 381205b</span>
 </div>
 <p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
 </footer>

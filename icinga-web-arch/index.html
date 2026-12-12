@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Build and test unofficial Linux packages for NRPE and Icinga 2 with corresponding sources and installation checks.">
+<title>Icinga DB Web dependency fix for Arch Linux · Monitoring Package Builder</title>
+<link rel="icon" href="/monitoring-package-builder/assets/icon.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/site.css">
+<link rel="stylesheet" href="/monitoring-package-builder/assets/highlight.css">
+</head>
+<body data-base="/monitoring-package-builder">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="/monitoring-package-builder/">
+<span class="project-mark" aria-hidden="true">M_</span>
+<span>Monitoring Package Builder</span>
+</a>
+<a class="collection-link" href="/monitoring-package-builder/overview/">Documentation <span aria-hidden="true">▾</span>
+</a>
+<div class="header-tools">
+<a class="header-source" href="https://github.com/NoJokeFNA/monitoring-package-builder">Source code ↗</a>
+<div class="header-package-actions">
+<a class="header-download" href="https://github.com/NoJokeFNA/monitoring-package-builder/releases/latest">Get packages</a>
+<a class="header-download header-install" href="/monitoring-package-builder/icinga/">Install Icinga</a>
+</div><label class="search-label" for="site-search">
+<span class="sr-only">Search documentation</span>
+<input id="site-search" type="search" placeholder="Search" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+<kbd>Ctrl K</kbd>
+</label>
+<div id="search-results" hidden>
+</div>
+</div>
+</header>
+<button class="docs-toggle" aria-controls="doc-nav" aria-expanded="false">Browse documentation <span>＋</span></button><div class="docs-layout">
+  <aside class="sidebar" id="doc-nav">
+    <div class="sidebar-content" tabindex="0" aria-label="Scrollable documentation navigation">
+    <a class="sidebar-title" href="/monitoring-package-builder/overview/">Monitoring Package Builder Help</a>
+    <details class="nav-group" open><summary>Getting started</summary><a href="/monitoring-package-builder/overview/">Overview</a><a href="/monitoring-package-builder/package-compatibility/">Package compatibility</a><a href="/monitoring-package-builder/package-reviews/2026-12-10/">Test results</a><a href="/monitoring-package-builder/installation/">Install a package</a><a href="/monitoring-package-builder/workflow/">Build &amp; verify</a><a href="/monitoring-package-builder/faq/">Frequently asked questions</a></details><details class="nav-group" open><summary>Icinga installation</summary><a href="/monitoring-package-builder/icinga/">Choose an Icinga platform</a><a href="/monitoring-package-builder/icinga-stack-oraclelinux8/">Oracle Linux 8 stack</a><a href="/monitoring-package-builder/icinga-stack-oraclelinux9/">Oracle Linux 9 stack</a><a href="/monitoring-package-builder/icinga-stack-oraclelinux10/">Oracle Linux 10 stack</a><a href="/monitoring-package-builder/icinga-stack-el/">AlmaLinux and Rocky Linux stacks</a><a aria-current="page" href="/monitoring-package-builder/icinga-web-arch/">Arch Linux DB Web updates</a><a href="/monitoring-package-builder/icinga2-oraclelinux9/">OL9 core and agent</a></details><details class="nav-group" open><summary>Build and diagnose</summary><a href="/monitoring-package-builder/sles12sp3/">SLES 12 SP3</a><a href="/monitoring-package-builder/archlinux/">Arch Linux (optional)</a><a href="/monitoring-package-builder/network/">Network &amp; company CA</a><a href="/monitoring-package-builder/menu/">Terminal menu</a><a href="/monitoring-package-builder/local-cleanup/">Local cleanup</a><a href="/monitoring-package-builder/troubleshooting/">Troubleshooting</a></details><details class="nav-group" open><summary>Deployment</summary><a href="/monitoring-package-builder/configuration-examples/">Configuration examples</a><a href="/monitoring-package-builder/tls-validation/">Verify TLS &amp; identity</a><a href="/monitoring-package-builder/sles12sp3-deployment-checklist/">SLES deployment checklist</a><a href="/monitoring-package-builder/updates-and-rollback/">Update &amp; rollback</a><a href="/monitoring-package-builder/security/">Security</a><a href="/monitoring-package-builder/practical-validation/">Validation limits</a></details><details class="nav-group"><summary>Project reference</summary><a href="/monitoring-package-builder/architecture/">Architecture</a><a href="/monitoring-package-builder/source-strategy/">Source &amp; patch strategy</a><a href="/monitoring-package-builder/maintenance/">Maintenance</a><a href="/monitoring-package-builder/releases/">Release workflow</a><a href="/monitoring-package-builder/release-history/">Release history</a><a href="/monitoring-package-builder/release-signing/">Release signatures</a><a href="/monitoring-package-builder/release-plan/">Open work</a><a href="/monitoring-package-builder/sles-license-review/">SLES license review</a><a href="/monitoring-package-builder/third-party/">Third-party notices</a><a href="/monitoring-package-builder/contributing/">Contributing</a><a href="/monitoring-package-builder/license/">Project license</a></details>
+    </div>
+  </aside>
+  <main id="main" class="document">
+    <div class="document-main">
+      <div class="doc-breadcrumb">
+<a href="/monitoring-package-builder/">Monitoring Package Builder</a>
+<span>/</span>
+<a href="/monitoring-package-builder/overview/">Documentation</a>
+</div>
+      <h1>Icinga DB Web dependency fix for Arch Linux</h1>
+      <p class="article-meta">Source 381205b</p>
+      <article class="prose"><p>The AUR recipes for Icinga DB Web 1.5.2 and Icinga PHP Library 1.2.1
+allow an incompatible combination. This optional target rebuilds the
+library at 1.2.2 and tightens the DB Web dependency metadata to match the
+requirements shipped in its module. It retains the AUR package names,
+install paths and backup settings. Existing Icinga Core, DB and Web
+installations can retain their packages.</p>
+<pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ff7b72">export</span><span class="syntax-fg-e6edf3"> NRPE_CA_PEM</span><span class="syntax-fg-ff7b72">=</span><span class="syntax-fg-a5d6ff">&#x27;&#x27;</span>
+<span class="syntax-fg-ffa657">docker</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">compose</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">-f</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">compose.icinga-arch.yaml</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">run</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--build</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--rm</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icinga-web-arch</span>
+</code></pre>
+<p>The native build in a disposable Arch Linux container verifies that
+Pacman rejects DB Web with the older library. It installs both corrected
+packages and enables the module using <code>icingacli</code>.</p>
+<p>The output directory <code>output/icinga-web-arch/</code> contains the two binary
+packages, their complete <code>makepkg</code> source archives, upstream licenses, the
+AUR recipe provenance and <code>SHA256SUMS</code>. After verifying the manifest,
+install both packages together on a compatible Arch system with Icinga
+Web and the PHP third-party library already installed. Enable the Intl
+and Gettext extensions in the PHP interpreter used by Icinga Web.</p>
+<pre class="syntax-block" data-language="Shell"><code class="language-sh"><span class="syntax-fg-ffa657">sha256sum</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">--strict</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">-c</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">SHA256SUMS</span>
+<span class="syntax-fg-ffa657">sudo</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">pacman</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-79c0ff">-U</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icinga-php-library-</span><span class="syntax-fg-79c0ff">*</span><span class="syntax-fg-a5d6ff">.pkg.tar.zst</span><span class="syntax-fg-e6edf3"> </span><span class="syntax-fg-a5d6ff">icingadb-web-</span><span class="syntax-fg-79c0ff">*</span><span class="syntax-fg-a5d6ff">.pkg.tar.zst</span>
+</code></pre></article>
+      <a class="source-link" href="https://github.com/NoJokeFNA/monitoring-package-builder/blob/381205ba56a0a026d8942a760a88e8d773f28bba/docs/icinga-web-arch.md">View this page on GitHub ↗︎</a>
+    </div>
+    <aside class="page-toc">
+<span>On this page</span><div class="toc">
+<ul></ul>
+</div>
+</aside>
+  </main>
+</div>
+<footer class="site-footer">
+<div>
+<a class="footer-brand" href="/monitoring-package-builder/">Monitoring Package Builder</a>
+
+</div>
+<div class="footer-links">
+<a href="/monitoring-package-builder/license/">License</a>
+<a href="/monitoring-package-builder/third-party/">Third-party notices</a>
+<a href="/monitoring-package-builder/overview/#warranty-and-responsibility">Warranty & responsibility</a>
+<span>Source 381205b</span>
+</div>
+<p class="footer-note">Independent packaging project. Provided AS IS under the included terms. No analytics. Self-hosted assets.</p>
+</footer>
+<script type="module" src="/monitoring-package-builder/assets/site.js">
+</script>
+</body>
+</html>
