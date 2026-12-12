@@ -89,6 +89,24 @@ test('documentation navigation scrolls independently and reaches the footer', ()
   assert.equal(await page.$eval('.sidebar-content', e => getComputedStyle(e).scrollbarWidth), 'thin');
 }));
 
+test('shared footer keeps its links visible across page layouts', () => check('footer-layout', async page => {
+  for (const [width, route] of [[390, ''], [958, 'icinga/'], [1920, 'field-notes/']]) {
+    await page.setViewport({ width, height: 900 });
+    await visit(page, route);
+    const footer = await page.$('footer.site-footer');
+    await footer.scrollIntoView();
+    const geometry = await footer.evaluate(element => {
+      const area = element.getBoundingClientRect();
+      const links = [...element.querySelectorAll('a')].map(link => link.getBoundingClientRect());
+      return { inside: links.every(link => link.left >= area.left && link.right <= area.right
+        && link.top >= area.top && link.bottom <= area.bottom), links: links.length };
+    });
+    assert.ok(geometry.inside, `Footer links fit at ${width}px`);
+    assert.equal(geometry.links, 4, 'Project link and three legal links are visible');
+    assert.ok(await noOverflow(page), `Footer does not cause overflow at ${width}px`);
+  }
+}));
+
 test('field-note outline links track the last section and collapse on mobile', () => check('outline', async page => {
   await page.setViewport({ width: 1440, height: 900 });
   await visit(page, 'field-notes/sles12-handshake/');
@@ -196,6 +214,31 @@ test('wide documents center their content and keep table words readable', () => 
   assert.ok(await noOverflow(page), 'Matrix stays inside the mobile page');
 }));
 
+
+test('documentation package buttons fit in a single row at compact desktop widths', () => check('docs-header-buttons', async page => {
+  for (const width of [958, 721, 950, 951, 1180, 1181]) {
+    await page.setViewport({ width, height: 998 });
+    await visit(page, 'icinga/');
+    const geometry = await page.evaluate(() => {
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      const bounds = selector => [...document.querySelectorAll(selector)].map(element => {
+        const { top, bottom, left, right, width } = element.getBoundingClientRect();
+        return { top, bottom, left, right, width };
+      });
+      return { header: { top: header.top, bottom: header.bottom },
+        buttons: bounds('.header-package-actions a'), search: bounds('.search-label')[0] };
+    });
+    const [download, install] = geometry.buttons;
+    assert.equal(download.top, install.top, `Package buttons share a row at ${width}px`);
+    assert.ok(download.right < install.left && install.right < geometry.search.left,
+      `Package buttons and search have room at ${width}px`);
+    assert.ok(geometry.search.width >= 90, `Search remains usable at ${width}px`);
+    for (const control of [...geometry.buttons, geometry.search]) {
+      assert.ok(control.top >= geometry.header.top && control.bottom <= geometry.header.bottom,
+        `Header contains all controls at ${width}px`);
+    }
+  }
+}));
 
 test('headers keep visible controls aligned from mobile to 4K', () => check('header-sizes', async page => {
   for (const width of [390, 768, 1440, 1920, 2560, 3440, 3840]) {
