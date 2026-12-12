@@ -3,11 +3,27 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
+from nrpe_cli.icinga_release import ICINGA_ARCHIVES, ORACLE9_STACK_TARGET
 from scripts.prepare_icinga_stack_release import prepare
+
+
+class IcingaBuildMatrixTests(unittest.TestCase):
+    def test_matrix_has_one_row_for_every_platform_outside_the_ol9_stack_job(self):
+        output = subprocess.check_output(
+            [sys.executable, '-m', 'nrpe_cli.icinga_release'], cwd=Path(__file__).resolve().parents[1],
+        )
+        self.assertEqual(len(output.splitlines()), 1)
+        rows = json.loads(output)['include']
+        self.assertCountEqual([row['target'] for row in rows], ICINGA_ARCHIVES.keys() - {ORACLE9_STACK_TARGET})
+        self.assertEqual(next(row for row in rows if row['target'] == 'icinga-stack-rocky10'), {
+            'target': 'icinga-stack-rocky10', 'distro': 'rocky', 'image': 'rockylinux/rockylinux', 'major': '10',
+        })
 
 
 class IcingaStackReleaseTests(unittest.TestCase):

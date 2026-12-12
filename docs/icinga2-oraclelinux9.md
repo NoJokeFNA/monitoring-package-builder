@@ -48,7 +48,7 @@ retried once the feed publishes it.
 ## Automatic release
 
 Each merge into `master` runs the
-[Icinga build workflow](../.github/workflows/icinga2-oraclelinux9.yml).
+[Icinga build workflow](../.github/workflows/icinga.yml).
 It builds the latest stable source and runs the installation test on a fresh
 Oracle Linux 9 x86_64 container. It prepares the RPM, matching SRPM, notices
 archive, verification report and SHA-256 manifest from that exact Git commit.

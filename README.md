@@ -44,7 +44,7 @@ ARM hosts need `linux/amd64` emulation. Allow disk space for separate builder an
 test images; Docker's `vfs` storage driver can consume considerably more space.
 
 ```sh
-git clone https://github.com/NoJokeFNA/nrpe-custom.git monitoring-package-builder
+git clone https://github.com/NoJokeFNA/monitoring-package-builder.git
 cd monitoring-package-builder
 python3 nrpe.py doctor
 python3 nrpe.py verify debian12
@@ -189,7 +189,7 @@ flowchart TD
     T -->|build only| R
 ```
 
-Each target has a builder image and a separate runtime test image. This prevents
+Each NRPE target has a builder image and a separate runtime test image. This prevents
 compilers and build dependencies from masking missing runtime dependencies.
 Docker reuses cached layers; images do not need to be recreated on every run.
 The client is `check_nrpe`, as used by Nagios; a complete Nagios server is not
@@ -253,11 +253,11 @@ disabled. See [deployment security](docs/security.md).
 `master` is the default/release branch; `develop` is the integration branch.
 Work on `feat/...`, `fix/...`, `refactor/...` or `remove/...` and open a PR into
 `develop`. Never delete `master` or `develop`. See the [Git workflow](docs/git-workflow.md).
-Successful master pushes build/test all five package targets and publish a
-complete [release bundle](docs/releases.md); other branches do not publish.
+Successful master pushes build and test the five regular NRPE targets and the
+Icinga packages, then publish the common [release bundle](docs/releases.md).
 
-GitHub Actions provides [Linux/Windows unit and configuration checks](https://github.com/NoJokeFNA/nrpe-custom/actions/workflows/checks.yml)
-and a [scheduled Python dependency audit](https://github.com/NoJokeFNA/nrpe-custom/actions/workflows/dependency-audit.yml).
+GitHub Actions provides [Linux/Windows unit and configuration checks](https://github.com/NoJokeFNA/monitoring-package-builder/actions/workflows/checks.yml)
+and a [scheduled Python dependency audit](https://github.com/NoJokeFNA/monitoring-package-builder/actions/workflows/dependency-audit.yml).
 These checks do not replace package builds and runtime integration tests.
 
 - [Menu guide](docs/menu.md): installation, keys, accessibility, and terminal behavior.
@@ -269,7 +269,7 @@ These checks do not replace package builds and runtime integration tests.
 - [Container layout](docker/README.md): separate build/test recipes under `docker/`.
 - [Git workflow](docs/git-workflow.md): human authorship, integration, promotion and guarded branch cleanup.
 - [Release automation](docs/releases.md): per-master-push packages, sources, licenses and verification.
-- [Architecture](docs/architecture.md): control flow and every script's purpose.
+- [Architecture](docs/architecture.md) covers the NRPE and Icinga build paths and release assembly.
 - [Network requirements](docs/network.md): domains, ports, directions, and proxy notes.
 - [FAQ](docs/faq.md): Nagios/NRPE service startup and when a custom build is needed.
 - [SLES 12 SP3](docs/sles12sp3.md): provenance, dependencies, build inputs, TLS 1.2 and installation.
