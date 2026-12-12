@@ -41,3 +41,5 @@ local-certificates/
 /output/.icinga-stack-rocky*-stage.*/
 /output/.icinga-stack-almalinux*.lock/
 /output/.icinga-stack-rocky*.lock/
+/output/icinga-web-arch/
+/output/.icinga-web-arch-stage.*/
