@@ -45,13 +45,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
       - name: Check shell syntax
         shell: bash
         run: |
           for script in scripts/*.sh examples/*.sh; do
             bash -n "$script" || exit
           done
-      - name: Validate both Compose files
+      - name: Validate NRPE and Icinga Compose configurations
         run: |
           docker compose config --quiet
           docker compose -f compose.test.yaml --profile integration config --quiet
+          python3 -m scripts.check_icinga_compose

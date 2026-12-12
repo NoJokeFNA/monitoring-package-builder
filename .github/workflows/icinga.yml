@@ -8,6 +8,27 @@ permissions:
   contents: read
 
 jobs:
+  matrix:
+    name: Select Icinga build platforms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      platforms: ${{ steps.select.outputs.platforms }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Read platforms from the release metadata
+        id: select
+        shell: bash
+        run: |
+          platforms=$(python3 -m nrpe_cli.icinga_release)
+          printf 'platforms=%s\n' "$platforms" >> "$GITHUB_OUTPUT"
+
   build:
     name: Verify and package Icinga on Oracle Linux 9 x86_64
     runs-on: ubuntu-24.04
@@ -47,19 +68,12 @@ jobs:
 
   platforms:
     name: Verify and package Icinga for ${{ matrix.target }}
+    needs: matrix
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - {target: icinga-stack-oraclelinux8}
-          - {target: icinga-stack-oraclelinux10}
-          - {target: icinga-stack-almalinux9, distro: almalinux, image: almalinux, major: '9'}
-          - {target: icinga-stack-almalinux10, distro: almalinux, image: almalinux, major: '10'}
-          - {target: icinga-stack-rocky9, distro: rocky, image: rockylinux/rockylinux, major: '9'}
-          - {target: icinga-stack-rocky10, distro: rocky, image: rockylinux/rockylinux, major: '10'}
-          - {target: icinga-web-arch}
+      matrix: ${{ fromJSON(needs.matrix.outputs.platforms) }}
     env:
       TARGET: ${{ matrix.target }}
       EL_DISTRO: ${{ matrix.distro }}

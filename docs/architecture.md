@@ -1,9 +1,10 @@
 # Architecture and maintenance map
 
-The host Python controller coordinates Docker Compose. Containers perform the
-actual package work; target packages are never installed on the development host.
-The optional terminal UI translates choices into the same CLI arguments used by
-automation. It does not bypass target locks or artifact validation.
+The host Python controller coordinates Docker Compose for NRPE and standalone
+Icinga 2 on Oracle Linux 9. The optional terminal UI uses the same CLI arguments,
+target locks and artifact validation as automation. The full Icinga stacks and
+the Arch Icinga DB Web packages use dedicated Compose services. In each path,
+containers build and test the native packages.
 
 ## Components
 
@@ -12,7 +13,7 @@ flowchart LR
     M[menu.py: keyboard navigation] --> CLI[cli.py: commands and validation]
     ENTRY[nrpe.py: public entry point] --> CLI
     LEGACY[build.py: compatibility translation] --> CLI
-    CLI --> CTRL[controller.py: workflow and cleanup]
+    CLI --> CTRL[controller.py: build and test workflow]
     CLI --> STATE[state.py: status and logs]
     CLI --> CLEAN[cleanup.py: retention and guarded deletion]
     CLI --> DIAG[diagnostics.py: read-only log analysis]
@@ -42,8 +43,11 @@ flowchart LR
 | `nrpe_cli/progress.py` | Optional context-local presentation events; controller owns execution and evidence |
 | `nrpe_cli/certificates.py` | Validate public PEM/DER CA input and normalize it in memory for an environment-backed BuildKit secret |
 | `nrpe_cli/release.py` | Validate exact workflow/build/source evidence and assemble complete release archives |
+| `nrpe_cli/icinga_release.py` | Icinga target identities and public archive names |
 | `nrpe_cli/signing.py` | Validate complete release assets and sign/authenticate checksums with an enrolled maintainer key |
 | `compose.yaml` / `compose.test.yaml` | Parameterized builder services and opt-in runtime test services |
+| `compose.icinga-stack.yaml` / `compose.icinga-stack-el.yaml` | Native stack builders and integration services for Oracle Linux, AlmaLinux and Rocky Linux |
+| `compose.icinga-arch.yaml` | Native build and integration service for the Arch Icinga DB Web compatibility packages |
 | `docker/debian/build.Dockerfile` / `docker/debian/test.Dockerfile` | Debian build prerequisites and separate runtime environment |
 | `docker/sles12sp3/build.Dockerfile` / `docker/sles12sp3/test.Dockerfile` | Genuine SP3 environments, verified prerequisites, and pinned original SLE-12 inputs |
 | `packaging/*.json` and `*.asc` | Pinned SLES source/dependency manifests and verified signing-key identities |
@@ -51,7 +55,7 @@ flowchart LR
 | `.nrpe/` | Local reports, logs, and locks; not tracked |
 | `website/` | Static presentation, shared-Markdown renderer, reviewed field notes and human-authored gh-pages publishing helper |
 
-## A verify run
+## An NRPE verify run
 
 ```mermaid
 sequenceDiagram
@@ -89,13 +93,28 @@ are local records, not cryptographically signed attestations. See the
 [workflow reference](workflow.md#results-logs-and-concurrent-runs) for cleanup,
 stale locks, and report limitations.
 
+## Icinga build and release
+
+The [Icinga workflow](../.github/workflows/icinga.yml) runs
+`nrpe.py verify icinga2-oraclelinux9` for the standalone core and passes the
+verified RPM and SRPM to the Oracle Linux 9 stack job. Other Enterprise Linux
+jobs build the matching core and stack with Compose, then run the stack
+integration test. The Arch service builds and tests the Icinga DB Web and PHP
+Library packages in the same Compose run. The workflow derives its platform
+matrix from `nrpe_cli/icinga_release.py`. The configuration job resolves Compose
+for each Icinga platform and checks the build arguments and package mounts.
+
+`scripts/prepare_icinga_stack_release.py` stages the tested stack or Arch
+packages with their corresponding sources, notices, checksums and verification
+data. `scripts/assemble_package_release.py` combines these archives, the
+standalone core and the five regular NRPE targets for the same commit. The
+[release workflow](releases.md) documents the assembly and publication gates.
+
 ## Script responsibility review
 
-All existing shell/Python scripts have active callers. The review retained the
-package-format boundaries and the already-shared TLS protocol test. Shell is
-used for native package tools; Python is used for structured metadata and narrow
-source transformations. Download/source preparation uses a modern Python stage;
-target compilation and installation use native SLES 12 tools without Python.
+Shell drives native package tools. Python handles structured metadata and narrow
+source transformations. SLES download and source preparation use a modern
+Python stage. Compilation and installation use the native SLES 12 tools.
 
 | Script | Caller | Why it remains separate |
 | --- | --- | --- |
@@ -116,7 +135,7 @@ target compilation and installation use native SLES 12 tools without Python.
 | `fetch_sles_packages.py` | Modern input stage via `prepare_sles_inputs.py` | Download pinned inputs and validate size/hash; signature and identity checks have one native implementation in `verify-sles-packages.sh` |
 | `integration-test-sles.sh` | SLES test entry point | RPM artifact/companion checks, dependency installation, then shared protocol test |
 | `install-ca-certificate.sh` | Debian build and runtime Dockerfiles | Optional company CA setup, checksum validation, and distribution-specific system trust stores |
-| `test-nrpe-protocol.sh` | Both integration entry points | Single TLS client/server test of disabled and enabled argument handling |
+| `test-nrpe-protocol.sh` | Debian, SLES and Arch NRPE integration entry points | Shared TLS client/server test of disabled and enabled argument handling |
 
 SLES 12 downloads are prepared separately, then verified and installed with the
 native RPM implementation before any target code is built. `prepare_sles_inputs.py`
@@ -145,18 +164,8 @@ SLES uses explicitly reviewed pinned manifests. The controller does not yet
 compare a complete remote source/recipe identity to decide whether existing
 outputs need rebuilding. See [repeatability](workflow.md#repeatability-and-updates).
 
-## Future website structure (deferred)
+## Documentation website
 
-A component-oriented structure, evaluated from the maintainer's supplied website
-example, is a useful future direction: shared page layouts, reusable UI partials,
-separate content collections with validated metadata, and small route definitions.
-Apply those responsibilities to the existing static renderer before introducing
-another framework. Keep Markdown as the canonical documentation source, local
-assets and current link/publication guards.
-
-No framework migration is scheduled by this note. An Astro evaluation would need
-static output compatible with GitHub Pages, project-base-path support, equivalent
-Markdown/code/diagram rendering, source and license review, and the same browser
-and publication checks. The reference's standalone Node server configuration is
-not a drop-in deployment for this project. Do not copy its unlicensed source or
-add a server dependency solely to reproduce its directory names.
+`website/build.py` renders the repository Markdown and the field notes in
+`website/content/` with shared templates and local assets. See the
+[website guide](website.md) for preview, browser checks and publication.
