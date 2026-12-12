@@ -36,7 +36,9 @@ SITE_OUTPUT = ROOT / '.nrpe/site' / SLUG
 GENERATOR = 'nrpe-custom-pages'
 GROUPS = (
     ('Getting started', ('overview', 'package-compatibility', 'package-reviews/2026-12-10', 'installation', 'workflow', 'faq')),
-    ('Build and diagnose', ('sles12sp3', 'archlinux', 'icinga2-oraclelinux9', 'network', 'menu', 'local-cleanup', 'troubleshooting')),
+    ('Icinga installation', ('icinga', 'icinga-stack-oraclelinux8', 'icinga-stack-oraclelinux9',
+                              'icinga-stack-oraclelinux10', 'icinga-stack-el', 'icinga-web-arch', 'icinga2-oraclelinux9')),
+    ('Build and diagnose', ('sles12sp3', 'archlinux', 'network', 'menu', 'local-cleanup', 'troubleshooting')),
     ('Deployment', ('configuration-examples', 'tls-validation', 'sles12sp3-deployment-checklist', 'updates-and-rollback', 'security', 'practical-validation')),
     ('Project reference', ('architecture', 'source-strategy', 'maintenance', 'releases', 'release-history',
                            'release-signing', 'release-plan', 'sles-license-review',
@@ -44,7 +46,10 @@ GROUPS = (
 )
 LABELS = {'overview': 'Overview', 'installation': 'Install a package', 'workflow': 'Build & verify',
           'package-compatibility': 'Package compatibility', 'package-reviews/2026-12-10': 'Test results', 'faq': 'Frequently asked questions', 'sles12sp3': 'SLES 12 SP3', 'archlinux': 'Arch Linux (optional)', 'network': 'Network & company CA',
-          'icinga2-oraclelinux9': 'Icinga 2 on Oracle Linux 9', 'menu': 'Terminal menu',
+          'icinga': 'Choose an Icinga platform', 'icinga2-oraclelinux9': 'OL9 core and agent',
+          'icinga-stack-oraclelinux8': 'Oracle Linux 8 stack', 'icinga-stack-oraclelinux9': 'Oracle Linux 9 stack',
+          'icinga-stack-oraclelinux10': 'Oracle Linux 10 stack', 'icinga-stack-el': 'AlmaLinux and Rocky Linux stacks',
+          'icinga-web-arch': 'Arch Linux DB Web updates', 'menu': 'Terminal menu',
           'local-cleanup': 'Local cleanup', 'troubleshooting': 'Troubleshooting',
           'configuration-examples': 'Configuration examples', 'updates-and-rollback': 'Update & rollback',
           'tls-validation': 'Verify TLS & identity', 'security': 'Security', 'practical-validation': 'Validation limits', 'architecture': 'Architecture',
