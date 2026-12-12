@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-. /etc/os-release
-oracle_major=${VERSION_ID%%.*}
-[[ "$ID" == ol && "$oracle_major" =~ ^(9|10)$ && "$(uname -m)" == x86_64 ]]
+. /opt/nrpe/scripts/icinga-el-platform.sh
 shopt -s nullglob
 packaging=/opt/nrpe/packaging
 base=https://packages.icinga.com/fedora/44/release/src
 fingerprint=DD3AF6198ED000B4C0B73956CC116F55AA7F2382
 curl_options=(-fsSL --retry 3 --connect-timeout 15 --proto '=https' --proto-redir '=https')
-target=icinga-stack-oraclelinux$oracle_major
+target=icinga-stack-$el_platform$el_major
 destination=/output/$target
 lock=/output/.$target.lock
 if (( $# > 1 )) || [[ "${1:-}" != "" && "${1:-}" != --rebuild ]]; then
@@ -44,8 +42,8 @@ manifest="$stage/source-manifest.txt"
     cp -a /core/. "$work/core/"
     cd "$work/core"
     sha256sum --strict -c SHA256SUMS
-    core=(icinga2-*.el"$oracle_major".x86_64.rpm)
-    core_sources=(icinga2-*.el"$oracle_major".src.rpm)
+    core=(icinga2-*.el"$el_major".x86_64.rpm)
+    core_sources=(icinga2-*.el"$el_major".src.rpm)
     (( ${#core[@]} == 1 && ${#core_sources[@]} == 1 ))
     [[ "$(rpm -qp --qf '%{SOURCERPM}' "${core[0]}")" == "${core_sources[0]}" ]]
     cp -- "${core[0]}" "${core_sources[0]}" "$stage/"
@@ -62,7 +60,7 @@ build_rpm() {
     local package=$1 topdir=$2
     local binaries sources binary source
     cp "$packaging/BUILD-RECIPE-MIT.txt" "$topdir/SOURCES/"
-    rpmbuild -ba --define "_topdir $topdir" --define "dist .el$oracle_major" \
+    rpmbuild -ba --define "_topdir $topdir" --define "dist .el$el_major" \
         --define 'debug_package %{nil}' "$packaging/$package.spec"
     binaries=("$topdir"/RPMS/*/*.rpm)
     sources=("$topdir"/SRPMS/*.src.rpm)
@@ -151,4 +149,4 @@ except BaseException:
 if backup.exists():
     shutil.rmtree(backup)
 PY
-printf 'PASS: complete Icinga Oracle Linux %s RPM/SRPM set and notices exported\n' "$oracle_major"
+printf 'PASS: complete %s RPM/SRPM set and notices exported\n' "$target"

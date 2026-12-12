@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-. /etc/os-release
-oracle_major=${VERSION_ID%%.*}
-[[ "$ID" == ol && "$oracle_major" =~ ^(9|10)$ && "$(uname -m)" == x86_64 ]]
-if [[ "$oracle_major" == 10 ]]; then
+. /opt/nrpe/scripts/icinga-el-platform.sh
+if [[ "$el_major" == 10 ]]; then
     datastore=valkey
-    epel_options=()  # The OL10 release package enables the matching EPEL repository.
 else
     datastore=redis
+fi
+if [[ "$el_platform" != oraclelinux ]]; then
+    epel_options=(--enablerepo=crb,epel)
+elif [[ "$el_major" == 9 ]]; then
     epel_options=(--enablerepo=ol9_developer_EPEL)
+else
+    epel_options=()  # The OL10 release package enables the matching EPEL repository.
 fi
 shopt -s nullglob
 work="$(mktemp -d)"
@@ -39,7 +42,7 @@ sources=(*.src.rpm)
 required=(icinga2 icingadb icingaweb2 icingadb-web icinga-php-library icinga-php-thirdparty icinga-php-legacy icinga-l10n icinga-stack)
 (( ${#binaries[@]} == ${#required[@]} && ${#sources[@]} == ${#required[@]} ))
 for rpm in "${binaries[@]}"; do
-    [[ "$rpm" == *.el"$oracle_major".*.rpm ]]
+    [[ "$rpm" == *.el"$el_major".*.rpm ]]
     source="$(rpm -qp --qf '%{SOURCERPM}' "$rpm")"
     name="$(rpm -qp --qf '%{NAME}' "$rpm")"
     [[ -f "$source" && "$(rpm -qp --qf '%{NAME} %{SOURCEPACKAGE}' "$source")" == "$name 1" ]]
@@ -53,6 +56,9 @@ dnf -y "${epel_options[@]}" --repofrompath="icinga-stack-local,file://$work/repo
     --setopt=icinga-stack-local.gpgcheck=0 --setopt=install_weak_deps=False install icinga-stack
 rpm -q "${required[@]}"
 rpm -q "$datastore"
+for plugin in disk dummy http load ping procs ssh swap users; do
+    test -x "/usr/lib64/nagios/plugins/check_$plugin"
+done
 for rpm in "${binaries[@]}"; do
     name="$(rpm -qp --qf '%{NAME}' "$rpm")"
     [[ "$(rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}.rpm' "$name")" == "$rpm" ]]

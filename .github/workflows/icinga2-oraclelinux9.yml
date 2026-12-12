@@ -17,6 +17,7 @@ on:
       - 'packaging/icinga2-oraclelinux9/**'
       - 'packaging/icinga-stack-oraclelinux9/**'
       - 'scripts/build-icinga2-oraclelinux9.sh'
+      - 'scripts/icinga-el-platform.sh'
       - 'scripts/install-ca-certificate.sh'
       - 'scripts/integration-test-icinga2-oraclelinux9.sh'
       - 'scripts/prepare_release.py'
