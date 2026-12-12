@@ -366,6 +366,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   text-decoration:none;
   color:var(--paper)
 }
+.header-download.header-install,
+.product-links .download-pill.install-pill{
+  color:var(--paper);
+  background:transparent;
+  box-shadow:inset 0 0 0 1px #8e8e94
+}
+.header-download.header-install:hover,
+.product-links .download-pill.install-pill:hover{
+  background:#444449
+}
 .search-label{
   display:flex;
   align-items:center;
@@ -1560,10 +1570,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 .product-bar{
   padding:0 32px
 }
-.product-type{
+.product-title,.product-type{
   display:none
 }
 .product-links{
+  margin-left:0;
   gap:17px
 }
 .product-links a{
@@ -1752,10 +1763,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   padding:0 22px;
   gap:10px
 }
-.product-title{
-  font-size:16px
-}
 .product-links{
+  flex-wrap:wrap;
   gap:13px
 }
 .product-links a{

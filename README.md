@@ -119,7 +119,9 @@ The full Icinga stack is also available as a native Compose build for
 [Oracle Linux 10](docs/icinga-stack-oraclelinux10.md), and
 [AlmaLinux and Rocky Linux 9 and 10](docs/icinga-stack-el.md).
 The [Arch Icinga DB Web build](docs/icinga-web-arch.md) supplies a targeted
-PHP dependency fix for existing Arch installations.
+PHP dependency fix for existing Arch installations. The common release includes
+these platform archives. See the [Icinga installation overview](docs/icinga.md)
+for the matching download and setup guide.
 
 Target availability depends on distribution repositories and image availability.
 A listed target is not a promise of ongoing upstream security maintenance. In

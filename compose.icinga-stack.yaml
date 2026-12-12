@@ -7,7 +7,7 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga-stack-oraclelinux9
+    image: monitoring-package-builder:builder-icinga-stack-oraclelinux9
     volumes:
       - ./output:/output
       - ./output/icinga2-oraclelinux9:/core:ro
@@ -20,7 +20,7 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-test:icinga-stack-oraclelinux9
+    image: monitoring-package-builder:test-icinga-stack-oraclelinux9
     volumes:
       - ./output/icinga-stack-oraclelinux9:/packages:ro
   icinga2-oraclelinux10:
@@ -33,7 +33,7 @@ services:
       args:
         ORACLE_MAJOR: "10"
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga2-oraclelinux10
+    image: monitoring-package-builder:builder-icinga2-oraclelinux10
     environment:
       CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
     volumes:
@@ -48,7 +48,7 @@ services:
       args:
         ORACLE_MAJOR: "10"
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga-stack-oraclelinux10
+    image: monitoring-package-builder:builder-icinga-stack-oraclelinux10
     volumes:
       - ./output:/output
       - ./output/icinga2-oraclelinux10:/core:ro
@@ -62,7 +62,7 @@ services:
       args:
         ORACLE_MAJOR: "10"
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-test:icinga-stack-oraclelinux10
+    image: monitoring-package-builder:test-icinga-stack-oraclelinux10
     volumes:
       - ./output/icinga-stack-oraclelinux10:/packages:ro
   icinga2-oraclelinux8:
@@ -75,7 +75,7 @@ services:
       args:
         ORACLE_MAJOR: "8"
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga2-oraclelinux8
+    image: monitoring-package-builder:builder-icinga2-oraclelinux8
     environment:
       CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
     volumes:
@@ -90,7 +90,7 @@ services:
       args:
         ORACLE_MAJOR: "8"
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga-stack-oraclelinux8
+    image: monitoring-package-builder:builder-icinga-stack-oraclelinux8
     volumes:
       - ./output:/output
       - ./output/icinga2-oraclelinux8:/core:ro
@@ -104,7 +104,7 @@ services:
       args:
         ORACLE_MAJOR: "8"
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-test:icinga-stack-oraclelinux8
+    image: monitoring-package-builder:test-icinga-stack-oraclelinux8
     volumes:
       - ./output/icinga-stack-oraclelinux8:/packages:ro
 secrets:

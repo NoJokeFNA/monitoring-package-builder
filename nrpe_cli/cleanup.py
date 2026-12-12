@@ -15,7 +15,11 @@ from .targets import TARGETS
 
 
 RUN_ID = re.compile(r'[0-9]{8}T[0-9]{6}-[0-9a-f]{8}')
-IMAGE = re.compile(r'nrpe-custom-(?:builder|test(?:-(?:debian1[1-4]|sles12sp3|archlinux|icinga2-oraclelinux9))?):[A-Za-z0-9_][A-Za-z0-9_.-]*')
+IMAGE = re.compile(
+    r'(?:monitoring-package-builder:(?:builder|test)-'
+    r'|nrpe-custom-(?:builder|test(?:-(?:debian1[1-4]|sles12sp3|archlinux|icinga2-oraclelinux9))?):)'
+    r'[A-Za-z0-9_][A-Za-z0-9_.-]*'
+)
 
 
 def ordinary(path):
@@ -125,7 +129,7 @@ def inspect_images(images):
     if not images:
         return None, []
     if any(not IMAGE.fullmatch(name) for name in images):
-        raise RuntimeError('Select an explicit nrpe-custom builder/test image with a tag; '
+        raise RuntimeError('Select an explicit project builder/test image with a tag; '
                            'base images, image IDs and wildcards are not accepted')
     docker = check_docker()
     result = []

@@ -17,7 +17,7 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga2-oraclelinux9
+    image: monitoring-package-builder:builder-icinga2-oraclelinux9
     environment:
       CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
   archlinux:
@@ -29,7 +29,7 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:archlinux
+    image: monitoring-package-builder:builder-archlinux
   sles12sp3:
     <<: *nrpe-build
     build:
@@ -40,7 +40,7 @@ services:
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
         SLES_BASE_IMAGE: ${SLES_BASE_IMAGE:-registry.suse.com/suse/sles12sp3@sha256:0995dbf051274a3a5baf19c7f94ce7ebe69d7aa91f7b3b22248bd06d7122e53a}
-    image: nrpe-custom-builder:sles12sp3
+    image: monitoring-package-builder:builder-sles12sp3
     volumes:
       - ./output:/output
   debian11:
@@ -53,7 +53,7 @@ services:
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
         DEBIAN_CODENAME: bullseye
-    image: nrpe-custom-builder:bullseye
+    image: monitoring-package-builder:builder-bullseye
     environment:
       DEBIAN_CODENAME: bullseye
       DEBIAN_NUMBER: "11"
@@ -67,7 +67,7 @@ services:
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
         DEBIAN_CODENAME: bookworm
-    image: nrpe-custom-builder:bookworm
+    image: monitoring-package-builder:builder-bookworm
     environment:
       DEBIAN_CODENAME: bookworm
       DEBIAN_NUMBER: "12"
@@ -81,7 +81,7 @@ services:
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
         DEBIAN_CODENAME: trixie
-    image: nrpe-custom-builder:trixie
+    image: monitoring-package-builder:builder-trixie
     environment:
       DEBIAN_CODENAME: trixie
       DEBIAN_NUMBER: "13"
@@ -95,7 +95,7 @@ services:
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
         DEBIAN_CODENAME: forky
-    image: nrpe-custom-builder:forky
+    image: monitoring-package-builder:builder-forky
     environment:
       DEBIAN_CODENAME: forky
       DEBIAN_NUMBER: "14"

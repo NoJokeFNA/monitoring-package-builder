@@ -82,7 +82,7 @@ assets into one otherwise empty directory, including `SHA256SUMS.sig`.
 From a trusted checkout containing the verification helper:
 
 ```sh
-python3 scripts/release_signature.py verify --profile unified --directory /path/to/downloaded-release \
+python3 scripts/release_signature.py verify --profile multi-platform --directory /path/to/downloaded-release \
   --allowed-signers /path/to/trusted-release-allowed-signers
 ```
 
@@ -91,8 +91,9 @@ asset set and verifies every payload hash. It rejects missing signatures,
 unknown signers, extra/missing files, links, invalid checksum paths and changes.
 It does not extract or install packages. Treat any nonzero exit as failure;
 unsigned historical releases cannot pass this authentication check.
-Use `--profile regular` for historical NRPE-only releases and
-`--profile archlinux` for the optional Arch NRPE prereleases.
+Use `--profile unified` for releases with NRPE and Icinga for OL9 only,
+`--profile regular` for historical NRPE-only releases, and `--profile archlinux`
+for the optional Arch NRPE prereleases.
 
 The equivalent signature-only OpenSSH command on a POSIX host is:
 

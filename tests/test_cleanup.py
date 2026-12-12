@@ -206,7 +206,7 @@ class ImageCleanupTests(CleanupFixture, unittest.TestCase):
     def test_non_project_images_and_wildcards_are_rejected_before_docker(self):
         with patch('nrpe_cli.cleanup.check_docker') as docker:
             for name in ('python:3.13-slim', 'nrpe-custom-builder', '*', 'sha256:abc'):
-                with self.assertRaisesRegex(RuntimeError, 'explicit nrpe-custom'):
+                with self.assertRaisesRegex(RuntimeError, 'explicit project'):
                     cleanup.clean(self.root, images=[name], apply=True)
         docker.assert_not_called()
 
@@ -214,7 +214,7 @@ class ImageCleanupTests(CleanupFixture, unittest.TestCase):
     @patch('nrpe_cli.cleanup.subprocess.check_output', return_value='')
     @patch('nrpe_cli.cleanup.subprocess.run')
     def test_selected_image_preview_does_not_remove_and_apply_never_forces(self, run, containers, docker):
-        image = 'nrpe-custom-builder:sles12sp3'
+        image = 'monitoring-package-builder:builder-sles12sp3'
         run.return_value = subprocess.CompletedProcess([], 0, json.dumps([{'Id': 'sha256:' + 'a' * 64}]), '')
         cleanup.clean(self.root, images=[image])
         self.assertFalse(any('rm' in call.args[0] for call in run.call_args_list))

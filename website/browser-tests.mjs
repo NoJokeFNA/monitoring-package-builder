@@ -204,7 +204,8 @@ test('headers keep visible controls aligned from mobile to 4K', () => check('hea
       await visit(page, route);
       const geometry = await page.evaluate(() => {
         const header = document.querySelector('.site-header');
-        const controls = [...header.querySelectorAll('a, input')].map(element => element.getBoundingClientRect())
+        const controls = [...document.querySelectorAll('.site-header a, .site-header input, .product-bar a')]
+          .map(element => element.getBoundingClientRect())
           .filter(rect => rect.width && rect.height).sort((a, b) => a.left - b.left)
           .map(rect => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom }));
         const docs = document.querySelector('.docs-layout');

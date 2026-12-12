@@ -7,7 +7,9 @@ manual workflow dispatch is validation-only unless the optional Arch publication
 input below is explicitly enabled.
 
 The release workflow calls the [Icinga build](../.github/workflows/icinga2-oraclelinux9.yml)
-for Oracle Linux 9 x86_64 in parallel with NRPE. It publishes one release
+in parallel with NRPE. It builds full stacks for Oracle Linux 8, 9 and 10,
+AlmaLinux 9 and 10, and Rocky Linux 9 and 10. A native Arch build tests the
+Icinga DB Web and PHP Library packages. It publishes one release
 per verified master commit. Existing releases retain their original tags.
 
 The [optional Arch target](archlinux.md) has a separate validation-only workflow
@@ -28,7 +30,8 @@ targets.
    builders. Install each package in its matching disposable runtime container
    and test disabled/enabled arguments over TLS. All targets are attempted even
    if one fails. The required OL9 Icinga jobs also build, install and test
-   the standalone core and the full stack.
+   the standalone core and the full stack. The additional Icinga platform jobs
+   install and test each distribution's packages before assembly.
 3. Record the clean workflow commit before and after verification, plus hashes
    of binaries and exported source assets. A runtime-only test, dirty checkout,
    stale report, changed artifact or missing source/notice fails preparation.
@@ -67,6 +70,9 @@ Release assets are:
   notices, verification and checksums.
 - `icinga-stack-ol9-x86_64.zip` with the complete stack RPMs and SRPMs,
   notices, sources and checksums.
+- Corresponding full stacks in `icinga-stack-{ol8,ol10,almalinux9,almalinux10,rocky9,rocky10}-x86_64.zip`.
+- `icinga-web-arch-x86_64.zip` with Icinga DB Web and PHP Library binaries,
+  complete makepkg sources, notices and checksums.
 - `workflow-source.tar.gz`, `LICENSE`, `THIRD_PARTY.md`, `release.json`,
   `RELEASE_NOTES.md`, and `SHA256SUMS`.
 - `SHA256SUMS.sig` when SSH signing is enabled. This detached signature is not
@@ -109,7 +115,7 @@ python3 scripts/prepare_release.py assemble --commit "$(git rev-parse HEAD)" \
 ```
 
 This stages the NRPE input bundle. The unified assembly also requires the
-verified Icinga Core and stack inputs. Manual dispatch without optional Arch
+verified Icinga Core and platform inputs. Manual dispatch without optional Arch
 publication produces the complete candidate as a workflow artifact for review.
 Use new/empty staging directories; existing archives are not silently replaced.
 Old reports without source/workflow identity cannot be used for releases. The
