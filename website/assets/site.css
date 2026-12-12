@@ -366,9 +366,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
   text-decoration:none;
   color:var(--paper)
 }
-.header-install{
-  background:#303038
-}
 .search-label{
   display:flex;
   align-items:center;

@@ -6,6 +6,7 @@ on:
     branches: [develop, master]
     paths:
       - '.github/workflows/release.yml'
+      - '.github/workflows/icinga2-oraclelinux9.yml'
       - '.github/workflows/checks.yml'
       - '.github/workflows/dependency-audit.yml'
       - 'nrpe_cli/release.py'
@@ -13,6 +14,11 @@ on:
       - 'nrpe_cli/state.py'
       - 'nrpe_cli/signing.py'
       - 'packaging/release-allowed-signers'
+      - 'packaging/icinga2-oraclelinux9/**'
+      - 'packaging/icinga-stack-oraclelinux9/**'
+      - 'LICENSE'
+      - 'nrpe.py'
+      - 'tests/test*release*.py'
       - 'scripts/**'
       - 'docker/**'
       - 'compose*.yaml'
@@ -34,6 +40,9 @@ jobs:
     uses: ./.github/workflows/checks.yml
   dependency-audit:
     uses: ./.github/workflows/dependency-audit.yml
+  icinga:
+    if: github.event_name != 'workflow_dispatch' || !inputs.optional_arch_release
+    uses: ./.github/workflows/icinga2-oraclelinux9.yml
   build:
     if: github.event_name != 'workflow_dispatch' || !inputs.optional_arch_release
     name: Verify and package ${{ matrix.target }}
@@ -76,7 +85,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   assemble:
-    needs: build
+    needs: [build, icinga]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -97,7 +106,22 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: >-
           python3 scripts/prepare_release.py assemble --commit "$COMMIT"
-          --incoming .nrpe/incoming --destination .nrpe/release
+          --incoming .nrpe/incoming --destination .nrpe/nrpe-release
+      - uses: actions/download-artifact@v8
+        with:
+          name: icinga2-oraclelinux9-release
+          path: .nrpe/icinga-core
+      - uses: actions/download-artifact@v8
+        with:
+          name: icinga-stack-oraclelinux9-release
+          path: .nrpe/icinga-stack
+      - name: Assemble the common NRPE and Icinga release
+        env:
+          COMMIT: ${{ github.sha }}
+        run: >-
+          python3 scripts/assemble_package_release.py --commit "$COMMIT"
+          --nrpe .nrpe/nrpe-release --core .nrpe/icinga-core --stack .nrpe/icinga-stack
+          --destination .nrpe/release
       - uses: actions/upload-artifact@v7
         with:
           name: release-bundle
@@ -128,13 +152,12 @@ jobs:
         run: |
           set -euo pipefail
           cd release
-          sha256sum --check SHA256SUMS
-          python3 - <<'PY'
+          PYTHONPATH=.. python3 - <<'PY'
           import json
           import os
           from pathlib import Path
-          expected = {line.split('  ', 1)[1] for line in Path('SHA256SUMS').read_text().splitlines()}
-          assert expected | {'SHA256SUMS'} == {p.name for p in Path('.').iterdir()}
+          from nrpe_cli.signing import check_assets
+          check_assets(Path('.'), profile='unified')
           assert json.loads(Path('release.json').read_text())['commit'] == os.environ['COMMIT']
           PY
       - name: Sign and authenticate the checksum manifest when configured
@@ -149,7 +172,7 @@ jobs:
               echo 'Release signing is not enabled; this release has checksum integrity only.'
               ;;
             ssh-ed25519)
-              python3 scripts/release_signature.py sign --directory release \
+              python3 scripts/release_signature.py sign --profile unified --directory release \
                 --allowed-signers packaging/release-allowed-signers \
                 --key-env NRPE_RELEASE_SIGNING_KEY
               ;;
@@ -163,24 +186,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           COMMIT: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd release
-          tag="build-${GITHUB_RUN_NUMBER}-${COMMIT:0:12}"
-          if gh release view "$tag" > /dev/null 2>&1; then
-            echo 'Release already exists; refusing to replace published assets' >&2
-            exit 1
-          fi
-          assets=(*)
-          gh release create "$tag" "${assets[@]}" --draft --target "$COMMIT" \
-            --title "Monitoring Package Builder build ${GITHUB_RUN_NUMBER}" --notes-file RELEASE_NOTES.md
-          current_master="$(gh api "repos/$GH_REPO/git/ref/heads/master" --jq .object.sha)"
-          if [[ "$current_master" == "$COMMIT" ]]; then
-            gh release edit "$tag" --draft=false --latest
-          else
-            gh release edit "$tag" --draft=false --latest=false
-          fi
+        working-directory: release
+        run: bash ../scripts/publish_package_release.sh
 
   optional-arch-publication:
     if: github.event_name == 'workflow_dispatch' && inputs.optional_arch_release && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/master')

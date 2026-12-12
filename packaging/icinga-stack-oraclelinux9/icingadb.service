@@ -1,7 +1,7 @@
 [Unit]
 Description=Icinga DB
 Wants=network-online.target
-After=network-online.target redis.service mariadb.service postgresql.service
+After=network-online.target redis.service valkey.service mariadb.service postgresql.service
 
 [Service]
 Type=notify

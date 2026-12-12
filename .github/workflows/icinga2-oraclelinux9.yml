@@ -1,39 +1,11 @@
-name: Build and release Icinga for Oracle Linux 9
+name: Build Icinga for Oracle Linux 9
 
 on:
-  push:
-    branches: [master]
+  workflow_call:
   workflow_dispatch:
-  pull_request:
-    branches: [develop, master]
-    paths:
-      - '.github/workflows/icinga2-oraclelinux9.yml'
-      - 'LICENSE'
-      - 'compose*.yaml'
-      - 'nrpe.py'
-      - 'docker/icinga2-oraclelinux9/**'
-      - 'docker/icinga-stack-oraclelinux9/**'
-      - 'nrpe_cli/**'
-      - 'packaging/icinga2-oraclelinux9/**'
-      - 'packaging/icinga-stack-oraclelinux9/**'
-      - 'scripts/build-icinga2-oraclelinux9.sh'
-      - 'scripts/install-ca-certificate.sh'
-      - 'scripts/integration-test-icinga2-oraclelinux9.sh'
-      - 'scripts/prepare_release.py'
-      - 'scripts/select_icinga_source.py'
-      - 'scripts/*icinga-stack-oraclelinux9.sh'
-      - 'scripts/prepare_icinga_stack_release.py'
-      - 'scripts/publish_icinga_stack_release.sh'
-      - 'tests/test_release.py'
-      - 'tests/test_icinga_stack_release.py'
 
 permissions:
   contents: read
-
-# Keep one run per master commit, including when several merges land close together.
-concurrency:
-  group: icinga2-oraclelinux9-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -116,102 +88,3 @@ jobs:
           include-hidden-files: true
           compression-level: 0
           retention-days: 14
-
-  publish-stack:
-    name: Publish the separate Icinga stack release
-    needs: stack
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          name: icinga-stack-oraclelinux9-release
-          path: release
-      - name: Verify, upload and publish the stack release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          COMMIT: ${{ github.sha }}
-        working-directory: release
-        run: bash ../scripts/publish_icinga_stack_release.sh
-
-  publish:
-    name: Publish the separate Icinga release
-    needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: icinga2-oraclelinux9-release
-          path: release
-      - name: Verify the release artifact
-        env:
-          COMMIT: ${{ github.sha }}
-        working-directory: release
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-          import re
-
-          report = json.loads(Path('verification.json').read_text())
-          if (report['commit'] != os.environ['COMMIT']
-                  or report['target'] != 'icinga2-oraclelinux9'
-                  or report['checks'] != dict.fromkeys(('build', 'package', 'test'), 'passed')):
-              raise SystemExit('Incorrect release evidence')
-          rpm = report['artifact']['file']
-          match = re.fullmatch(r'icinga2-([0-9]+\.[0-9]+\.[0-9]+)-[0-9]+\.nrpecustom\.el9\.x86_64\.rpm', rpm)
-          if not match:
-              raise SystemExit('Unexpected Oracle Linux 9 x86_64 RPM name')
-          names = {
-              rpm,
-              rpm.replace('.x86_64.rpm', '.src.rpm'),
-              f'icinga2-{match[1]}-oraclelinux9-notices.tar.gz',
-              'verification.json',
-          }
-          lines = Path('SHA256SUMS').read_text().splitlines()
-          if len(lines) != len(names) or {line.split('  ', 1)[1] for line in lines} != names:
-              raise SystemExit('Unexpected Icinga checksum manifest')
-          if {p.name for p in Path('.').iterdir()} != names | {'SHA256SUMS', 'RELEASE_NOTES.md'}:
-              raise SystemExit('Unexpected Icinga publication files')
-          PY
-          sha256sum --strict --check SHA256SUMS
-      - name: Upload, recheck and publish the draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          COMMIT: ${{ github.sha }}
-        working-directory: release
-        shell: bash
-        run: |
-          set -euo pipefail
-          tag="icinga2-ol9-build-${COMMIT:0:12}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release $tag already exists. Inspect it before retrying." >&2
-            exit 1
-          fi
-          version="$(jq -er '.artifact.version | split("-")[0]' verification.json)"
-          mapfile -t assets < <(cut -d' ' -f3- SHA256SUMS)
-          gh release create "$tag" "${assets[@]}" SHA256SUMS --draft --target "$COMMIT" \
-            --latest=false --title "Icinga $version for Oracle Linux 9 x86_64 (${COMMIT:0:12})" \
-            --notes-file RELEASE_NOTES.md
-          received="$(mktemp -d)"
-          trap 'rm -rf -- "$received"' EXIT
-          gh release download "$tag" --dir "$received" --pattern '*'
-          cmp -- SHA256SUMS "$received/SHA256SUMS"
-          (cd "$received" && sha256sum --strict --check SHA256SUMS)
-          gh release edit "$tag" --draft=false --latest=false

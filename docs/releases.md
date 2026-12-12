@@ -6,9 +6,9 @@ releases. Release-relevant PRs run the build and archive checks without publishi
 manual workflow dispatch is validation-only unless the optional Arch publication
 input below is explicitly enabled.
 
-A [separate Icinga workflow](../.github/workflows/icinga2-oraclelinux9.yml)
-builds and publishes Icinga for Oracle Linux 9 x86_64 on each master push.
-See the [Icinga release assets and review gate](icinga2-oraclelinux9.md#automatic-release).
+The release workflow calls the [Icinga build](../.github/workflows/icinga2-oraclelinux9.yml)
+for Oracle Linux 9 x86_64 in parallel with NRPE. It publishes one release
+per verified master commit. Existing releases retain their original tags.
 
 The [optional Arch target](archlinux.md) has a separate validation-only workflow
 and source-complete build artifact. It is excluded from the five-target bundle
@@ -27,7 +27,8 @@ targets.
    14 and SLES 12 SP3. Apply this project's packaging changes through the normal
    builders. Install each package in its matching disposable runtime container
    and test disabled/enabled arguments over TLS. All targets are attempted even
-   if one fails; no release is published unless every target succeeds.
+   if one fails. The required OL9 Icinga jobs also build, install and test
+   the standalone core and the full stack.
 3. Record the clean workflow commit before and after verification, plus hashes
    of binaries and exported source assets. A runtime-only test, dirty checkout,
    stale report, changed artifact or missing source/notice fails preparation.
@@ -38,9 +39,10 @@ targets.
 5. Package each target, then require exactly the five expected target archives.
    Verify their entries, target/commit identities, notices and checksums; reject
    traversal, links, duplicates, missing/extra files and oversized archives.
-6. Add the exact Git workflow source archive, license inventory, release manifest,
-   notes and checksums. Verify uploaded-asset checksums again in the publishing job.
-   Upload to a draft first and publish only after all uploads succeed.
+6. Combine the two verified Icinga outputs with the NRPE artifacts for the same
+   Git commit. Verify that the stack includes the exact standalone core RPM
+   and SRPM. Add the workflow source, license inventory, release manifest,
+   notes and checksums. Download and compare every draft asset before publishing.
 
 Only the master push publishing job receives write permission. No bot commits
 are created: a release tag points to the already-reviewed workflow commit.
@@ -61,6 +63,10 @@ Release assets are:
 
 - `nrpe-custom-debian11.tar.gz` through `nrpe-custom-debian14.tar.gz`.
 - `nrpe-custom-sles12sp3.tar.gz`.
+- `icinga2-ol9-x86_64.tar.gz` with the standalone core RPM and SRPM,
+  notices, verification and checksums.
+- `icinga-stack-ol9-x86_64.zip` with the complete stack RPMs and SRPMs,
+  notices, sources and checksums.
 - `workflow-source.tar.gz`, `LICENSE`, `THIRD_PARTY.md`, `release.json`,
   `RELEASE_NOTES.md`, and `SHA256SUMS`.
 - `SHA256SUMS.sig` when SSH signing is enabled. This detached signature is not
@@ -79,10 +85,10 @@ images, dependencies and SLES media are not release assets. Actions retains the
 prepared archives for 14 days; published GitHub release assets are separate.
 
 An older concurrent build cannot replace a newer commit's `latest` release.
-Published assets are immutable in this workflow: rerunning an already published
-run fails rather than clobbering its tag or files. An interrupted upload can leave
-a draft; inspect and remove that incomplete draft/tag deliberately before rerunning.
-No partial target subset is presented as a complete release.
+Rerunning the publisher resumes an interrupted draft by uploading missing
+files and comparing the full download. A published release can be rechecked
+without changing it. A conflicting asset stops the workflow for review.
+Only commits with a complete verified package set can become `Latest`.
 
 ## Local candidate preparation
 
@@ -99,9 +105,12 @@ Repeat for all five targets, then:
 
 ```sh
 python3 scripts/prepare_release.py assemble --commit "$(git rev-parse HEAD)" \
-  --incoming .nrpe/target-bundles --destination .nrpe/release
+  --incoming .nrpe/target-bundles --destination .nrpe/nrpe-release
 ```
 
+This stages the NRPE input bundle. The unified assembly also requires the
+verified Icinga Core and stack inputs. Manual dispatch without optional Arch
+publication produces the complete candidate as a workflow artifact for review.
 Use new/empty staging directories; existing archives are not silently replaced.
 Old reports without source/workflow identity cannot be used for releases. The
 stage/verify commands do not publish anything. Use the [Git workflow](git-workflow.md)

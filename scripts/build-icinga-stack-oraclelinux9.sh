@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-. /etc/os-release
-[[ "$ID" == ol && "${VERSION_ID%%.*}" == 9 && "$(uname -m)" == x86_64 ]]
+. /opt/nrpe/scripts/icinga-el-platform.sh
 shopt -s nullglob
 packaging=/opt/nrpe/packaging
 base=https://packages.icinga.com/fedora/44/release/src
 fingerprint=DD3AF6198ED000B4C0B73956CC116F55AA7F2382
 curl_options=(-fsSL --retry 3 --connect-timeout 15 --proto '=https' --proto-redir '=https')
-destination=/output/icinga-stack-oraclelinux9
-lock=/output/.icinga-stack-oraclelinux9.lock
+target=icinga-stack-$el_platform$el_major
+destination=/output/$target
+lock=/output/.$target.lock
 if (( $# > 1 )) || [[ "${1:-}" != "" && "${1:-}" != --rebuild ]]; then
-    echo 'Usage: icinga-stack-oraclelinux9 [--rebuild]' >&2
+    printf 'Usage: %s [--rebuild]\n' "$target" >&2
     exit 2
 fi
 if ! mkdir "$lock"; then
@@ -30,20 +30,25 @@ if [[ -e "$destination" && "${1:-}" != --rebuild ]]; then
     exit 1
 fi
 work="$(mktemp -d)"
-stage="$(mktemp -d /output/.icinga-stack-oraclelinux9-stage.XXXXXXXX)"
+stage="$(mktemp -d "/output/.$target-stage.XXXXXXXX")"
 chmod 0755 "$stage"
 mkdir "$stage/licenses"
 mkdir -m 0700 "$work/keys"
 rpmdb="$work/rpmdb"
 manifest="$stage/source-manifest.txt"
+go_command=go
+if [[ "$el_major" == 8 ]]; then
+    go_command=icinga-go
+    cp -a /opt/nrpe/go-toolchain "$stage/toolchain"
+fi
 
 (
     mkdir "$work/core"
     cp -a /core/. "$work/core/"
     cd "$work/core"
     sha256sum --strict -c SHA256SUMS
-    core=(icinga2-*.x86_64.rpm)
-    core_sources=(icinga2-*.src.rpm)
+    core=(icinga2-*.el"$el_major".x86_64.rpm)
+    core_sources=(icinga2-*.el"$el_major".src.rpm)
     (( ${#core[@]} == 1 && ${#core_sources[@]} == 1 ))
     [[ "$(rpm -qp --qf '%{SOURCERPM}' "${core[0]}")" == "${core_sources[0]}" ]]
     cp -- "${core[0]}" "${core_sources[0]}" "$stage/"
@@ -54,13 +59,13 @@ curl "${curl_options[@]}" https://packages.icinga.com/icinga.key -o "$work/icing
 gpg --no-options --homedir "$work/keys" --batch --with-colons --show-keys "$work/icinga.key" > "$work/key-info"
 [[ "$(awk -F: '$1=="pub"{primary=1} $1=="fpr" && primary {print $10; primary=0}' "$work/key-info")" == "$fingerprint" ]]
 rpmkeys --dbpath "$rpmdb" --import "$work/icinga.key"
-printf 'Signing key: %s\nBuild toolchain: %s\n' "$fingerprint" "$(go version)" > "$manifest"
+printf 'Signing key: %s\nBuild toolchain: %s\n' "$fingerprint" "$("$go_command" version)" > "$manifest"
 
 build_rpm() {
     local package=$1 topdir=$2
     local binaries sources binary source
     cp "$packaging/BUILD-RECIPE-MIT.txt" "$topdir/SOURCES/"
-    rpmbuild -ba --define "_topdir $topdir" --define 'dist .el9' \
+    rpmbuild -ba --define "_topdir $topdir" --define "dist .el$el_major" \
         --define 'debug_package %{nil}' "$packaging/$package.spec"
     binaries=("$topdir"/RPMS/*/*.rpm)
     sources=("$topdir"/SRPMS/*.src.rpm)
@@ -105,8 +110,8 @@ while read -r digest path; do
                 cd "$topdir/$package-$version"
                 export GOTOOLCHAIN=local
                 cp go.mod go.sum "$topdir/"
-                go mod vendor
-                go mod verify
+                "$go_command" mod vendor
+                "$go_command" mod verify
                 cmp go.mod "$topdir/go.mod"
                 cmp go.sum "$topdir/go.sum"
                 tar -czf "$topdir/SOURCES/$package-$version-vendor.tar.gz" vendor
@@ -149,4 +154,4 @@ except BaseException:
 if backup.exists():
     shutil.rmtree(backup)
 PY
-printf 'PASS: complete Icinga Oracle Linux 9 RPM/SRPM set and notices exported\n'
+printf 'PASS: complete %s RPM/SRPM set and notices exported\n' "$target"
