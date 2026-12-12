@@ -51,7 +51,15 @@ jobs:
           for script in scripts/*.sh examples/*.sh; do
             bash -n "$script" || exit
           done
-      - name: Validate both Compose files
+      - name: Validate NRPE and Icinga Compose configurations
+        env:
+          NRPE_CA_PEM: ''
+          EL_DISTRO: almalinux
+          EL_IMAGE: almalinux
+          EL_MAJOR: '9'
         run: |
           docker compose config --quiet
           docker compose -f compose.test.yaml --profile integration config --quiet
+          docker compose -f compose.icinga-stack.yaml --profile integration config --quiet
+          docker compose -f compose.icinga-stack-el.yaml --profile integration config --quiet
+          docker compose -f compose.icinga-arch.yaml config --quiet
