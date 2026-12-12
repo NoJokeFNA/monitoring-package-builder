@@ -6,7 +6,7 @@ on:
     branches: [develop, master]
     paths:
       - '.github/workflows/release.yml'
-      - '.github/workflows/icinga2-oraclelinux9.yml'
+      - '.github/workflows/icinga.yml'
       - '.github/workflows/checks.yml'
       - '.github/workflows/dependency-audit.yml'
       - 'nrpe_cli/**'
@@ -37,7 +37,7 @@ jobs:
     uses: ./.github/workflows/dependency-audit.yml
   icinga:
     if: github.event_name != 'workflow_dispatch' || !inputs.optional_arch_release
-    uses: ./.github/workflows/icinga2-oraclelinux9.yml
+    uses: ./.github/workflows/icinga.yml
   build:
     if: github.event_name != 'workflow_dispatch' || !inputs.optional_arch_release
     name: Verify and package ${{ matrix.target }}

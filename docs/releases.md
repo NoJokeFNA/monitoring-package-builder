@@ -6,7 +6,7 @@ releases. Release-relevant PRs run the build and archive checks without publishi
 manual workflow dispatch is validation-only unless the optional Arch publication
 input below is explicitly enabled.
 
-The release workflow calls the [Icinga build](../.github/workflows/icinga2-oraclelinux9.yml)
+The release workflow calls the [Icinga build](../.github/workflows/icinga.yml)
 in parallel with NRPE. It builds full stacks for Oracle Linux 8, 9 and 10,
 AlmaLinux 9 and 10, and Rocky Linux 9 and 10. A native Arch build tests the
 Icinga DB Web and PHP Library packages. It publishes one release

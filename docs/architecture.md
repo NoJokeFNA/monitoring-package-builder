@@ -95,7 +95,7 @@ stale locks, and report limitations.
 
 ## Icinga build and release
 
-The [Icinga workflow](../.github/workflows/icinga2-oraclelinux9.yml) runs
+The [Icinga workflow](../.github/workflows/icinga.yml) runs
 `nrpe.py verify icinga2-oraclelinux9` for the standalone core and passes the
 verified RPM and SRPM to the Oracle Linux 9 stack job. Other Enterprise Linux
 jobs build the matching core and stack with Compose, then run the stack
