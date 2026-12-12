@@ -100,7 +100,9 @@ The [Icinga workflow](../.github/workflows/icinga.yml) runs
 verified RPM and SRPM to the Oracle Linux 9 stack job. Other Enterprise Linux
 jobs build the matching core and stack with Compose, then run the stack
 integration test. The Arch service builds and tests the Icinga DB Web and PHP
-Library packages in the same Compose run.
+Library packages in the same Compose run. The workflow derives its platform
+matrix from `nrpe_cli/icinga_release.py`. The configuration job resolves Compose
+for each Icinga platform and checks the build arguments and package mounts.
 
 `scripts/prepare_icinga_stack_release.py` stages the tested stack or Arch
 packages with their corresponding sources, notices, checksums and verification
