@@ -206,8 +206,8 @@ Shared colors use the existing `:root` tokens (`--accent`, `--ink`, `--muted`,
 `--line`, `--paper`). Extend the relevant component rule instead of appending a
 second unconditional override for the same selector. Keep responsive rules at
 their cascade boundaries and validate desktop/mobile layout and interaction
-states when consolidating styles. A future component/layout/content structure
-is recorded separately in [architecture](architecture.md#future-website-structure-deferred).
+states when consolidating styles. The [architecture map](architecture.md#documentation-website)
+describes the renderer, shared templates and content sources.
 
 ## Browser regression checks
 
