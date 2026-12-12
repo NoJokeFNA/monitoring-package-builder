@@ -110,8 +110,8 @@ reviewing the linked security and installation notes.
 **Optional:** [`icinga2-oraclelinux9`](docs/icinga2-oraclelinux9.md) builds
 the latest stable Icinga 2 as a native Oracle Linux 9 x86_64 RPM with matching source RPM
 and license notices. Select it explicitly. It is outside `all` and the
-standard NRPE release bundle. Master merges publish it in a
-[separate release](docs/icinga2-oraclelinux9.md#automatic-release).
+standard NRPE build command. Master merges publish it alongside NRPE in the
+[common package release](docs/releases.md).
 
 The full Icinga stack is also available as a native Compose build for
 [Oracle Linux 8](docs/icinga-stack-oraclelinux8.md),

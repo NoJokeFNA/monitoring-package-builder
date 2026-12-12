@@ -31,9 +31,11 @@ class SiteTests(unittest.TestCase):
         home = (self.output / 'index.html').read_text()
         self.assertIn(PROJECT_NAME, home)
         self.assertIn(BASE + '/faq/', home)
-        self.assertIn(f'href="{BASE}/icinga2-oraclelinux9/">Install Icinga 2</a>', home)
+        releases = f'https://github.com/{REPOSITORY}/releases/latest'
+        self.assertIn(f'href="{releases}">Get NRPE &amp; Icinga packages</a>', home)
+        self.assertIn(f'href="{BASE}/icinga-stack-oraclelinux9/">Install Icinga →</a>', home)
         overview = (self.output / 'overview/index.html').read_text()
-        self.assertIn(f'href="{BASE}/icinga2-oraclelinux9/">Install Icinga 2</a>', overview)
+        self.assertIn(f'href="{releases}">Get packages</a>', overview)
         faq = (self.output / 'faq/index.html').read_text()
         self.assertIn('class="faq-question"', faq)
         self.assertIn('Which SLES version does this project target?', faq)

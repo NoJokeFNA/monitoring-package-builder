@@ -57,10 +57,9 @@ installs the full stack in a fresh OL9 container before packaging the release.
 Pull requests with build changes and manual workflow runs validate the stack
 and produce a downloadable workflow artifact.
 
-After a successful master build, the workflow uploads the ZIP, a SHA-256
-manifest and the test report to a draft release. It downloads and verifies
-the assets before publishing the separate GitHub release tagged
-<code>icinga-stack-ol9-build-&lt;commit&gt;</code>. The ZIP contains the RPMs,
+After a successful master build, the [common release](releases.md) uploads
+the stack ZIP alongside NRPE and the standalone Core archive. It downloads
+and verifies the draft assets before publishing. The ZIP contains the RPMs,
 their matching SRPMs, license notices, source provenance and package checksums.
 Verify both levels after downloading the files.
 
