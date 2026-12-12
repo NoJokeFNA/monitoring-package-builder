@@ -7,7 +7,7 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-builder:icinga-web-arch
+    image: monitoring-package-builder:builder-icinga-web-arch
     volumes:
       - ./output:/output
 

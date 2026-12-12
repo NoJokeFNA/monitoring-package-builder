@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 
+from .icinga_release import ICINGA_ARCHIVES
 from .targets import DEFAULT_TARGETS
 
 
@@ -17,7 +18,7 @@ PAYLOADS = {'nrpe-custom-' + target + '.tar.gz' for target in DEFAULT_TARGETS} |
 }
 ARCH_PAYLOADS = (PAYLOADS - {'nrpe-custom-' + target + '.tar.gz' for target in DEFAULT_TARGETS}) | {'nrpe-custom-archlinux.tar.gz'}
 ICINGA_CORE_ARCHIVE = 'icinga2-ol9-x86_64.tar.gz'
-ICINGA_STACK_ARCHIVE = 'icinga-stack-ol9-x86_64.zip'
+ICINGA_STACK_ARCHIVE = ICINGA_ARCHIVES['icinga-stack-oraclelinux9']
 
 
 def payloads(profile):
@@ -27,6 +28,8 @@ def payloads(profile):
         return ARCH_PAYLOADS
     if profile == 'unified':
         return PAYLOADS | {ICINGA_CORE_ARCHIVE, ICINGA_STACK_ARCHIVE}
+    if profile == 'multi-platform':
+        return PAYLOADS | {ICINGA_CORE_ARCHIVE, *ICINGA_ARCHIVES.values()}
     raise RuntimeError('Unknown release profile')
 
 

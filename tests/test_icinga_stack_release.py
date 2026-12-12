@@ -69,6 +69,38 @@ class IcingaStackReleaseTests(unittest.TestCase):
             prepare(self.source, self.destination, 'a' * 40)
         self.assertFalse(self.destination.exists())
 
+    def test_ol8_requires_the_go_toolchain_and_its_corresponding_sources(self):
+        for rpm in self.source.glob('*.rpm'):
+            rpm.rename(rpm.with_name(rpm.name.replace('.el9.', '.el8.')))
+        self.checksum_files()
+        with self.assertRaisesRegex(ValueError, 'Missing OL8 Go toolchain'):
+            prepare(self.source, self.destination, 'a' * 40, 'icinga-stack-oraclelinux8')
+        for name in ('icinga-go-toolset-1.27.5-1.nrpecustom.el8.x86_64.rpm',
+                     'icinga-go-toolset-1.27.5-1.nrpecustom.el8.src.rpm',
+                     'source-manifest.txt', 'licenses/LICENSE', 'licenses/PATENTS'):
+            self.write(f'toolchain/{name}')
+        self.checksum_files()
+        with contextlib.redirect_stdout(io.StringIO()):
+            prepare(self.source, self.destination, 'a' * 40, 'icinga-stack-oraclelinux8')
+        with ZipFile(self.destination / 'icinga-stack-ol8-x86_64.zip') as archive:
+            self.assertIn('icinga-stack-oraclelinux8/toolchain/icinga-go-toolset-1.27.5-1.nrpecustom.el8.src.rpm',
+                          archive.namelist())
+
+    def test_arch_web_archives_matching_makepkg_sources(self):
+        self.source = self.source.parent / 'arch'
+        for package in ('icinga-php-library', 'icingadb-web'):
+            self.write(f'{package}-1.2.3-1-any.pkg.tar.zst')
+            self.write(f'{package}-1.2.3-1.src.tar.gz')
+            self.write(f'licenses/{package}/LICENSE')
+        self.write('source-manifest.txt')
+        self.checksum_files()
+        manifest = self.source / 'SHA256SUMS'
+        manifest.write_text(manifest.read_text().replace('  ', '  ./'), encoding='ascii')
+        with contextlib.redirect_stdout(io.StringIO()):
+            prepare(self.source, self.destination, 'a' * 40, 'icinga-web-arch')
+        with ZipFile(self.destination / 'icinga-web-arch-x86_64.zip') as archive:
+            self.assertIn('icinga-web-arch/icingadb-web-1.2.3-1.src.tar.gz', archive.namelist())
+
     def test_rejects_a_modified_license(self):
         (self.source / 'licenses/icingadb/LICENSE').write_text('altered', encoding='ascii')
         with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):

@@ -51,12 +51,14 @@ containers before manually removing that marker. Never remove a live lock.
 ## Individually selected Docker images
 
 ```sh
-python3 nrpe.py clean --image nrpe-custom-builder:sles12sp3
-python3 nrpe.py clean --image nrpe-custom-builder:sles12sp3 --apply
+python3 nrpe.py clean --image monitoring-package-builder:builder-sles12sp3
+python3 nrpe.py clean --image monitoring-package-builder:builder-sles12sp3 --apply
 ```
 
-Repeat `--image` to select more than one explicit `nrpe-custom` builder/test
-image tag. Docker is required for the preview too. Base images, bare IDs and
+Repeat `--image` to select more than one explicit project image tag. New
+images use `monitoring-package-builder:builder-…` and
+`monitoring-package-builder:test-…`. Legacy `nrpe-custom` image tags can
+still be selected for cleanup. Docker is required for the preview too. Base images, bare IDs and
 wildcards are rejected. Images used by running **or stopped** containers are
 refused; identity and usage are checked again before applying. Removal uses
 `docker image rm` without force. A concurrent Docker change can still cause

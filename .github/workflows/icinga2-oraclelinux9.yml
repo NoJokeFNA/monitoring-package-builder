@@ -1,4 +1,4 @@
-name: Build Icinga for Oracle Linux 9
+name: Build Icinga packages
 
 on:
   workflow_call:
@@ -40,6 +40,74 @@ jobs:
         with:
           name: icinga-core-for-stack
           path: .nrpe/icinga-core-for-stack.tar
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 14
+
+  platforms:
+    name: Verify and package Icinga for ${{ matrix.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: icinga-stack-oraclelinux8}
+          - {target: icinga-stack-oraclelinux10}
+          - {target: icinga-stack-almalinux9, distro: almalinux, image: almalinux, major: '9'}
+          - {target: icinga-stack-almalinux10, distro: almalinux, image: almalinux, major: '10'}
+          - {target: icinga-stack-rocky9, distro: rocky, image: rockylinux/rockylinux, major: '9'}
+          - {target: icinga-stack-rocky10, distro: rocky, image: rockylinux/rockylinux, major: '10'}
+          - {target: icinga-web-arch}
+    env:
+      TARGET: ${{ matrix.target }}
+      EL_DISTRO: ${{ matrix.distro }}
+      EL_IMAGE: ${{ matrix.image }}
+      EL_MAJOR: ${{ matrix.major }}
+      NRPE_CA_PEM: ''
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Build, install and test native packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$TARGET" in
+            icinga-web-arch)
+              docker compose -f compose.icinga-arch.yaml run --build --rm icinga-web-arch
+              ;;
+            icinga-stack-oraclelinux*)
+              compose=(docker compose -f compose.icinga-stack.yaml --profile integration)
+              core="icinga2-${TARGET#icinga-stack-}"
+              "${compose[@]}" build --pull "$core" "$TARGET" "test-$TARGET"
+              "${compose[@]}" run --rm "$core"
+              "${compose[@]}" run --rm "$TARGET"
+              "${compose[@]}" run --rm "test-$TARGET"
+              ;;
+            *)
+              compose=(docker compose -f compose.icinga-stack-el.yaml --profile integration)
+              "${compose[@]}" build --pull icinga2 icinga-stack test-icinga-stack
+              "${compose[@]}" run --rm icinga2
+              "${compose[@]}" run --rm icinga-stack
+              "${compose[@]}" run --rm test-icinga-stack
+              ;;
+          esac
+      - name: Stage tested packages, sources, notices and verification
+        env:
+          COMMIT: ${{ github.sha }}
+        run: >-
+          python3 scripts/prepare_icinga_stack_release.py --target "$TARGET"
+          --commit "$COMMIT" --destination .nrpe/icinga-platform
+      - uses: actions/upload-artifact@v7
+        with:
+          name: platform-${{ matrix.target }}
+          path: .nrpe/icinga-platform/*
           if-no-files-found: error
           include-hidden-files: true
           compression-level: 0

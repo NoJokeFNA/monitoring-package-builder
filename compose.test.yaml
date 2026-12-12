@@ -12,7 +12,7 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-test:icinga2-oraclelinux9
+    image: monitoring-package-builder:test-icinga2-oraclelinux9
     volumes:
       - ./output/icinga2-oraclelinux9:/packages:ro
   test-archlinux:
@@ -23,11 +23,12 @@ services:
       secrets: [nrpe_ca_cert]
       args:
         NRPE_CA_SHA256: ${NRPE_CA_SHA256:-none}
-    image: nrpe-custom-test:archlinux
+    image: monitoring-package-builder:test-archlinux
     volumes:
       - ./output/archlinux:/packages:ro
   test-sles12sp3:
     <<: *nrpe-test
+    image: monitoring-package-builder:test-sles12sp3
     build:
       context: .
       secrets:
@@ -40,6 +41,7 @@ services:
       - ./output/sles12sp3:/packages:ro
   test-debian11:
     <<: *nrpe-test
+    image: monitoring-package-builder:test-debian11
     build:
       context: .
       secrets:
@@ -54,6 +56,7 @@ services:
       - ./output/debian11:/packages:ro
   test-debian12:
     <<: *nrpe-test
+    image: monitoring-package-builder:test-debian12
     build:
       context: .
       secrets:
@@ -68,6 +71,7 @@ services:
       - ./output/debian12:/packages:ro
   test-debian13:
     <<: *nrpe-test
+    image: monitoring-package-builder:test-debian13
     build:
       context: .
       secrets:
@@ -82,6 +86,7 @@ services:
       - ./output/debian13:/packages:ro
   test-debian14:
     <<: *nrpe-test
+    image: monitoring-package-builder:test-debian14
     build:
       context: .
       secrets:
