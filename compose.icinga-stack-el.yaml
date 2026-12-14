@@ -16,6 +16,7 @@ services:
     image: monitoring-package-builder:builder-icinga2-${EL_DISTRO:?Set EL_DISTRO to almalinux or rocky}${EL_MAJOR}
     environment:
       CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
+      ICINGA_SOURCE_SHA256: ${ICINGA_SOURCE_SHA256:-}
     volumes:
       - ./output:/output
   icinga-stack:

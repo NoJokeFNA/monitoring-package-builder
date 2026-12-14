@@ -36,6 +36,7 @@ services:
     image: monitoring-package-builder:builder-icinga2-oraclelinux10
     environment:
       CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
+      ICINGA_SOURCE_SHA256: ${ICINGA_SOURCE_SHA256:-}
     volumes:
       - ./output:/output
   icinga-stack-oraclelinux10:
@@ -78,6 +79,7 @@ services:
     image: monitoring-package-builder:builder-icinga2-oraclelinux8
     environment:
       CMAKE_BUILD_PARALLEL_LEVEL: ${CMAKE_BUILD_PARALLEL_LEVEL:-2}
+      ICINGA_SOURCE_SHA256: ${ICINGA_SOURCE_SHA256:-}
     volumes:
       - ./output:/output
   icinga-stack-oraclelinux8:
