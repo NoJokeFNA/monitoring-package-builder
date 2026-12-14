@@ -4,6 +4,8 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -56,6 +58,23 @@ class IcingaSourceTests(unittest.TestCase):
             (directory / 'source.rpm').write_bytes(b'different source')
             with self.assertRaisesRegex(ValueError, 'SHA-256'):
                 verify(directory, expected)
+
+    @unittest.skipUnless(shutil.which('git'), 'Git is required to check the release worktree')
+    def test_shared_source_artifact_does_not_dirty_the_release_worktree(self):
+        ignore_rules = Path(__file__).resolve().parents[1] / '.gitignore'
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            subprocess.run(['git', 'init', '--quiet'], cwd=root, check=True)
+            shutil.copyfile(ignore_rules, root / '.gitignore')
+            directory = root / 'output' / '.icinga2-source'
+            directory.mkdir(parents=True)
+            for name in ('source.rpm', 'selection.txt', 'icinga.key'):
+                (directory / name).touch()
+            status = subprocess.check_output(
+                ['git', 'status', '--porcelain', '--untracked-files=all', '--', 'output'],
+                cwd=root, text=True,
+            )
+            self.assertEqual(status, '')
 
     def test_retries_confirmed_rate_limits_and_transient_http_errors(self):
         for code, headers, delay in ((403, {'Retry-After': '8'}, 8),

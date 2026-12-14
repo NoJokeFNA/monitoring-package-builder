@@ -21,6 +21,7 @@ local-certificates/
 /website/node_modules/
 
 /output/archlinux/
+/output/.icinga2-source/
 /output/icinga2-oraclelinux9/
 /output/.icinga2-oraclelinux9-stage.*/
 /output/icinga-stack-oraclelinux9/
