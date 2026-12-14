@@ -5,9 +5,8 @@ set -Eeuo pipefail
 release=1.nrpecustom.el$el_major
 target=icinga2-$el_platform$el_major
 destination=/output/$target
-release_api=https://api.github.com/repos/Icinga/icinga2/releases/latest
 source_index=https://packages.icinga.com/fedora/44/release/src/icinga2/
-curl_options=(-fsSL --retry 3 --connect-timeout 15 --proto '=https' --proto-redir '=https')
+source_helper=/opt/nrpe/scripts/select_icinga_source.py
 fingerprint=DD3AF6198ED000B4C0B73956CC116F55AA7F2382
 work="$(mktemp -d)"
 stage=''
@@ -15,13 +14,16 @@ trap 'rm -rf -- "$work"; if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi' EXIT
 cd "$work"
 mkdir -p rpm/SOURCES keys rpmdb
 chmod 700 keys
-curl "${curl_options[@]}" "$release_api" -o latest-release.json
-curl "${curl_options[@]}" "$source_index" -o source-index.html
-selection="$(python3 /opt/nrpe/scripts/select_icinga_source.py latest-release.json source-index.html fc44)"
+if [[ -n "${ICINGA_SOURCE_SHA256:-}" ]]; then
+    cp /output/.icinga2-source/{source.rpm,selection.txt,icinga.key} .
+    upstream_sha="$ICINGA_SOURCE_SHA256"
+else
+    upstream_sha="$(python3 "$source_helper" fetch .)"
+fi
+selection="$(python3 "$source_helper" verify . "$upstream_sha")"
 read -r version upstream_release upstream <<< "$selection"
 url="$source_index$upstream"
-curl "${curl_options[@]}" "$url" -o "$upstream"
-curl "${curl_options[@]}" https://packages.icinga.com/icinga.key -o icinga.key
+mv source.rpm "$upstream"
 gpg --no-options --homedir "$work/keys" --batch --with-colons --show-keys icinga.key > key-info
 [[ "$(awk -F: '$1 == "pub" { primary=1 } $1 == "fpr" && primary { print $10; primary=0 }' key-info)" == "$fingerprint" ]]
 rpmkeys --dbpath "$work/rpmdb" --import icinga.key
@@ -29,7 +31,6 @@ LC_ALL=C rpmkeys --dbpath "$work/rpmdb" --checksig --verbose "$upstream" | tee s
 # RPM can report valid digests for an unsigned package. Require a verified signature.
 grep -Eq ' Signature, key ID [[:xdigit:]]+: OK$' signature.txt
 [[ "$(rpm -qp --qf '%{NAME} %{VERSION} %{RELEASE} %{SOURCEPACKAGE}' "$upstream")" == "icinga2 $version $upstream_release 1" ]]
-upstream_sha="$(sha256sum < "$upstream")"
 archive="icinga2-$version.tgz"
 (
     cd rpm/SOURCES
@@ -59,7 +60,7 @@ cp "rpm/RPMS/x86_64/$binary" "rpm/SRPMS/$source" "$stage/"
 mv "$stage/licenses/usr/share/licenses/icinga2/"* "$stage/licenses/"
 rmdir "$stage/licenses/usr/share/licenses/icinga2" "$stage/licenses/usr/share/licenses" "$stage/licenses/usr/share" "$stage/licenses/usr"
 printf 'Upstream release: %s\nUpstream source RPM: %s\nSHA-256: %s\nSource archive SHA-256: %s\nSigning key: %s\n' \
-    "https://github.com/Icinga/icinga2/releases/tag/v$version" "$url" "${upstream_sha%% *}" "${source_sha%% *}" "$fingerprint" > "$stage/source-manifest.txt"
+    "https://github.com/Icinga/icinga2/releases/tag/v$version" "$url" "$upstream_sha" "${source_sha%% *}" "$fingerprint" > "$stage/source-manifest.txt"
 (
     cd "$stage"
     find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum | sed 's#  \./#  #' > SHA256SUMS

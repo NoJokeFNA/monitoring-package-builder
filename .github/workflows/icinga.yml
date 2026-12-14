@@ -9,11 +9,13 @@ permissions:
 
 jobs:
   matrix:
-    name: Select Icinga build platforms
+    name: Select Icinga build platforms and source RPM
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       platforms: ${{ steps.select.outputs.platforms }}
+      source_sha256: ${{ steps.source.outputs.sha256 }}
+      source_artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,9 +30,24 @@ jobs:
         run: |
           platforms=$(python3 -m nrpe_cli.icinga_release)
           printf 'platforms=%s\n' "$platforms" >> "$GITHUB_OUTPUT"
+      - name: Fetch the shared Icinga 2 source input
+        id: source
+        shell: bash
+        run: |
+          sha256=$(python3 scripts/select_icinga_source.py fetch .nrpe/icinga-source)
+          printf 'sha256=%s\n' "$sha256" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        id: upload
+        with:
+          name: icinga-source-${{ github.run_attempt }}
+          path: .nrpe/icinga-source/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
 
   build:
     name: Verify and package Icinga on Oracle Linux 9 x86_64
+    needs: matrix
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -41,8 +58,17 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.matrix.outputs.source_artifact_id }}
+          path: output/.icinga2-source
       - name: Build, install and test in Oracle Linux 9 containers
-        run: python3 nrpe.py verify icinga2-oraclelinux9 --pull
+        env:
+          ICINGA_SOURCE_SHA256: ${{ needs.matrix.outputs.source_sha256 }}
+        shell: bash
+        run: |
+          : "${ICINGA_SOURCE_SHA256:?Missing shared Icinga 2 source checksum}"
+          python3 nrpe.py verify icinga2-oraclelinux9 --pull
       - name: Stage the RPM, matching SRPM, licenses and verification
         env:
           COMMIT: ${{ github.sha }}
@@ -88,10 +114,20 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - uses: actions/download-artifact@v8
+        if: matrix.target != 'icinga-web-arch'
+        with:
+          artifact-ids: ${{ needs.matrix.outputs.source_artifact_id }}
+          path: output/.icinga2-source
       - name: Build, install and test native packages
+        env:
+          ICINGA_SOURCE_SHA256: ${{ needs.matrix.outputs.source_sha256 }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$TARGET" != icinga-web-arch ]]; then
+            : "${ICINGA_SOURCE_SHA256:?Missing shared Icinga 2 source checksum}"
+          fi
           case "$TARGET" in
             icinga-web-arch)
               docker compose -f compose.icinga-arch.yaml run --build --rm icinga-web-arch
